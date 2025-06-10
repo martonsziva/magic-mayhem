@@ -1,5 +1,6 @@
 import * as ex from 'excalibur';
-import { GameScene } from './gameScene';
+import { GameScene } from './scenes/gameScene';
+import { MainConfig } from './config/mainConfig';
 
 export class Game {
     private gameEngine: ex.Engine;
@@ -8,8 +9,8 @@ export class Game {
 
     constructor() {
         this.gameEngine = new ex.Engine({
-            width: 1400,
-            height: 800,
+            width: MainConfig.SCREEN_WIDTH,
+            height: MainConfig.SCREEN_HEIGHT,
             canvasElementId: 'gameCanvas',
             backgroundColor: ex.Color.LightGray
         })
