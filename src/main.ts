@@ -1,3 +1,3 @@
-import { GameEngine } from './gameEngine';
+import { Game } from './game';
 
-new GameEngine();
+new Game();
