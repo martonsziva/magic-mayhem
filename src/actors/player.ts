@@ -1,8 +1,10 @@
 import * as ex from 'excalibur';
 import { MainConfig } from '../config/mainConfig';
+import { Turret } from './turret';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
+    private turrets: Turret[];
 
     constructor() {
         super({
@@ -11,6 +13,7 @@ export class Player extends ex.Actor {
             height: 50,
             color: ex.Color.Blue,    
         })
+        this.turrets = [];
     }
 
     public onInitialize(engine: ex.Engine): void {
@@ -39,16 +42,26 @@ export class Player extends ex.Actor {
                     break;
             }
         }
-        //normalize
         if(movement.magnitude > 0) {
             movement = movement.normalize();
         }
         this.vel = movement.scale(this.SPEED);        
     }
 
+    private spawnTurret(engine: ex.Engine): void {
+        //? Might be able to use gameScene instead of engine!
+        const turret = new Turret(this.pos);
+        this.turrets.push(turret);
+        engine.add(turret)
+    }
+
     public onPreUpdate(engine: ex.Engine, elapsed: number): void {
         const keysPressed = this.getPressedKeys(engine);
 
         this.move(keysPressed);
+
+        if(keysPressed.includes(ex.Keys.Space)) {
+            this.spawnTurret(engine);
+        }
     }
 }
