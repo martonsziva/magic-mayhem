@@ -1,6 +1,7 @@
 import * as ex from 'excalibur';
 import { MainConfig } from '../config/mainConfig';
 import { Turret } from './turret';
+import { HUD } from '../ui/hud';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -13,6 +14,11 @@ export class Player extends ex.Actor {
     //resources
     private gems: number;
 
+    //hud
+    //? Might be able to use gameScene instead of engine!
+    private hud: HUD;
+
+
     constructor() {
         super({
             pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
@@ -22,10 +28,12 @@ export class Player extends ex.Actor {
         })
         this.turrets = [];
         this.gems = MainConfig.STARTING_CASH;
+        this.hud = new HUD();
+        this.hud.updateCashLbl(this.gems);
     }
 
     public onInitialize(engine: ex.Engine): void {
-        
+        engine.add(this.hud);
     }
 
     private getPressedKeys(engine: ex.Engine): ex.Keys[] {
@@ -66,6 +74,7 @@ export class Player extends ex.Actor {
             return;
         }
         this.gems -= Turret.BUILDING_COST;
+        this.hud.updateCashLbl(this.gems);
         this.lastTurretPlacementTime = currentTime;
         const turret = new Turret(this.pos);
         this.turrets.push(turret);
