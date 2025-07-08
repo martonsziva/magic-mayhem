@@ -10,6 +10,9 @@ export class Player extends ex.Actor {
     private lastTurretPlacementTime: number;
     private readonly turretPlacementInterval: number = 500;
 
+    //resources
+    private gems: number;
+
     constructor() {
         super({
             pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
@@ -18,6 +21,7 @@ export class Player extends ex.Actor {
             color: ex.Color.Blue,    
         })
         this.turrets = [];
+        this.gems = MainConfig.STARTING_CASH;
     }
 
     public onInitialize(engine: ex.Engine): void {
@@ -55,9 +59,13 @@ export class Player extends ex.Actor {
     private spawnTurret(engine: ex.Engine): void {
         //? Might be able to use gameScene instead of engine!
         const currentTime = Date.now();
+        if(this.gems < Turret.BUILDING_COST) {
+            return;
+        }
         if(currentTime - this.lastTurretPlacementTime < this.turretPlacementInterval) {
             return;
         }
+        this.gems -= Turret.BUILDING_COST;
         this.lastTurretPlacementTime = currentTime;
         const turret = new Turret(this.pos);
         this.turrets.push(turret);
