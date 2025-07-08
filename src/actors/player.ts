@@ -4,7 +4,11 @@ import { Turret } from './turret';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
+
+    //turrets
     private turrets: Turret[];
+    private lastTurretPlacementTime: number;
+    private readonly turretPlacementInterval: number = 500;
 
     constructor() {
         super({
@@ -50,6 +54,11 @@ export class Player extends ex.Actor {
 
     private spawnTurret(engine: ex.Engine): void {
         //? Might be able to use gameScene instead of engine!
+        const currentTime = Date.now();
+        if(currentTime - this.lastTurretPlacementTime < this.turretPlacementInterval) {
+            return;
+        }
+        this.lastTurretPlacementTime = currentTime;
         const turret = new Turret(this.pos);
         this.turrets.push(turret);
         engine.add(turret)
