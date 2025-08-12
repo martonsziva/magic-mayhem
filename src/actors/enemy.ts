@@ -2,8 +2,9 @@ import * as ex from 'excalibur';
 import {path} from '../utility/pathManager'
 
 export class Enemy extends ex.Actor {
-    private wayPointIndex = 0;
-    private readonly SPEED = 150;
+    private wayPointIndex: number = 0;
+    private readonly SPEED: number = 150;
+    private health: number = 60;
 
     constructor() {
         super({

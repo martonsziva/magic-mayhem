@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { MainConfig } from '../config/mainConfig';
 import { Turret } from './turret';
 import { HUD } from '../ui/hud';
+import { GameScene } from '../scenes/gameScene';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -63,8 +64,7 @@ export class Player extends ex.Actor {
         this.vel = movement.scale(this.SPEED);        
     }
 
-    private spawnTurret(engine: ex.Engine): void {
-        //? Might be able to use gameScene instead of engine!
+    private spawnTurret(): void {
         const currentTime = Date.now();
         if(this.gems < Turret.BUILDING_COST) {
             return;
@@ -75,9 +75,10 @@ export class Player extends ex.Actor {
         this.gems -= Turret.BUILDING_COST;
         this.hud.updateCashLbl(this.gems);
         this.lastTurretPlacementTime = currentTime;
-        const turret = new Turret(this.pos);
+        const currentScene = this.scene as GameScene;
+        const turret = new Turret(this.pos, currentScene.getEnemies());
         this.turrets.push(turret);
-        engine.add(turret)
+        currentScene.add(turret)
     }
 
     public onPreUpdate(engine: ex.Engine, elapsed: number): void {
@@ -86,7 +87,7 @@ export class Player extends ex.Actor {
         this.move(keysPressed);
 
         if(keysPressed.includes(ex.Keys.Space)) {
-            this.spawnTurret(engine);
+            this.spawnTurret();
         }
     }
 }

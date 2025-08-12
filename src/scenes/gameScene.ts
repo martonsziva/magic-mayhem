@@ -6,8 +6,21 @@ import { path } from '../utility/pathManager';
 
 export class GameScene extends ex.Scene {
     private player: Player;
-    private enemy: Enemy;
     private pathDrawer: PathDrawer;
+
+    private enemies: Enemy[] = [];
+
+    public addEnemy(enemy: Enemy) {
+        this.enemies.push(enemy);
+    }
+
+    public removeEnemy(enemy: Enemy) {
+        this.enemies = this.enemies.filter(e => e !== enemy);
+    }
+
+    public getEnemies(): readonly Enemy[] {
+        return this.enemies;
+    }
 
     public onInitialize(engine: ex.Engine): void {
         this.pathDrawer = new PathDrawer(path);
@@ -16,8 +29,8 @@ export class GameScene extends ex.Scene {
         this.player = new Player();
         this.add(this.player);
 
-        this.enemy = new Enemy();
-        this.add(this.enemy);
-
+        const enemy = new Enemy();
+        this.addEnemy(enemy);
+        this.add(enemy);
     }
 }
