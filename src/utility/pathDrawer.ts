@@ -13,7 +13,7 @@ export class PathDrawer extends ex.Actor {
       this.drawingColor = ex.Color.DarkGray;
     }
 
-    onInitialize() {
+    onInitialize(): void {
       this.z = -1;
       this.graphics.onPostDraw = (gctx) => {
       if (this.path.length < 2) return;

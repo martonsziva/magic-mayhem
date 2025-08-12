@@ -15,7 +15,7 @@ export class Enemy extends ex.Actor {
         });
     }
 
-    onPostUpdate(engine: ex.Engine, delta: number) {
+    onPostUpdate(engine: ex.Engine, delta: number): void {
         //if path end kill
         //TODO: make player lose health
         if(this.wayPointIndex >= path.length) {

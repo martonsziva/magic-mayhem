@@ -10,7 +10,7 @@ export class HUD extends ex.Actor {
         this.initialCash = cashAmount;
     }
     
-    onInitialize(engine: ex.Engine): void {
+    onInitialize(): void {
         this.cashLbl = new ex.Label({
             pos: ex.vec(10, MainConfig.SCREEN_HEIGHT - 50)
         });
@@ -18,7 +18,7 @@ export class HUD extends ex.Actor {
         this.updateCashLbl(this.initialCash);
     }
 
-    public updateCashLbl(cashAmount: number) {
+    public updateCashLbl(cashAmount: number): void {
         if(!this.cashLbl) return;
 
         this.cashLbl.text = `${"Cash: " + cashAmount}`

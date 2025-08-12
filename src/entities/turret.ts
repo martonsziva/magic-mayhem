@@ -22,11 +22,7 @@ export class Turret extends ex.Actor {
         })
     }
 
-    public onInitialize(engine: ex.Engine): void {
-        
-    }
-
-    private findClosestEnemy() {
+    private findClosestEnemy(): Enemy | null {
         let closestEnemy: Enemy | null = null;
         let closestDistance = Infinity;
 
@@ -40,7 +36,7 @@ export class Turret extends ex.Actor {
         return closestEnemy;
     }
 
-    public onPreUpdate(engine: ex.Engine, delta: number): void {
+    public onPreUpdate(): void {
         const now = Date.now();
         if (now - this.lastShotTime < this.firerate) return;
 
@@ -52,7 +48,7 @@ export class Turret extends ex.Actor {
         }
     }
 
-    private shoot(enemy: ex.Actor) {
+    private shoot(enemy: ex.Actor): void {
         //TODO: implement shooting - enemy loses hp, spawn bullet
         console.log(`Shooting at enemy at ${enemy.pos.x}, ${enemy.pos.y}`);
     }

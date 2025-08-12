@@ -1,6 +1,6 @@
 import * as ex from 'excalibur';
-import { Player } from '../actors/player';
-import { Enemy } from '../actors/enemy';
+import { Player } from '../entities/player';
+import { Enemy } from '../entities/enemy';
 import { PathDrawer } from '../utility/pathDrawer';
 import { path } from '../utility/pathManager';
 
@@ -10,11 +10,11 @@ export class GameScene extends ex.Scene {
 
     private enemies: Enemy[] = [];
 
-    public addEnemy(enemy: Enemy) {
+    public addEnemy(enemy: Enemy): void {
         this.enemies.push(enemy);
     }
 
-    public removeEnemy(enemy: Enemy) {
+    public removeEnemy(enemy: Enemy): void {
         this.enemies = this.enemies.filter(e => e !== enemy);
     }
 
