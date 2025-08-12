@@ -28,8 +28,7 @@ export class Player extends ex.Actor {
         })
         this.turrets = [];
         this.gems = MainConfig.STARTING_CASH;
-        this.hud = new HUD();
-        this.hud.updateCashLbl(this.gems);
+        this.hud = new HUD(this.gems);
     }
 
     public onInitialize(engine: ex.Engine): void {
