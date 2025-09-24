@@ -1,0 +1,116 @@
+import * as ex from 'excalibur';
+import { path, totalPathLength } from '../utility/pathManager';
+
+export interface EnemyEvents {
+  killed: { reward: number };
+  escaped: { damage: number };
+}
+
+export interface EnemyConfig {
+  speed: number;
+  maxHealth: number;
+  reward: number;
+  damage: number;
+  width: number;
+  height: number;
+  color: ex.Color;
+}
+
+export abstract class Enemy extends ex.Actor {
+  protected wayPointIndex: number = 0;
+  protected distanceTraveled: number = 0;
+
+  protected readonly speed: number;
+  protected readonly maxHealth: number;
+  protected hitPoints: number;
+  protected isAlive: boolean = true;
+  protected readonly reward: number;
+  protected readonly damage: number;
+
+  protected healthBarBg: ex.Actor;
+  protected healthBarFg: ex.Actor;
+
+  public eventEmitter = new ex.EventEmitter<EnemyEvents>();
+
+  constructor(config: EnemyConfig) {
+    super({
+      pos: path[0].clone(),
+      width: config.width,
+      height: config.height,
+      color: config.color,
+    });
+
+    this.speed = config.speed;
+    this.maxHealth = config.maxHealth;
+    this.hitPoints = config.maxHealth;
+    this.reward = config.reward;
+    this.damage = config.damage;
+
+    // health bar
+    this.healthBarBg = new ex.Actor({ pos: new ex.Vector(0, -this.height/2 - 6),
+        width: 50,
+        height: 6,
+        color: ex.Color.Gray
+    });
+    
+    this.healthBarFg = new ex.Actor({
+        pos: new ex.Vector(-25, -this.height / 2 - 9),
+        width: 50,
+        height: 6,
+        color: ex.Color.Red,
+        anchor: ex.Vector.Zero // Anchor it to the left 
+    });
+
+    this.addChild(this.healthBarBg);
+    this.addChild(this.healthBarFg);
+  }
+
+  public get progressPercent(): number {
+    return (this.distanceTraveled / totalPathLength) * 100;
+  }
+
+  public killByPlayer(): void {
+    if (!this.isAlive) return;
+    this.isAlive = false;
+    this.kill();
+    this.eventEmitter.emit('killed', { reward: this.reward });
+  }
+
+  public escape(): void {
+    if (!this.isAlive) return;
+    this.isAlive = false;
+    this.kill();
+    this.eventEmitter.emit('escaped', { damage: this.damage });
+  }
+
+  onPostUpdate(engine: ex.Engine, delta: number): void {
+    if (this.wayPointIndex >= path.length) {
+      this.escape();
+      return;
+    }
+
+    const target = path[this.wayPointIndex];
+    const direction = target.sub(this.pos).normalize();
+    this.vel = direction.scale(this.speed);
+
+    const moveDist = this.speed * (delta / 1000);
+    this.distanceTraveled += moveDist;
+
+    if (this.pos.distance(target) < 5) {
+      this.wayPointIndex++;
+    }
+  }
+
+  public takeDamage(damage: number): void {
+    this.hitPoints -= damage;
+    if (this.hitPoints <= 0) {
+      this.killByPlayer();
+    }
+    this.updateHealthLabel();
+  }
+
+  protected updateHealthLabel(): void {
+    const healthPercentage = this.hitPoints / this.maxHealth;
+    this.healthBarFg.scale.x = healthPercentage;
+  }
+}

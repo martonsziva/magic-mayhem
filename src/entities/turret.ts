@@ -1,7 +1,7 @@
 import * as ex from 'excalibur';
-import { Imp } from './imp';
 import { Bullet } from './bullet';
 import { GameScene } from '../scenes/gameScene';
+import { Enemy } from './enemy';
 
 
 //TODO: make this class abstract -> implement more different turret types
@@ -20,7 +20,7 @@ export class Turret extends ex.Actor {
 
     private gameScene: GameScene;
 
-    constructor(spawnPos: ex.Vector, private enemies: readonly Imp[], gameScene: GameScene) {
+    constructor(spawnPos: ex.Vector, gameScene: GameScene) {
         super({
             pos: spawnPos,
             width: 50,
@@ -35,8 +35,8 @@ export class Turret extends ex.Actor {
         this.engine = engine;
     }
 
-    private findClosestEnemy(): Imp | null {
-        let closestEnemy: Imp | null = null;
+    private findClosestEnemy(): Enemy | null {
+        let closestEnemy: Enemy | null = null;
         let closestDistance = Infinity;
 
         for (const enemy of this.gameScene.getEnemies()) {
@@ -49,8 +49,8 @@ export class Turret extends ex.Actor {
         return closestEnemy;
     }
 
-    private findFirstEnemy(): Imp | null {
-        let firstEnemy: Imp | null = null;
+    private findFirstEnemy(): Enemy | null {
+        let firstEnemy: Enemy | null = null;
         let maxProgress = -1;
 
         for (const enemy of this.gameScene.getEnemies()) {
@@ -67,7 +67,7 @@ export class Turret extends ex.Actor {
         const now = Date.now();
         if (now - this.lastShotTime < this.firerate) return;
 
-        let closest: Imp | null = this.findFirstEnemy();
+        let closest: Enemy | null = this.findFirstEnemy();
 
         if(closest) {
             this.shoot(closest);

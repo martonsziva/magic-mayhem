@@ -1,5 +1,6 @@
 import * as ex from 'excalibur';
 import { Imp } from './imp';
+import { Enemy } from './enemy';
 
 export class Bullet extends ex.Actor {
     private readonly SPEED: number = 1000;
@@ -25,7 +26,7 @@ export class Bullet extends ex.Actor {
         this.on('collisionstart', (event) => {
             const other = event.other.owner;
             
-            if (other instanceof Imp) {
+            if (other instanceof Enemy) {
                 other.takeDamage(this.damage); 
                 this.kill();
             }

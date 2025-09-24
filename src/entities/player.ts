@@ -98,10 +98,9 @@ export class Player extends ex.Actor {
         this.gems -= Turret.BUILDING_COST;
         this.hud.updateCashLbl(this.gems);
         this.lastTurretPlacementTime = currentTime;
-        const currentScene = this.scene as GameScene;
-        const turret = new Turret(this.pos, currentScene.getEnemies(), this.gameScene);
+        const turret = new Turret(this.pos, this.gameScene);
         this.turrets.push(turret);
-        currentScene.add(turret)
+        this.gameScene.add(turret);
     }
 
     public onPreUpdate(engine: ex.Engine, elapsed: number): void {
