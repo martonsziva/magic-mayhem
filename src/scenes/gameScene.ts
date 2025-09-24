@@ -1,6 +1,6 @@
 import * as ex from 'excalibur';
 import { Player } from '../entities/player';
-import { Enemy } from '../entities/enemy';
+import { Imp } from '../entities/imp';
 import { PathDrawer } from '../utility/pathDrawer';
 import { path } from '../utility/pathManager';
 
@@ -8,27 +8,27 @@ export class GameScene extends ex.Scene {
     private player: Player;
     private pathDrawer: PathDrawer;
 
-    private enemies: Enemy[] = [];
+    private enemies: Imp[] = [];
     private enemySpawnInterval: number = 5000; // ms
     private enemySpawnTimer: number = 0;
     private minSpawnInterval: number = 1000; // ms
     // private spawnIntervalStep: number = 200; // ms
     private spawnIntervalStep: number = 1000; //for debugging
 
-    public addEnemy(enemy: Enemy): void {
+    public addEnemy(enemy: Imp): void {
         this.enemies.push(enemy);
     }
 
-    public removeEnemy(enemy: Enemy): void {
+    public removeEnemy(enemy: Imp): void {
         this.enemies = this.enemies.filter(e => e !== enemy);
     }
 
-    public getEnemies(): readonly Enemy[] {
+    public getEnemies(): readonly Imp[] {
         return this.enemies;
     }
 
     public spawnEnemy(): void {
-        const enemy = new Enemy();
+        const enemy = new Imp();
 
         enemy.eventEmitter.on("killed", (e) => {
           this.player.setGems(this.player.getGems() + e.reward);

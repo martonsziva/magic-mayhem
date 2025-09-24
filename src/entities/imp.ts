@@ -1,12 +1,15 @@
 import * as ex from 'excalibur';
 import {path, pathSegmentLengths, totalPathLength} from '../utility/pathManager'
 
+//TODO: move to seperate file
 interface EnemyEvents {
   killed: { reward: number };
   escaped: { damage: number };
 }
 
-export class Enemy extends ex.Actor {
+//TODO: rename class to IMP
+//TODO: create generic Enemy class and extend it with Golem, Imp, Bat, etc
+export class Imp extends ex.Actor {
     private wayPointIndex: number = 0;
     private distanceTraveled: number = 0;
     private readonly SPEED: number = 150;
