@@ -14,22 +14,45 @@ export class Player extends ex.Actor {
 
     //resources
     private gems: number;
+    private hitPoints: number;
+
+    public setGems(amount: number) {
+        this.gems = amount;
+        this.hud.updateCashLbl(this.gems);
+    }
+
+    public setHitPoints(amount: number) {
+        this.hitPoints = amount;
+        this.hud.updateHealthLbl(this.hitPoints);
+    }
+
+    public getHitPoints(): number {
+        return this.hitPoints;
+    }
+
+    public getGems(): number {
+        return this.gems;
+    }
 
     //hud
     //? Might be able to use gameScene instead of engine!
     private hud: HUD;
 
+    private gameScene: GameScene;
 
-    constructor() {
+
+    constructor(gameScene: GameScene) {
         super({
             pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
             width: 50,
             height: 50,
             color: ex.Color.Blue,    
         })
+        this.gameScene = gameScene;
         this.turrets = [];
         this.gems = MainConfig.STARTING_CASH;
-        this.hud = new HUD(this.gems);
+        this.hitPoints = MainConfig.STARTING_HEALTH;
+        this.hud = new HUD(this.gems, this.hitPoints);
     }
 
     public onInitialize(engine: ex.Engine): void {
@@ -76,7 +99,7 @@ export class Player extends ex.Actor {
         this.hud.updateCashLbl(this.gems);
         this.lastTurretPlacementTime = currentTime;
         const currentScene = this.scene as GameScene;
-        const turret = new Turret(this.pos, currentScene.getEnemies());
+        const turret = new Turret(this.pos, currentScene.getEnemies(), this.gameScene);
         this.turrets.push(turret);
         currentScene.add(turret)
     }

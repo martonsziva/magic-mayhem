@@ -9,6 +9,10 @@ export class GameScene extends ex.Scene {
     private pathDrawer: PathDrawer;
 
     private enemies: Enemy[] = [];
+    private enemySpawnInterval: number = 5000; // ms
+    private enemySpawnTimer: number = 0;
+    private minSpawnInterval: number = 1000; // ms
+    private spawnIntervalStep: number = 200; // ms
 
     public addEnemy(enemy: Enemy): void {
         this.enemies.push(enemy);
@@ -22,15 +26,47 @@ export class GameScene extends ex.Scene {
         return this.enemies;
     }
 
+    public spawnEnemy(): void {
+        const enemy = new Enemy();
+
+        enemy.eventEmitter.on("killed", (e) => {
+          this.player.setGems(this.player.getGems() + e.reward);
+          this.removeEnemy(enemy);
+          this.remove(enemy);
+        });
+
+        enemy.eventEmitter.on("escaped", (e) => {
+          this.player.setHitPoints(this.player.getHitPoints() - e.damage);
+          this.removeEnemy(enemy);
+          this.remove(enemy);
+        });
+
+        this.addEnemy(enemy);
+        this.add(enemy);
+    }
+
     public onInitialize(engine: ex.Engine): void {
         this.pathDrawer = new PathDrawer(path);
         this.add(this.pathDrawer);
 
-        this.player = new Player();
+        this.player = new Player(this);
         this.add(this.player);
 
-        const enemy = new Enemy();
-        this.addEnemy(enemy);
-        this.add(enemy);
+        this.spawnEnemy();
+
+        this.enemySpawnTimer = 0;
+    }
+
+    public onPostUpdate(engine: ex.Engine, elapsed: number): void {
+        this.enemySpawnTimer += elapsed;
+        if (this.enemySpawnTimer >= this.enemySpawnInterval) {
+            this.spawnEnemy();
+            this.enemySpawnTimer = 0;
+            
+            console.log('Interval decreased', this.enemySpawnInterval);
+            if (this.enemySpawnInterval > this.minSpawnInterval) {
+                this.enemySpawnInterval = Math.max(this.minSpawnInterval, this.enemySpawnInterval - this.spawnIntervalStep);
+            }
+        }
     }
 }

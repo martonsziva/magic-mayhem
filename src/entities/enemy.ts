@@ -1,14 +1,25 @@
 import * as ex from 'excalibur';
 import {path} from '../utility/pathManager'
 
+interface EnemyEvents {
+  killed: { reward: number };
+  escaped: { damage: number };
+}
+
 export class Enemy extends ex.Actor {
     private wayPointIndex: number = 0;
     private readonly SPEED: number = 150;
     protected readonly maxHealth: number = 60;
     private hitPoints: number = this.maxHealth;
+    private isAlive: boolean = true;
+    private readonly reward: number = 10;
+    private readonly damage: number = 1; 
 
     protected healthBarBg: ex.Actor;
     protected healthBarFg: ex.Actor;
+
+    public eventEmitter = new ex.EventEmitter<EnemyEvents>();
+    
 
     constructor() {
         super({
@@ -37,11 +48,25 @@ export class Enemy extends ex.Actor {
         this.addChild(this.healthBarFg);
     }
 
+    public killByPlayer(): void {
+      if (!this.isAlive) return;
+      this.isAlive = false;
+      this.kill();
+      this.eventEmitter.emit("killed", { reward: this.reward });
+    }
+
+    public escape(): void {
+      if (!this.isAlive) return;
+      this.isAlive = false;
+      this.kill();
+      this.eventEmitter.emit("escaped", { damage: this.damage });
+    }
+
     onPostUpdate(engine: ex.Engine, delta: number): void {
         //if path end kill
         //TODO: make player lose health
         if(this.wayPointIndex >= path.length) {
-            this.kill();
+            this.escape();
             return;
         }
 
@@ -58,14 +83,9 @@ export class Enemy extends ex.Actor {
         this.hitPoints -= damage;
         console.log("current hp: " + this.hitPoints);
         if(this.hitPoints <= 0) {
-            this.kill();
-            console.log("Entity dead")
+            this.killByPlayer();
         }
         this.updateHealthLabel();
-    }
-
-    public isDead(): boolean {
-        return this.hitPoints <= 0;
     }
 
     protected updateHealthLabel(): void {

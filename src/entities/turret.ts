@@ -1,6 +1,7 @@
 import * as ex from 'excalibur';
 import { Enemy } from './enemy';
 import { Bullet } from './bullet';
+import { GameScene } from '../scenes/gameScene';
 
 
 //TODO: make this class abstract -> implement more different turret types
@@ -17,13 +18,16 @@ export class Turret extends ex.Actor {
 
     private engine: ex.Engine | null = null;
 
-    constructor(spawnPos: ex.Vector, private enemies: readonly Enemy[]) {
+    private gameScene: GameScene;
+
+    constructor(spawnPos: ex.Vector, private enemies: readonly Enemy[], gameScene: GameScene) {
         super({
             pos: spawnPos,
             width: 50,
             height: 50,
             color: ex.Color.Red,    
         })
+        this.gameScene = gameScene;
     }
 
     //? Maybe use gameScene instead of engine
@@ -35,7 +39,7 @@ export class Turret extends ex.Actor {
         let closestEnemy: Enemy | null = null;
         let closestDistance = Infinity;
 
-        for (const enemy of this.enemies) {
+        for (const enemy of this.gameScene.getEnemies()) {
             const dist = this.pos.distance(enemy.pos);
             if(dist <= this.radius && dist < closestDistance) {
                 closestEnemy = enemy;
@@ -61,6 +65,6 @@ export class Turret extends ex.Actor {
         //TODO: implement shooting - enemy loses hp, spawn bullet
         const bullet = new Bullet(this.pos.x, this.pos.y, enemy.pos.x, enemy.pos.y, this.radius + 50, this.damage);
         this.engine?.add(bullet);
-        console.log(`Shooting at enemy at ${enemy.pos.x}, ${enemy.pos.y}`);
+        // console.log(`Shooting at enemy at ${enemy.pos.x}, ${enemy.pos.y}`);
     }
 }

@@ -5,4 +5,5 @@ export class MainConfig {
 
     //PLAYER
     public static readonly STARTING_CASH = 200;
+    public static readonly STARTING_HEALTH = 10;
 }
