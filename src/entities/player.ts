@@ -9,7 +9,7 @@ export class Player extends ex.Actor {
 
     //turrets
     private turrets: Turret[];
-    private lastTurretPlacementTime: number;
+    private lastTurretPlacementTime: number = 0;
     private readonly turretPlacementInterval: number = 500;
 
     //resources
