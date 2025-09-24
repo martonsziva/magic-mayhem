@@ -5,6 +5,7 @@ import { PathDrawer } from '../utility/pathDrawer';
 import { path } from '../utility/pathManager';
 import { Golem } from '../entities/golem';
 import { Enemy } from '../entities/enemy';
+import { GameOverScene } from './gameOverScene';
 
 export class GameScene extends ex.Scene {
     private player: Player;
@@ -21,6 +22,8 @@ export class GameScene extends ex.Scene {
     private golemSpawnIntervalStep: number = 1000;
     private golemMinSpawnInterval: number = 3000;
 
+    private score: number = 0;
+
     public addEnemy(enemy: Enemy): void {
         this.enemies.push(enemy);
     }
@@ -33,24 +36,37 @@ export class GameScene extends ex.Scene {
         return this.enemies;
     }
 
-    public spawnImp(): void {
-        const imp = new Imp();
+    public spawnEnemy<T extends Enemy>(EnemyClass: new () => T): void {
+        const enemy = new EnemyClass();
 
-        imp.eventEmitter.on("killed", (e) => {
-          this.player.setGems(this.player.getGems() + e.reward);
-          this.removeEnemy(imp);
-          this.remove(imp);
+        enemy.eventEmitter.on("killed", (e) => {
+            this.player.setGems(this.player.getGems() + e.reward);
+            this.score += e.reward;
+            this.removeEnemy(enemy);
+            this.remove(enemy);
         });
 
-        imp.eventEmitter.on("escaped", (e) => {
-          this.player.setHitPoints(this.player.getHitPoints() - e.damage);
-          this.removeEnemy(imp);
-          this.remove(imp);
+        enemy.eventEmitter.on("escaped", (e) => {
+            this.player.setHitPoints(this.player.getHitPoints() - e.damage);
+            this.removeEnemy(enemy);
+            this.remove(enemy);
+            if (this.player.getHitPoints() <= 0) {
+                this.enemies.forEach(e => this.remove(e));
+                this.enemies = [];
+
+                const gameOverScene = new GameOverScene(this.score); // fresh game
+                if('gameOverScene' in this.engine.scenes) {
+                    this.engine.removeScene('gameOverScene');
+                }
+                this.engine.addScene('gameOverScene', gameOverScene);
+                this.engine.goToScene('gameOverScene');
+            }
         });
 
-        this.addEnemy(imp);
-        this.add(imp);
+        this.addEnemy(enemy);
+        this.add(enemy);
     }
+
 
     public onInitialize(engine: ex.Engine): void {
         this.pathDrawer = new PathDrawer(path);
@@ -59,7 +75,7 @@ export class GameScene extends ex.Scene {
         this.player = new Player(this);
         this.add(this.player);
 
-        this.spawnImp();
+        this.spawnEnemy(Imp);
 
         this.enemySpawnTimer = 0;
     }
@@ -68,7 +84,7 @@ export class GameScene extends ex.Scene {
         this.enemySpawnTimer += elapsed;
         this.golemSpawnTimer += elapsed;
         if (this.enemySpawnTimer >= this.enemySpawnInterval) {
-            this.spawnImp();
+            this.spawnEnemy(Imp);
             this.enemySpawnTimer = 0;
             
             if (this.enemySpawnInterval > this.minSpawnInterval) {
@@ -76,31 +92,12 @@ export class GameScene extends ex.Scene {
             }
         }
         if (this.golemSpawnTimer >= this.golemSpawnInterval) {
-            this.spawnGolem();
+            this.spawnEnemy(Golem);
             this.golemSpawnTimer = 0;
 
             if( this.golemSpawnInterval > this.golemMinSpawnInterval) {
                 this.golemSpawnInterval = Math.max(this.golemMinSpawnInterval, this.golemSpawnInterval - this.golemSpawnIntervalStep);
             }
         }
-    }
-
-    private spawnGolem(): void {
-        const golem = new Golem();
-
-        golem.eventEmitter.on("killed", (e) => {
-            this.player.setGems(this.player.getGems() + e.reward);
-            this.removeEnemy(golem);
-            this.remove(golem);
-        });
-
-        golem.eventEmitter.on("escaped", (e) => {
-            this.player.setHitPoints(this.player.getHitPoints() - e.damage);
-            this.removeEnemy(golem);
-            this.remove(golem);
-        });
-
-        this.addEnemy(golem);
-        this.add(golem);
     }
 }

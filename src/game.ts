@@ -5,19 +5,17 @@ import { MainConfig } from './config/mainConfig';
 export class Game {
     private gameEngine: ex.Engine;
 
-    private gameScene: GameScene;
-
     constructor() {
         this.gameEngine = new ex.Engine({
             width: MainConfig.SCREEN_WIDTH,
             height: MainConfig.SCREEN_HEIGHT,
             canvasElementId: 'gameCanvas',
-            backgroundColor: ex.Color.LightGray
-        })
+            backgroundColor: ex.Color.LightGray,
+            scenes: {
+                gameScene: new GameScene()
+            }
+        });
 
-        this.gameScene = new GameScene();
-        
-        this.gameEngine.add('gameScene', this.gameScene);
         this.gameEngine.goToScene('gameScene');
         this.gameEngine.start();
     }
