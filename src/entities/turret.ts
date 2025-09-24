@@ -49,11 +49,25 @@ export class Turret extends ex.Actor {
         return closestEnemy;
     }
 
+    private findFirstEnemy(): Enemy | null {
+        let firstEnemy: Enemy | null = null;
+        let maxProgress = -1;
+
+        for (const enemy of this.gameScene.getEnemies()) {
+            if(enemy.progressPercent > maxProgress && this.pos.distance(enemy.pos) <= this.radius) {
+                firstEnemy = enemy;
+                maxProgress = enemy.progressPercent;
+            }
+        }
+
+        return firstEnemy;
+    }
+
     public onPreUpdate(): void {
         const now = Date.now();
         if (now - this.lastShotTime < this.firerate) return;
 
-        let closest: Enemy | null = this.findClosestEnemy();
+        let closest: Enemy | null = this.findFirstEnemy();
 
         if(closest) {
             this.shoot(closest);

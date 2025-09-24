@@ -1,5 +1,5 @@
 import * as ex from 'excalibur';
-import {path} from '../utility/pathManager'
+import {path, pathSegmentLengths, totalPathLength} from '../utility/pathManager'
 
 interface EnemyEvents {
   killed: { reward: number };
@@ -8,6 +8,7 @@ interface EnemyEvents {
 
 export class Enemy extends ex.Actor {
     private wayPointIndex: number = 0;
+    private distanceTraveled: number = 0;
     private readonly SPEED: number = 150;
     protected readonly maxHealth: number = 60;
     private hitPoints: number = this.maxHealth;
@@ -48,6 +49,10 @@ export class Enemy extends ex.Actor {
         this.addChild(this.healthBarFg);
     }
 
+    public get progressPercent(): number {
+        return (this.distanceTraveled / totalPathLength) * 100;
+    }
+
     public killByPlayer(): void {
       if (!this.isAlive) return;
       this.isAlive = false;
@@ -64,7 +69,6 @@ export class Enemy extends ex.Actor {
 
     onPostUpdate(engine: ex.Engine, delta: number): void {
         //if path end kill
-        //TODO: make player lose health
         if(this.wayPointIndex >= path.length) {
             this.escape();
             return;
@@ -74,6 +78,10 @@ export class Enemy extends ex.Actor {
         const direction = target.sub(this.pos).normalize();
         this.vel = direction.scale(this.SPEED);
 
+        const moveDist = this.SPEED * (delta / 1000);
+        this.distanceTraveled += moveDist;
+
+        
         if(this.pos.distance(target) < 5) {
             this.wayPointIndex++;
         }

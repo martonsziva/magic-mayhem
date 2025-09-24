@@ -12,7 +12,8 @@ export class GameScene extends ex.Scene {
     private enemySpawnInterval: number = 5000; // ms
     private enemySpawnTimer: number = 0;
     private minSpawnInterval: number = 1000; // ms
-    private spawnIntervalStep: number = 200; // ms
+    // private spawnIntervalStep: number = 200; // ms
+    private spawnIntervalStep: number = 1000; //for debugging
 
     public addEnemy(enemy: Enemy): void {
         this.enemies.push(enemy);

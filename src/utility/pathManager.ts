@@ -28,3 +28,14 @@ export const path: ex.Vector[] = [
     // Right
     new ex.Vector(1200, 500)
 ]
+
+export const pathSegmentLengths: number[] = [];
+export const totalPathLength: number = (() => {
+  let total = 0;
+  for (let i = 0; i < path.length - 1; i++) {
+    const segLength = path[i].distance(path[i + 1]);
+    pathSegmentLengths.push(segLength);
+    total += segLength;
+  }
+  return total;
+})();
