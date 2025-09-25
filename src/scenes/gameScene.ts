@@ -6,22 +6,36 @@ import { path } from '../utility/pathManager';
 import { Golem } from '../entities/golem';
 import { Enemy } from '../entities/enemy';
 import { GameOverScene } from './gameOverScene';
+import { Bat } from '../entities/bat';
 
 export class GameScene extends ex.Scene {
     private player: Player;
     private pathDrawer: PathDrawer;
 
     private enemies: Enemy[] = [];
+
+    //TODO: Randomize spawn timers
     private enemySpawnInterval: number = 5000; // ms
     private enemySpawnTimer: number = 0;
-    private minSpawnInterval: number = 1000; // ms
-    private spawnIntervalStep: number = 200; // ms
+    private minSpawnInterval: number = 2000; // ms
+    private spawnIntervalStep: number = 100; // ms
 
     private golemSpawnInterval: number = 15000; //ms
     private golemSpawnTimer: number = 0;
-    private golemSpawnIntervalStep: number = 1000;
-    private golemMinSpawnInterval: number = 3000;
+    private golemSpawnIntervalStep: number = 500;
+    private golemMinSpawnInterval: number = 5000;
 
+    private batSpawnInterval: number = 35000;
+    private batSpawnTimer: number = 0;
+    private batWaveCount: number = 2;
+    private readonly batWaveIncrease: number = 1;
+    private batSpawnIntervalStep: number = 2500;
+    private batMinSpawnInterval: number = 20000;
+
+    private scalingIncreaseInterval: number = 90000;
+    private scalingTimer: number = 0;
+    private scaling: number = 1.0;
+    
     private score: number = 0;
 
     public addEnemy(enemy: Enemy): void {
@@ -36,8 +50,8 @@ export class GameScene extends ex.Scene {
         return this.enemies;
     }
 
-    public spawnEnemy<T extends Enemy>(EnemyClass: new () => T): void {
-        const enemy = new EnemyClass();
+    public spawnEnemy<T extends Enemy>(EnemyClass: new (scaling: number) => T): void {
+        const enemy = new EnemyClass(this.scaling);
 
         enemy.eventEmitter.on("killed", (e) => {
             this.player.setGems(this.player.getGems() + e.reward);
@@ -83,6 +97,8 @@ export class GameScene extends ex.Scene {
     public onPostUpdate(engine: ex.Engine, elapsed: number): void {
         this.enemySpawnTimer += elapsed;
         this.golemSpawnTimer += elapsed;
+        this.batSpawnTimer += elapsed;
+        this.scalingTimer += elapsed;
         if (this.enemySpawnTimer >= this.enemySpawnInterval) {
             this.spawnEnemy(Imp);
             this.enemySpawnTimer = 0;
@@ -98,6 +114,24 @@ export class GameScene extends ex.Scene {
             if( this.golemSpawnInterval > this.golemMinSpawnInterval) {
                 this.golemSpawnInterval = Math.max(this.golemMinSpawnInterval, this.golemSpawnInterval - this.golemSpawnIntervalStep);
             }
+        }
+        if(this.batSpawnTimer >= this.batSpawnInterval) {
+            for (let i = 0; i < this.batWaveCount; i++) {
+                setTimeout(() => {
+                    this.spawnEnemy(Bat);
+                }, i * 200);
+            }
+            this.batSpawnTimer = 0;
+            if(this.batSpawnInterval > this.batMinSpawnInterval) {
+                this.batSpawnInterval = Math.max(this.batMinSpawnInterval, this.batSpawnInterval - this.batSpawnIntervalStep);
+            }
+            this.batWaveCount += this.batWaveIncrease;
+        }
+        if(this.scalingTimer >= this.scalingIncreaseInterval) {
+            this.scaling += 0.1;
+            console.log(`Scaling increased to ${this.scaling.toFixed(1)}`); 
+            this.scalingTimer = 0;
+            this.scalingIncreaseInterval = Math.max(30000, this.scalingIncreaseInterval - 20000);
         }
     }
 }

@@ -36,7 +36,6 @@ export class Bullet extends ex.Actor {
     onPostUpdate(engine: ex.Engine, delta: number): void {
         // Remove bullet if out of bounds
         if (this.pos.x < 0 || this.pos.x > engine.drawWidth || this.pos.y < 0 || this.pos.y > engine.drawHeight) {
-            console.log("Bullet out of bounds, removing.");
             this.kill();
             return;
         }
@@ -44,7 +43,6 @@ export class Bullet extends ex.Actor {
         const travelled = this.pos.distance(this.startPos);
 
         if (travelled > this.range) {
-            console.log("Bullet exceeded range, removing.");
             this.kill();
         }
     }

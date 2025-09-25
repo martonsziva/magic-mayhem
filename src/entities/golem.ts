@@ -2,15 +2,15 @@ import * as ex from "excalibur";
 import { Enemy } from "./enemy";
 
 export class Golem extends Enemy {
-  constructor() {
-    super({
-      speed: 90,
+  constructor(scaling: number) {
+    super(scaling, {
+      speed: 80,
       maxHealth: 600,
-      reward: 40,
+      reward: 36,
       damage: 10,
       width: 60,
       height: 60,
-      color: ex.Color.Black,
+      color: ex.Color.Brown,
     });
   }
 }

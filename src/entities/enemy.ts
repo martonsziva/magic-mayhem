@@ -32,7 +32,7 @@ export abstract class Enemy extends ex.Actor {
 
   public eventEmitter = new ex.EventEmitter<EnemyEvents>();
 
-  constructor(config: EnemyConfig) {
+  constructor(scaling: number,config: EnemyConfig) {
     super({
       pos: path[0].clone(),
       width: config.width,
@@ -40,9 +40,9 @@ export abstract class Enemy extends ex.Actor {
       color: config.color,
     });
 
-    this.speed = config.speed;
-    this.maxHealth = config.maxHealth;
-    this.hitPoints = config.maxHealth;
+    this.speed = config.speed * scaling;
+    this.maxHealth = config.maxHealth * scaling;
+    this.hitPoints = config.maxHealth * scaling;
     this.reward = config.reward;
     this.damage = config.damage;
 
