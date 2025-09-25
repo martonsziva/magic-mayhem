@@ -1,0 +1,30 @@
+import * as ex from 'excalibur';
+import { GameScene } from './gameScene';
+import { MainConfig } from '../config/mainConfig';
+
+export class MenuScene extends ex.Scene {
+    public onInitialize(engine: ex.Engine): void {
+        const welcomeLabel = new ex.Label({
+            text: `Magic Mayhem!`,
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2),
+            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Blue }),
+        });
+        this.add(welcomeLabel);
+
+        const startLabel = new ex.Label({
+            text: 'START',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 100),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Green })
+        });
+        this.add(startLabel);
+
+        startLabel.on('pointerdown', () => {
+            const newGameScene = new GameScene(); 
+            if('gameScene' in engine.scenes) {
+                engine.removeScene('gameScene');
+            }
+            engine.addScene('gameScene', newGameScene);
+            engine.goToScene('gameScene');
+        });
+    }
+}

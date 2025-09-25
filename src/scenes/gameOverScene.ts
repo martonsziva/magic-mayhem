@@ -1,6 +1,7 @@
 import * as ex from 'excalibur';
 import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
+import { MenuScene } from './menuScene';
 
 export class GameOverScene extends ex.Scene {
     private score: number;
@@ -32,6 +33,22 @@ export class GameOverScene extends ex.Scene {
             }
             engine.addScene('gameScene', newGameScene);
             engine.goToScene('gameScene');
+        });
+
+        const menuLabel = new ex.Label({
+            text: 'Return to Menu',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 200),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
+        });
+        this.add(menuLabel);
+        
+        menuLabel.on('pointerdown', () => {
+            const menuScene = new MenuScene();
+            if('menuScene' in engine.scenes) {
+                engine.removeScene('menuScene');
+            }
+            engine.addScene('menuScene', menuScene);
+            engine.goToScene('menuScene');
         });
     }
 }

@@ -1,6 +1,6 @@
 import * as ex from 'excalibur';
-import { GameScene } from './scenes/gameScene';
 import { MainConfig } from './config/mainConfig';
+import { MenuScene } from './scenes/menuScene';
 
 export class Game {
     private gameEngine: ex.Engine;
@@ -12,11 +12,11 @@ export class Game {
             canvasElementId: 'gameCanvas',
             backgroundColor: ex.Color.LightGray,
             scenes: {
-                gameScene: new GameScene()
+                menuScene: new MenuScene(),
             }
         });
 
-        this.gameEngine.goToScene('gameScene');
+        this.gameEngine.goToScene('menuScene');
         this.gameEngine.start();
     }
 }
