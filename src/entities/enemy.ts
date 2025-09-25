@@ -4,6 +4,7 @@ import { path, totalPathLength } from '../utility/pathManager';
 export interface EnemyEvents {
   killed: { reward: number };
   escaped: { damage: number };
+  spawnOnDeath?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number };
 }
 
 export interface EnemyConfig {
@@ -32,9 +33,12 @@ export abstract class Enemy extends ex.Actor {
 
   public eventEmitter = new ex.EventEmitter<EnemyEvents>();
 
-  constructor(scaling: number,config: EnemyConfig) {
+  constructor(scaling: number,  pos: ex.Vector = path[0].clone(),
+    wayPointIndex: number = 0,
+    distanceTraveled: number = 0,
+    config: EnemyConfig) {
     super({
-      pos: path[0].clone(),
+      pos: pos,
       width: config.width,
       height: config.height,
       color: config.color,
@@ -45,6 +49,9 @@ export abstract class Enemy extends ex.Actor {
     this.hitPoints = config.maxHealth * scaling;
     this.reward = config.reward;
     this.damage = config.damage;
+
+    this.wayPointIndex = wayPointIndex;
+    this.distanceTraveled = distanceTraveled;
 
     // health bar
     this.healthBarBg = new ex.Actor({ pos: new ex.Vector(0, -this.height/2 - 6),
@@ -64,12 +71,13 @@ export abstract class Enemy extends ex.Actor {
     this.addChild(this.healthBarBg);
     this.addChild(this.healthBarFg);
   }
+  
 
   public get progressPercent(): number {
     return (this.distanceTraveled / totalPathLength) * 100;
   }
 
-  public killByPlayer(): void {
+  protected killByPlayer(): void {
     if (!this.isAlive) return;
     this.isAlive = false;
     this.kill();

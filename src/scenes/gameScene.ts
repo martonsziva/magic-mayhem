@@ -7,6 +7,7 @@ import { Golem } from '../entities/golem';
 import { Enemy } from '../entities/enemy';
 import { GameOverScene } from './gameOverScene';
 import { Bat } from '../entities/bat';
+import { MegaGolem } from '../entities/megaGolem';
 
 export class GameScene extends ex.Scene {
     private player: Player;
@@ -32,6 +33,11 @@ export class GameScene extends ex.Scene {
     private batSpawnIntervalStep: number = 2500;
     private batMinSpawnInterval: number = 20000;
 
+    private megaGolemSpawnInterval: number = 80000; //ms
+    private megaGolemSpawnTimer: number = 0;
+    private megaGolemSpawnIntervalStep: number = 10000;
+    private megaGolemMinSpawnInterval: number = 5000;
+
     private scalingIncreaseInterval: number = 90000;
     private scalingTimer: number = 0;
     private scaling: number = 1.0;
@@ -50,8 +56,27 @@ export class GameScene extends ex.Scene {
         return this.enemies;
     }
 
-    public spawnEnemy<T extends Enemy>(EnemyClass: new (scaling: number) => T): void {
-        const enemy = new EnemyClass(this.scaling);
+    public spawnEnemy<T extends Enemy>(EnemyClass: new (scaling: number,
+        pos?: ex.Vector,
+        wayPointIndex?: number,
+        distanceTraveled?: number) => T, data?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number }): void {
+        console.log("data", {...data});
+        const enemy = data ? new EnemyClass(this.scaling, data.pos, data.wayPointIndex, data.distanceTraveled): new EnemyClass(this.scaling, path[0].clone(), 0, 0);
+
+        console.log("enemy", {...enemy});
+        enemy.eventEmitter.on('spawnOnDeath', (data) => {
+            console.log(`Spawning additional enemies due to ${enemy.constructor.name} death`);
+            for(let i = 0; i< 3; i++) {
+                setTimeout(() => {
+                    this.spawnEnemy(Bat, data);
+                }, i * 100);
+            }
+            for(let i = 0; i < 2; i++) {
+                setTimeout(() => {
+                    this.spawnEnemy(Golem, data);
+                }, i * 50);
+            }
+        });
 
         enemy.eventEmitter.on("killed", (e) => {
             this.player.setGems(this.player.getGems() + e.reward);
@@ -98,6 +123,7 @@ export class GameScene extends ex.Scene {
         this.enemySpawnTimer += elapsed;
         this.golemSpawnTimer += elapsed;
         this.batSpawnTimer += elapsed;
+        this.megaGolemSpawnTimer += elapsed;
         this.scalingTimer += elapsed;
         if (this.enemySpawnTimer >= this.enemySpawnInterval) {
             this.spawnEnemy(Imp);
@@ -126,6 +152,14 @@ export class GameScene extends ex.Scene {
                 this.batSpawnInterval = Math.max(this.batMinSpawnInterval, this.batSpawnInterval - this.batSpawnIntervalStep);
             }
             this.batWaveCount += this.batWaveIncrease;
+        }
+        if(this.megaGolemSpawnTimer >= this.megaGolemSpawnInterval) {
+            this.spawnEnemy(MegaGolem);
+            this.megaGolemSpawnTimer = 0;
+
+            if(this.megaGolemSpawnInterval > this.megaGolemMinSpawnInterval) {
+                this.megaGolemSpawnInterval = Math.max(this.megaGolemMinSpawnInterval, this.megaGolemSpawnInterval - this.megaGolemSpawnIntervalStep);
+            }
         }
         if(this.scalingTimer >= this.scalingIncreaseInterval) {
             this.scaling += 0.1;
