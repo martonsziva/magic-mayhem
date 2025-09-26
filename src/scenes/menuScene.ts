@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { ScoreService } from '../score/scoreService';
+import { HighScoresScene } from './highScoresScene';
 
 export class MenuScene extends ex.Scene {
     private scoreService: ScoreService = new ScoreService();
@@ -39,11 +40,12 @@ export class MenuScene extends ex.Scene {
 
         logHighScoreLabel.on('pointerdown', () => {
             console.log("Logging high score...");
-            this.scoreService?.logHighScores().then(() => {
-                console.log("High score logged successfully");
-            }).catch(err => {
-                console.error("Error logging high score:", err);
-            });
+            const newHighScoresScene = new HighScoresScene();
+            if('highScoresScene' in engine.scenes) {
+                engine.removeScene('highScoresScene');
+            }
+            engine.addScene('highScoresScene', newHighScoresScene);
+            engine.goToScene('highScoresScene');
         });
     }
 }

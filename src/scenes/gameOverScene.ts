@@ -4,6 +4,8 @@ import { MainConfig } from '../config/mainConfig';
 import { MenuScene } from './menuScene';
 import { ScoreService } from '../score/scoreService';
 import { Score } from '../score/score';
+import { TextInput } from '../input/textInput';
+import { AddHighScoreScene } from './addHighScoreScene';
 
 export class GameOverScene extends ex.Scene {
     private score: number;
@@ -62,13 +64,12 @@ export class GameOverScene extends ex.Scene {
         this.add(postHighScoreLabel);
         
         postHighScoreLabel.on('pointerdown', () => {
-            console.log("Posting high score...");
-            const newScore: Score = { username: "Test_bela", score: this.score };
-            this.scoreService?.postScore(newScore).then(() => {
-                console.log("High score posted successfully");
-            }).catch(err => {
-                console.error("Error posting high score:", err);
-            });
+            const addHighScoreScene = new AddHighScoreScene(this.score);
+            if('addHighScoreScene' in engine.scenes) {
+                engine.removeScene('addHighScoreScene');
+            }
+            engine.addScene('addHighScoreScene', addHighScoreScene);
+            engine.goToScene('addHighScoreScene');
         });
     }
 }
