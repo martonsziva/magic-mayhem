@@ -13,7 +13,7 @@ export class MegaGolem extends Enemy {
       damage: 10,
       width: 80,
       height: 80,
-      color: ex.Color.ExcaliburBlue,
+      color: ex.Color.Purple,
     });
   }
 

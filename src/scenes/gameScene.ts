@@ -165,7 +165,7 @@ export class GameScene extends ex.Scene {
             this.scaling += 0.1;
             console.log(`Scaling increased to ${this.scaling.toFixed(1)}`); 
             this.scalingTimer = 0;
-            this.scalingIncreaseInterval = Math.max(30000, this.scalingIncreaseInterval - 20000);
+            this.scalingIncreaseInterval = Math.max(20000, this.scalingIncreaseInterval - 30000);
         }
     }
 }

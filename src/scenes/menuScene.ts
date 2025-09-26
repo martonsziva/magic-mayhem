@@ -1,8 +1,11 @@
 import * as ex from 'excalibur';
 import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
+import { ScoreService } from '../score/scoreService';
 
 export class MenuScene extends ex.Scene {
+    private scoreService: ScoreService = new ScoreService();
+
     public onInitialize(engine: ex.Engine): void {
         const welcomeLabel = new ex.Label({
             text: `Magic Mayhem!`,
@@ -25,6 +28,22 @@ export class MenuScene extends ex.Scene {
             }
             engine.addScene('gameScene', newGameScene);
             engine.goToScene('gameScene');
+        });
+
+         const logHighScoreLabel = new ex.Label({
+            text: 'High Scores',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 200),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Yellow })
+        });
+        this.add(logHighScoreLabel);
+
+        logHighScoreLabel.on('pointerdown', () => {
+            console.log("Logging high score...");
+            this.scoreService?.logHighScores().then(() => {
+                console.log("High score logged successfully");
+            }).catch(err => {
+                console.error("Error logging high score:", err);
+            });
         });
     }
 }

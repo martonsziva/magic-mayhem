@@ -2,9 +2,12 @@ import * as ex from 'excalibur';
 import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { MenuScene } from './menuScene';
+import { ScoreService } from '../score/scoreService';
+import { Score } from '../score/score';
 
 export class GameOverScene extends ex.Scene {
     private score: number;
+    private scoreService: ScoreService = new ScoreService();
 
     constructor(score: number) {
         super();
@@ -49,6 +52,23 @@ export class GameOverScene extends ex.Scene {
             }
             engine.addScene('menuScene', menuScene);
             engine.goToScene('menuScene');
+        });
+
+        const postHighScoreLabel = new ex.Label({
+            text: 'Post High Score',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 300),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
+        });
+        this.add(postHighScoreLabel);
+        
+        postHighScoreLabel.on('pointerdown', () => {
+            console.log("Posting high score...");
+            const newScore: Score = { username: "Test_bela", score: this.score };
+            this.scoreService?.postScore(newScore).then(() => {
+                console.log("High score posted successfully");
+            }).catch(err => {
+                console.error("Error posting high score:", err);
+            });
         });
     }
 }
