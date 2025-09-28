@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface ScoreRepository extends JpaRepository<Score, Long> {
     List<Score> findTop10ByOrderByScoreDesc();
+    long countByScoreGreaterThan(Integer score);
 }

@@ -20,8 +20,14 @@ public class ScoreController {
     }
 
     @PostMapping
-    public Score addNewScore(@RequestBody Score newScore) {
-        return scoreRepository.save(newScore);
+    public ScoreResponse addNewScore(@RequestBody Score newScore) {
+        Score savedScore = scoreRepository.save(newScore);
+        List<Score> topScores = scoreRepository.findTop10ByOrderByScoreDesc();
+
+        long higherScores = scoreRepository.countByScoreGreaterThan(savedScore.getScore());
+        int rank = (int) higherScores + 1;
+
+        return new ScoreResponse(topScores, rank);
     }
 
     @GetMapping("/top10")
