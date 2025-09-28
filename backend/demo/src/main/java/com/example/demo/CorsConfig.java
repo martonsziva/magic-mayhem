@@ -13,7 +13,11 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
+<<<<<<< HEAD
                         .allowedOriginPatterns("*") // "http://localhost:5173", "http://192.168.0.206:5173"
+=======
+                        .allowedOrigins("*") // "http://localhost:5173", "http://192.168.0.206:5173"
+>>>>>>> 5acf61dc99e7c97a39c7de1ce016bd11d381b59a
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
                         .allowCredentials(true);
