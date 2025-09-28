@@ -4,6 +4,7 @@ import { MainConfig } from '../config/mainConfig';
 import { ScoreService } from '../score/scoreService';
 import { Score } from '../score/score';
 import { TextInput } from '../input/textInput';
+import { HighScoresScene } from './highScoresScene';
 
 export class AddHighScoreScene extends ex.Scene {
     private scoreService: ScoreService = new ScoreService();
@@ -39,9 +40,15 @@ export class AddHighScoreScene extends ex.Scene {
             const username = input.getValue() || "Anonymous";
             console.log("Posting high score...");
             const newScore: Score = { username: username, score: this.score };
-            this.scoreService?.postScore(newScore).then(() => {
+            this.scoreService?.postScore(newScore).then(response => {
                 console.log("High score posted successfully");
-                engine.goToScene('menuScene');
+
+                const newHighScoresScene = new HighScoresScene(response.newScoreRank);
+                if('highScoresScene' in engine.scenes) {
+                    engine.removeScene('highScoresScene');  
+                }
+                engine.addScene('highScoresScene', newHighScoresScene);
+                engine.goToScene('highScoresScene');
             }).catch(err => {
                 console.error("Error posting high score:", err);
             });

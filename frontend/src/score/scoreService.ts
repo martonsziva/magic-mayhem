@@ -1,7 +1,8 @@
 import { Score } from "./score";
+import { ScoreResponse } from "./scoreResponse";
 
 export class ScoreService {
-    private apiUrl = 'http://localhost:8080/api/scores';
+    private apiUrl = 'http://192.168.0.206:8080/api/scores'; // ip for testing on local network: 192.168.0.206
 
     public async getHighScores(): Promise<Score[]> {
         const response = await fetch(this.apiUrl, {
@@ -38,7 +39,7 @@ export class ScoreService {
         }
     }
 
-    public async postScore(score: Score): Promise<void> {
+    public async postScore(score: Score): Promise<ScoreResponse> {
         const response = await fetch(this.apiUrl, {
             method: 'POST',
             headers: {
@@ -49,5 +50,6 @@ export class ScoreService {
         if (!response.ok) {
             throw new Error('Failed to post high score');
         }
+        return await response.json();
     }
 }

@@ -8,6 +8,12 @@ export class HighScoresScene extends ex.Scene {
     private scoreService: ScoreService = new ScoreService();
 
     private highScores: Score[] = [];
+    private highlightRank?: number;
+
+    constructor(highlightRank?: number) {
+        super();
+        this.highlightRank = highlightRank;
+    }
 
     public onInitialize(engine: ex.Engine): void {
         this.scoreService.getTop10HighScore().then(scores => {
@@ -17,6 +23,15 @@ export class HighScoresScene extends ex.Scene {
         }).catch(err => {
             console.error("Error fetching high scores:", err);
         });
+
+        if (this.highlightRank) {
+            const rankLabel = new ex.Label({
+                text: `Your rank: ${this.highlightRank}`,
+                pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 50),
+                font: new ex.Font({ size: 32, family: 'Arial', color: ex.Color.Yellow })
+            });
+            this.add(rankLabel);
+        }
 
         const returnToMenuLabel = new ex.Label({
             text: 'Return to Menu',
