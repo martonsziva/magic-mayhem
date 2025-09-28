@@ -1,12 +1,9 @@
 import * as ex from 'excalibur';
 import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
-import { ScoreService } from '../score/scoreService';
 import { HighScoresScene } from './highScoresScene';
 
 export class MenuScene extends ex.Scene {
-    private scoreService: ScoreService = new ScoreService();
-
     public onInitialize(engine: ex.Engine): void {
         const welcomeLabel = new ex.Label({
             text: `Magic Mayhem!`,

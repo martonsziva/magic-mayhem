@@ -10,7 +10,7 @@ export class HighScoresScene extends ex.Scene {
     private highScores: Score[] = [];
 
     public onInitialize(engine: ex.Engine): void {
-        this.scoreService.getHighScores().then(scores => {
+        this.scoreService.getTop10HighScore().then(scores => {
             this.highScores = scores;
             console.log("Fetched high scores:", this.highScores);
             this.displayHighScores();

@@ -16,6 +16,19 @@ export class ScoreService {
         return await response.json();
     }
 
+    public async getTop10HighScore(): Promise<Score[]> {
+        const response = await fetch(`${this.apiUrl}/top10`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        if (!response.ok) {
+            throw new Error('Failed to fetch top 10 high scores');
+        }
+        return await response.json();
+    }
+
     public async logHighScores(): Promise<void> {
         try {
             const scores = await this.getHighScores();
