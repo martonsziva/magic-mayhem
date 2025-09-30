@@ -139,10 +139,12 @@ export class Player extends ex.Actor {
         this.move(keysPressed);
 
         if(keysPressed.includes(ex.Keys.Digit1)) {
+            this.hud.updateSelectedTurret(0);
             this.selectedTurretOptionIndex = 0;
         }
 
         if(keysPressed.includes(ex.Keys.Digit2)) {
+            this.hud.updateSelectedTurret(1);
             this.selectedTurretOptionIndex = 1;
         }
 
