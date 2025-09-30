@@ -13,7 +13,7 @@ export class Bat extends Enemy {
       reward: 10,
       damage: 2,
       width: 45,
-      height: 30,
+      height: 25,
       color: ex.Color.Transparent,
     });
 

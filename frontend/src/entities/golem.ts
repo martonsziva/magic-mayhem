@@ -11,7 +11,7 @@ export class Golem extends Enemy {
       speed: 80,
       maxHealth: 600,
       reward: 28,
-      damage: 10,
+      damage: 4,
       width: 75,
       height: 75,
       color: ex.Color.Transparent,

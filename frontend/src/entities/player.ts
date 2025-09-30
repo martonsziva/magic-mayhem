@@ -6,6 +6,8 @@ import { GameScene } from '../scenes/gameScene';
 import { Enemy } from './enemy';
 import { Bullet } from './bullet';
 import { Resources } from '../utility/resources';
+import { SingleShooter } from './singleShooter';
+import { MultiShooter } from './multiShooter';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -19,6 +21,9 @@ export class Player extends ex.Actor {
     private turrets: Turret[];
     private lastTurretPlacementTime: number = 0;
     private readonly turretPlacementInterval: number = 500;
+
+    private turretOptions = [SingleShooter, MultiShooter];
+    private selectedTurretOptionIndex: number = 0;
 
     //resources
     private gems: number;
@@ -103,7 +108,10 @@ export class Player extends ex.Actor {
 
     private spawnTurret(): void {
         const currentTime = Date.now();
-        if(this.gems < Turret.BUILDING_COST) {
+
+        const newTurretClass = this.turretOptions[this.selectedTurretOptionIndex];
+
+        if(this.gems < newTurretClass.BUILDING_COST) {
             return;
         }
         if(currentTime - this.lastTurretPlacementTime < this.turretPlacementInterval) {
@@ -117,10 +125,10 @@ export class Player extends ex.Actor {
             }
         }
 
-        this.gems -= Turret.BUILDING_COST;
+        this.gems -= newTurretClass.BUILDING_COST;
         this.hud.updateCashLbl(this.gems);
         this.lastTurretPlacementTime = currentTime;
-        const turret = new Turret(this.pos, this.gameScene);
+        const turret = new newTurretClass(this.pos, this.gameScene);
         this.turrets.push(turret);
         this.gameScene.add(turret);
     }
@@ -129,6 +137,14 @@ export class Player extends ex.Actor {
         const keysPressed = this.getPressedKeys(engine);
 
         this.move(keysPressed);
+
+        if(keysPressed.includes(ex.Keys.Digit1)) {
+            this.selectedTurretOptionIndex = 0;
+        }
+
+        if(keysPressed.includes(ex.Keys.Digit2)) {
+            this.selectedTurretOptionIndex = 1;
+        }
 
         if(keysPressed.includes(ex.Keys.Space)) {
             this.spawnTurret();

@@ -1,94 +1,84 @@
 import * as ex from 'excalibur';
-import { Bullet } from './bullet';
 import { GameScene } from '../scenes/gameScene';
 import { Enemy } from './enemy';
-import { Resources } from '../utility/resources';
+
+export abstract class Turret extends ex.Actor {
+  protected radius: number;
+  protected firerate: number;
+  protected damage: number;
+
+  protected lastShotTime = 0;
+  protected engine: ex.Engine | null = null;
+  protected gameScene: GameScene;
 
 
-//TODO: make this class abstract -> implement more different turret types
+  constructor(
+    spawnPos: ex.Vector,
+    gameScene: GameScene,
+    options: {
+      radius?: number;
+      firerate?: number;
+      damage?: number;
+    } = {}
+  ) {
+    super({
+      pos: spawnPos,
+      width: 50,
+      height: 50,
+      color: ex.Color.Transparent,
+    });
 
-export class Turret extends ex.Actor {
-    public static readonly BUILDING_COST = 50;
+    this.radius = options.radius ?? 250;
+    this.firerate = options.firerate ?? 400;
+    this.damage = options.damage ?? 5;
+    this.gameScene = gameScene;
+  }
 
-    private radius = 250;
-    private firerate = 400; //ms
-    private lastShotTime = 0;
-    private damage = 5;
 
-    // private enemies: ex.Actor[] = [];
+  onInitialize(engine: ex.Engine): void {
+    this.engine = engine;
+  }
 
-    private engine: ex.Engine | null = null;
+  protected findClosestEnemy(): Enemy | null {
+    let closestEnemy: Enemy | null = null;
+    let closestDistance = Infinity;
 
-    private gameScene: GameScene;
-
-    constructor(spawnPos: ex.Vector, gameScene: GameScene) {
-        super({
-            pos: spawnPos,
-            width: 50,
-            height: 50,
-            color: ex.Color.Transparent,    
-        })
-        const sprite = Resources.Turret.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
-        
-        this.gameScene = gameScene;
+    for (const enemy of this.gameScene.getEnemies()) {
+      const dist = this.pos.distance(enemy.pos);
+      if (dist <= this.radius && dist < closestDistance) {
+        closestEnemy = enemy;
+        closestDistance = dist;
+      }
     }
+    return closestEnemy;
+  }
 
-    //? Maybe use gameScene instead of engine
-    onInitialize(engine: ex.Engine): void {
-        this.engine = engine;
+  protected findFirstEnemy(): Enemy | null {
+    let firstEnemy: Enemy | null = null;
+    let maxProgress = -1;
+
+    for (const enemy of this.gameScene.getEnemies()) {
+      if (enemy.progressPercent > maxProgress && this.pos.distance(enemy.pos) <= this.radius) {
+        firstEnemy = enemy;
+        maxProgress = enemy.progressPercent;
+      }
     }
+    return firstEnemy;
+  }
 
-    private findClosestEnemy(): Enemy | null {
-        let closestEnemy: Enemy | null = null;
-        let closestDistance = Infinity;
+  public onPreUpdate(): void {
+    const target = this.findFirstEnemy();
+    if (target) {
+      const dir = target.pos.sub(this.pos).normalize();
+      this.rotation = Math.atan2(dir.y, dir.x);
 
-        for (const enemy of this.gameScene.getEnemies()) {
-            const dist = this.pos.distance(enemy.pos);
-            if(dist <= this.radius && dist < closestDistance) {
-                closestEnemy = enemy;
-                closestDistance = dist;
-            }
-        }
-        return closestEnemy;
+      const now = Date.now();
+      if (now - this.lastShotTime >= this.firerate) {
+        this.shoot(target, dir);
+        this.lastShotTime = now;
+      }
     }
+  }
 
-    private findFirstEnemy(): Enemy | null {
-        let firstEnemy: Enemy | null = null;
-        let maxProgress = -1;
-
-        for (const enemy of this.gameScene.getEnemies()) {
-            if(enemy.progressPercent > maxProgress && this.pos.distance(enemy.pos) <= this.radius) {
-                firstEnemy = enemy;
-                maxProgress = enemy.progressPercent;
-            }
-        }
-
-        return firstEnemy;
-    }
-
-    public onPreUpdate(): void {
-        const closest = this.findFirstEnemy();
-        if (closest) {
-            const dir = closest.pos.sub(this.pos).normalize();
-            this.rotation = Math.atan2(dir.y, dir.x);
-        
-    
-            const now = Date.now();
-            if (now - this.lastShotTime >= this.firerate) {
-              this.shoot(closest, dir);
-              this.lastShotTime = now;
-            }
-        }
-    }
-
-    private shoot(target: ex.Actor, dir: ex.Vector): void {
-        const mouthOffset = dir.scale(this.width / 2); 
-        const spawnPos = this.pos.add(mouthOffset);
-
-        const bullet = new Bullet(spawnPos.x, spawnPos.y, target.pos.x, target.pos.y, this.radius + 50, this.damage);
-        this.engine?.add(bullet);
-    }
+  protected abstract shoot(target: ex.Actor, dir: ex.Vector): void;
 }
