@@ -7,8 +7,8 @@ export class MegaGolem extends Enemy {
     wayPointIndex: number = 0,
     distanceTraveled: number = 0) {
     super(scaling, pos, wayPointIndex, distanceTraveled, {
-      speed: 70,
-      maxHealth: 1000, 
+      speed: 42,
+      maxHealth: 1100, 
       reward: 40,
       damage: 10,
       width: 80,

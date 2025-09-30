@@ -10,7 +10,7 @@ export class Player extends ex.Actor {
     private readonly SPEED = 350;
     private readonly radius = 300;
 
-    private firerate = 200; //ms
+    private firerate = 135; //ms
     private lastShotTime = 0;
     private damage = 4;
 

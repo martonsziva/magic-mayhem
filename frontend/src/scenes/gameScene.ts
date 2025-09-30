@@ -23,7 +23,7 @@ export class GameScene extends ex.Scene {
 
     private golemSpawnInterval: number = 15000; //ms
     private golemSpawnTimer: number = 0;
-    private golemSpawnIntervalStep: number = 500;
+    private golemSpawnIntervalStep: number = 300;
     private golemMinSpawnInterval: number = 5000;
 
     private batSpawnInterval: number = 35000;
@@ -33,12 +33,12 @@ export class GameScene extends ex.Scene {
     private batSpawnIntervalStep: number = 2500;
     private batMinSpawnInterval: number = 20000;
 
-    private megaGolemSpawnInterval: number = 80000; //ms
+    private megaGolemSpawnInterval: number = 70000; //ms
     private megaGolemSpawnTimer: number = 0;
     private megaGolemSpawnIntervalStep: number = 10000;
     private megaGolemMinSpawnInterval: number = 5000;
 
-    private scalingIncreaseInterval: number = 90000;
+    private scalingIncreaseInterval: number = 75000;
     private scalingTimer: number = 0;
     private scaling: number = 1.0;
     
@@ -165,7 +165,7 @@ export class GameScene extends ex.Scene {
             this.scaling += 0.1;
             console.log(`Scaling increased to ${this.scaling.toFixed(1)}`); 
             this.scalingTimer = 0;
-            this.scalingIncreaseInterval = Math.max(20000, this.scalingIncreaseInterval - 30000);
+            this.scalingIncreaseInterval = Math.max(20000, this.scalingIncreaseInterval - 35000);
         }
     }
 }
