@@ -102,6 +102,14 @@ export class Player extends ex.Actor {
         if(currentTime - this.lastTurretPlacementTime < this.turretPlacementInterval) {
             return;
         }
+
+        const minDistance = 50; 
+        for (const t of this.turrets) {
+            if (this.pos.distance(t.pos) < minDistance) {
+                return;
+            }
+        }
+
         this.gems -= Turret.BUILDING_COST;
         this.hud.updateCashLbl(this.gems);
         this.lastTurretPlacementTime = currentTime;
