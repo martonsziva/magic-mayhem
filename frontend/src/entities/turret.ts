@@ -75,10 +75,8 @@ export class Turret extends ex.Actor {
         }
     }
 
-    private shoot(enemy: ex.Actor): void {
-        //TODO: implement shooting - enemy loses hp, spawn bullet
-        const bullet = new Bullet(this.pos.x, this.pos.y, enemy.pos.x, enemy.pos.y, this.radius + 50, this.damage);
+    private shoot(target: ex.Actor): void {
+        const bullet = new Bullet(this.pos.x, this.pos.y, target.pos.x, target.pos.y, this.radius + 50, this.damage);
         this.engine?.add(bullet);
-        // console.log(`Shooting at enemy at ${enemy.pos.x}, ${enemy.pos.y}`);
     }
 }

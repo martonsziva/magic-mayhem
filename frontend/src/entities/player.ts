@@ -3,9 +3,16 @@ import { MainConfig } from '../config/mainConfig';
 import { Turret } from './turret';
 import { HUD } from '../ui/hud';
 import { GameScene } from '../scenes/gameScene';
+import { Enemy } from './enemy';
+import { Bullet } from './bullet';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
+    private readonly radius = 300;
+
+    private firerate = 200; //ms
+    private lastShotTime = 0;
+    private damage = 4;
 
     //turrets
     private turrets: Turret[];
@@ -111,5 +118,33 @@ export class Player extends ex.Actor {
         if(keysPressed.includes(ex.Keys.Space)) {
             this.spawnTurret();
         }
+         const now = Date.now();
+        if (now - this.lastShotTime < this.firerate) return;
+
+        let closest: Enemy | null = this.findClosestEnemy();
+
+        if(closest) {
+            this.shoot(closest);
+            this.lastShotTime = now;
+        }
+    }
+
+    private findClosestEnemy(): Enemy | null {
+            let closestEnemy: Enemy | null = null;
+            let closestDistance = Infinity;
+    
+            for (const enemy of this.gameScene.getEnemies()) {
+                const dist = this.pos.distance(enemy.pos);
+                if(dist <= this.radius && dist < closestDistance) {
+                    closestEnemy = enemy;
+                    closestDistance = dist;
+                }
+            }
+            return closestEnemy;
+        }
+
+    public shoot(target: Enemy): void {
+        const bullet = new Bullet(this.pos.x, this.pos.y, target.pos.x, target.pos.y, this.radius + 50, this.damage);
+        this.gameScene.add(bullet);
     }
 }

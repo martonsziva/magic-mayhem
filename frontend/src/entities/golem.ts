@@ -9,7 +9,7 @@ export class Golem extends Enemy {
     super(scaling, pos, wayPointIndex, distanceTraveled, {
       speed: 80,
       maxHealth: 600,
-      reward: 36,
+      reward: 32,
       damage: 10,
       width: 60,
       height: 60,
