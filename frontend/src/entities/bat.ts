@@ -1,19 +1,25 @@
 import * as ex from "excalibur";
 import { Enemy } from "./enemy";
 import { path } from "../utility/pathManager";
+import { Resources } from "../utility/resources";
 
 export class Bat extends Enemy {
   constructor(scaling: number, pos: ex.Vector = path[0].clone(),
     wayPointIndex: number = 0,
     distanceTraveled: number = 0) {
     super(scaling, pos, wayPointIndex, distanceTraveled, {
-      speed: 205,
+      speed: 230,
       maxHealth: 75,
       reward: 10,
       damage: 2,
-      width: 25,
-      height: 25,
-      color: ex.Color.Black,
+      width: 45,
+      height: 30,
+      color: ex.Color.Transparent,
     });
+
+    const sprite = Resources.Bat.toSprite();
+    sprite.width = this.width;
+    sprite.height = this.height;
+    this.graphics.use(sprite);
   }
 }

@@ -1,6 +1,7 @@
 import * as ex from 'excalibur';
 import { Imp } from './imp';
 import { Enemy } from './enemy';
+import { Resources } from '../utility/resources';
 
 export class Bullet extends ex.Actor {
     private readonly SPEED: number = 1000;
@@ -11,10 +12,16 @@ export class Bullet extends ex.Actor {
     constructor(x: number, y: number, targetX: number, targetY: number, range: number, damage: number) {
         super({
             pos: new ex.Vector(x, y),
-            width: 10,
-            height: 10,
-            color: ex.Color.Yellow,
+            width: 16,
+            height: 16,
+            color: ex.Color.Transparent,
         });
+
+        const sprite = ex.Sprite.from(Resources.Bullet);
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+
         this.range = range;
         this.startPos = new ex.Vector(x, y);
         this.damage = damage;

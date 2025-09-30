@@ -10,7 +10,7 @@ export class PathDrawer extends ex.Actor {
         anchor: ex.Vector.Zero
       });
       this.path = path;
-      this.drawingColor = ex.Color.DarkGray;
+      this.drawingColor = ex.Color.fromRGB(46,111,64);
     }
 
     onInitialize(): void {

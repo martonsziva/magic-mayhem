@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { Bullet } from './bullet';
 import { GameScene } from '../scenes/gameScene';
 import { Enemy } from './enemy';
+import { Resources } from '../utility/resources';
 
 
 //TODO: make this class abstract -> implement more different turret types
@@ -25,8 +26,13 @@ export class Turret extends ex.Actor {
             pos: spawnPos,
             width: 50,
             height: 50,
-            color: ex.Color.Red,    
+            color: ex.Color.Transparent,    
         })
+        const sprite = Resources.Turret.toSprite();
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+        
         this.gameScene = gameScene;
     }
 
@@ -64,19 +70,25 @@ export class Turret extends ex.Actor {
     }
 
     public onPreUpdate(): void {
-        const now = Date.now();
-        if (now - this.lastShotTime < this.firerate) return;
-
-        let closest: Enemy | null = this.findFirstEnemy();
-
-        if(closest) {
-            this.shoot(closest);
-            this.lastShotTime = now;
+        const closest = this.findFirstEnemy();
+        if (closest) {
+            const dir = closest.pos.sub(this.pos).normalize();
+            this.rotation = Math.atan2(dir.y, dir.x);
+        
+    
+            const now = Date.now();
+            if (now - this.lastShotTime >= this.firerate) {
+              this.shoot(closest, dir);
+              this.lastShotTime = now;
+            }
         }
     }
 
-    private shoot(target: ex.Actor): void {
-        const bullet = new Bullet(this.pos.x, this.pos.y, target.pos.x, target.pos.y, this.radius + 50, this.damage);
+    private shoot(target: ex.Actor, dir: ex.Vector): void {
+        const mouthOffset = dir.scale(this.width / 2); 
+        const spawnPos = this.pos.add(mouthOffset);
+
+        const bullet = new Bullet(spawnPos.x, spawnPos.y, target.pos.x, target.pos.y, this.radius + 50, this.damage);
         this.engine?.add(bullet);
     }
 }

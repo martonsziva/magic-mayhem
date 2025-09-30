@@ -44,6 +44,8 @@ export abstract class Enemy extends ex.Actor {
       color: config.color,
     });
 
+    this.collider.set(ex.Shape.Circle(this.width / 2));
+
     this.speed = config.speed * scaling;
     this.maxHealth = config.maxHealth * scaling;
     this.hitPoints = config.maxHealth * scaling;
@@ -65,7 +67,7 @@ export abstract class Enemy extends ex.Actor {
         width: 50,
         height: 6,
         color: ex.Color.Red,
-        anchor: ex.Vector.Zero // Anchor it to the left 
+        anchor: ex.Vector.Zero, // Anchor it to the left
     });
 
     this.addChild(this.healthBarBg);
@@ -100,6 +102,8 @@ export abstract class Enemy extends ex.Actor {
     const target = path[this.wayPointIndex];
     const direction = target.sub(this.pos).normalize();
     this.vel = direction.scale(this.speed);
+
+    this.rotation = Math.atan2(direction.y, direction.x);
 
     const moveDist = this.speed * (delta / 1000);
     this.distanceTraveled += moveDist;

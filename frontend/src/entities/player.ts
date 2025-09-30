@@ -5,6 +5,7 @@ import { HUD } from '../ui/hud';
 import { GameScene } from '../scenes/gameScene';
 import { Enemy } from './enemy';
 import { Bullet } from './bullet';
+import { Resources } from '../utility/resources';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -51,10 +52,16 @@ export class Player extends ex.Actor {
     constructor(gameScene: GameScene) {
         super({
             pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
-            width: 50,
-            height: 50,
-            color: ex.Color.Blue,    
+            width: 70,
+            height: 70,
+            color: ex.Color.Transparent,    
         })
+
+        const sprite = Resources.Player.toSprite();
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+        
         this.gameScene = gameScene;
         this.turrets = [];
         this.gems = MainConfig.STARTING_CASH;
@@ -131,7 +138,10 @@ export class Player extends ex.Actor {
 
         let closest: Enemy | null = this.findClosestEnemy();
 
-        if(closest) {
+        if (closest) {
+            const dir = closest.pos.sub(this.pos).normalize();
+            this.rotation = Math.atan2(dir.y, dir.x);
+
             this.shoot(closest);
             this.lastShotTime = now;
         }

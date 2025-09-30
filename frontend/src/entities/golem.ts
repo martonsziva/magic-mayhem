@@ -1,6 +1,7 @@
 import * as ex from "excalibur";
 import { Enemy } from "./enemy";
 import { path } from "../utility/pathManager";
+import { Resources } from "../utility/resources";
 
 export class Golem extends Enemy {
   constructor(scaling: number, pos: ex.Vector = path[0].clone(),
@@ -11,9 +12,14 @@ export class Golem extends Enemy {
       maxHealth: 600,
       reward: 28,
       damage: 10,
-      width: 60,
-      height: 60,
-      color: ex.Color.Brown,
+      width: 75,
+      height: 75,
+      color: ex.Color.Transparent,
     });
+
+    const sprite = Resources.Golem.toSprite();
+    sprite.width = this.width;
+    sprite.height = this.height;
+    this.graphics.use(sprite);
   }
 }
