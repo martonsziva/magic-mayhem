@@ -68,6 +68,18 @@ export class HUD extends ex.Actor {
         this.addChild(multiIcon);
         this.turretIcons.push(multiIcon);
 
+        const bombIcon = new ex.Actor({
+          pos: ex.vec(startX + spacing * 2, startY),
+          width: 50,
+          height: 50
+        });
+        let bombSprite = Resources.BombShooter.toSprite();
+        bombSprite.width = bombIcon.width;
+        bombSprite.height = bombIcon.height;
+        bombIcon.graphics.use(bombSprite);
+        this.addChild(bombIcon);
+        this.turretIcons.push(bombIcon);
+
         this.selectionHighlight = new ex.Actor({
           width: 70,
           height: 70,

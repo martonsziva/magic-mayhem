@@ -8,6 +8,7 @@ import { Bullet } from './bullet';
 import { Resources } from '../utility/resources';
 import { SingleShooter } from './singleShooter';
 import { MultiShooter } from './multiShooter';
+import { BombShooter } from './bombShooter';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -22,7 +23,7 @@ export class Player extends ex.Actor {
     private lastTurretPlacementTime: number = 0;
     private readonly turretPlacementInterval: number = 500;
 
-    private turretOptions = [SingleShooter, MultiShooter];
+    private turretOptions = [SingleShooter, MultiShooter, BombShooter];
     private selectedTurretOptionIndex: number = 0;
 
     //resources
@@ -146,6 +147,11 @@ export class Player extends ex.Actor {
         if(keysPressed.includes(ex.Keys.Digit2)) {
             this.hud.updateSelectedTurret(1);
             this.selectedTurretOptionIndex = 1;
+        }
+
+        if(keysPressed.includes(ex.Keys.Digit3)) {
+            this.hud.updateSelectedTurret(2);
+            this.selectedTurretOptionIndex = 2;
         }
 
         if(keysPressed.includes(ex.Keys.Space)) {

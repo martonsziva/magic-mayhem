@@ -9,6 +9,8 @@ import batImg from '../../assets/img/bat.png';
 import megaGolemImg from '../../assets/img/mega_golem.png';
 import playerImg from '../../assets/img/player.png';
 import multiShooterImg from '../../assets/img/multi_shooter_turret.png';
+import bombShooterImg from '../../assets/img/bomb_shooter_turret.png';
+import bombImg from '../../assets/img/bomb.png';
 
 export const Resources = {
   Imp: new ex.ImageSource(impImg),
@@ -19,6 +21,8 @@ export const Resources = {
   MegaGolem: new ex.ImageSource(megaGolemImg),
     Player: new ex.ImageSource(playerImg),
     MultiShooter: new ex.ImageSource(multiShooterImg),
+    BombShooter: new ex.ImageSource(bombShooterImg),
+    Bomb: new ex.ImageSource(bombImg),
 };
 
 // Loader that preloads everything
