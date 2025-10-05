@@ -11,6 +11,7 @@ import playerImg from '../../assets/img/player.png';
 import multiShooterImg from '../../assets/img/multi_shooter_turret.png';
 import bombShooterImg from '../../assets/img/bomb_shooter_turret.png';
 import bombImg from '../../assets/img/bomb.png';
+import explosionImg from '../../assets/img/explosion.png';
 
 export const Resources = {
   Imp: new ex.ImageSource(impImg),
@@ -23,6 +24,7 @@ export const Resources = {
     MultiShooter: new ex.ImageSource(multiShooterImg),
     BombShooter: new ex.ImageSource(bombShooterImg),
     Bomb: new ex.ImageSource(bombImg),
+    Explosion: new ex.ImageSource(explosionImg),
 };
 
 // Loader that preloads everything
