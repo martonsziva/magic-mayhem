@@ -4,8 +4,8 @@ import { Bullet } from './bullet';
 import { Turret } from './turret';
 
 export class SingleShooter extends Turret {
-    public static BUILDING_COST: number = 50;
-    public static RADIUS: number = 250;
+    public static BUILDING_COST: number = 60;
+    public static RADIUS: number = 275;
   constructor(spawnPos: ex.Vector, gameScene: GameScene) {
     super(spawnPos, gameScene, {
       radius: SingleShooter.RADIUS,

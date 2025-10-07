@@ -31,6 +31,8 @@ export abstract class Enemy extends ex.Actor {
   protected healthBarBg: ex.Actor;
   protected healthBarFg: ex.Actor;
 
+  private baseMaxHealth: number;
+
   public eventEmitter = new ex.EventEmitter<EnemyEvents>();
 
   constructor(scaling: number,  pos: ex.Vector = path[0].clone(),
@@ -48,6 +50,7 @@ export abstract class Enemy extends ex.Actor {
 
     this.speed = config.speed * scaling;
     this.maxHealth = config.maxHealth * scaling;
+    this.baseMaxHealth = config.maxHealth;
     this.hitPoints = config.maxHealth * scaling;
     this.reward = config.reward;
     this.damage = config.damage;
@@ -124,5 +127,9 @@ export abstract class Enemy extends ex.Actor {
   protected updateHealthLabel(): void {
     const healthPercentage = this.hitPoints / this.maxHealth;
     this.healthBarFg.scale.x = healthPercentage;
+  }
+
+  public getBaseMaxHealth(): number {
+    return this.baseMaxHealth;
   }
 }

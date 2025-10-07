@@ -5,15 +5,15 @@ import { Bomb } from './bomb';
 import { Resources } from '../utility/resources';
 
 export class BombShooter extends Turret {
-  public static BUILDING_COST: number = 120;
-  public static RADIUS: number = 200;
+  public static BUILDING_COST: number = 160;
+  public static RADIUS: number = 225;
 
   constructor(spawnPos: ex.Vector, gameScene: GameScene) {
     super(spawnPos, gameScene, {
       radius: BombShooter.RADIUS,
-      firerate: 1500, 
-      damage: 20, 
-    });// DPS: 13.3
+      firerate: 1400, 
+      damage: 23, 
+    });// DPS: 16.4
 
     const sprite = Resources.BombShooter.toSprite(); 
     sprite.width = this.width;

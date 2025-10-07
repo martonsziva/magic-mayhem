@@ -3,16 +3,21 @@ import { Resources } from '../utility/resources';
 
 export class Explosion extends ex.Actor {
     private readonly frameCount: number = 4;
-    private readonly frameDuration: number = 60; //ms
+    private readonly frameDuration: number; //ms
+
+    private readonly scaleFactor: number;
   
-    constructor(pos: ex.Vector, frameWidth = 128, frameHeight = 128) {
-    super({
+    constructor(pos: ex.Vector, scaleFactor = 1, frameWidth = 128, frameHeight = 128, frameDuration = 60) {
+    super({ 
       pos,
       anchor: ex.Vector.Half,
       width: frameWidth,
       height: frameHeight,
       collisionType: ex.CollisionType.PreventCollision,
     });
+
+    this.scaleFactor = scaleFactor;
+    this.frameDuration = frameDuration;
   }
 
   onInitialize(engine: ex.Engine): void {
@@ -34,6 +39,8 @@ export class Explosion extends ex.Actor {
     explosionAnim.strategy = ex.AnimationStrategy.End;
 
     this.graphics.use(explosionAnim);
+    
+    this.scale = ex.vec(this.scaleFactor, this.scaleFactor);
 
     explosionAnim.events.on('end', () => {
       this.kill(); 

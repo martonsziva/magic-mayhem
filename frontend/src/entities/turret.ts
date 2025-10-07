@@ -38,6 +38,26 @@ export abstract class Turret extends ex.Actor {
   onInitialize(engine: ex.Engine): void {
     this.engine = engine;
   }
+  
+  protected findStrongestEnemyOnScreen(): Enemy | null {
+    let strongestEnemy: Enemy | null = null;
+    let highestHealth = -1;
+
+    for (const enemy of this.gameScene.getEnemies()) {
+      const health = enemy.getBaseMaxHealth();
+      if (health > highestHealth) {
+          strongestEnemy = enemy;
+          highestHealth = health;
+      } else if (health === highestHealth) {
+        //if equal health, choose the one with the highest progress
+        const highestProgress = strongestEnemy ? strongestEnemy.progressPercent : -1;
+        if (highestProgress < enemy.progressPercent) {
+            strongestEnemy = enemy;
+        }
+      }   
+    }
+    return strongestEnemy;
+  }
 
   protected findClosestEnemy(): Enemy | null {
     let closestEnemy: Enemy | null = null;
@@ -80,5 +100,5 @@ export abstract class Turret extends ex.Actor {
     }
   }
 
-  protected abstract shoot(target: ex.Actor, dir: ex.Vector): void;
+  protected abstract shoot(target: Enemy, dir: ex.Vector): void;
 }

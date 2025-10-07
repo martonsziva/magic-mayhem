@@ -10,8 +10,10 @@ import megaGolemImg from '../../assets/img/mega_golem.png';
 import playerImg from '../../assets/img/player.png';
 import multiShooterImg from '../../assets/img/multi_shooter_turret.png';
 import bombShooterImg from '../../assets/img/bomb_shooter_turret.png';
+import sniperShooterImg from '../../assets/img/sniper_shooter_turret.png';
 import bombImg from '../../assets/img/bomb.png';
 import explosionImg from '../../assets/img/explosion.png';
+import { SniperShooter } from '../entities/sniperShooter';
 
 export const Resources = {
   Imp: new ex.ImageSource(impImg),
@@ -23,6 +25,7 @@ export const Resources = {
     Player: new ex.ImageSource(playerImg),
     MultiShooter: new ex.ImageSource(multiShooterImg),
     BombShooter: new ex.ImageSource(bombShooterImg),
+    SniperShooter: new ex.ImageSource(sniperShooterImg),
     Bomb: new ex.ImageSource(bombImg),
     Explosion: new ex.ImageSource(explosionImg),
 };

@@ -61,7 +61,7 @@ export class Bomb extends ex.Actor {
       }
     }
 
-    const explosion = new Explosion(this.pos, 128, 128);
+    const explosion = new Explosion(this.pos, 1, 128, 128, 60);
     this.scene?.add(explosion);
     
     this.kill();

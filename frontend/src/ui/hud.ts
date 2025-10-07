@@ -57,7 +57,7 @@ export class HUD extends ex.Actor {
         this.addChild(this.healthLbl);
         this.updateHealthLbl(this.initialHealth);
 
-        const startX = MainConfig.SCREEN_WIDTH/2 - 80;
+        const startX = MainConfig.SCREEN_WIDTH/3;
         const startY = MainConfig.SCREEN_HEIGHT - 80;
         const spacing = 80;
 
@@ -115,7 +115,7 @@ export class HUD extends ex.Actor {
         );
         this.addChild(this.wandUpgradeBarFill);
 
-        const turretSprites = [Resources.Turret, Resources.MultiShooter, Resources.BombShooter];
+        const turretSprites = [Resources.Turret, Resources.MultiShooter, Resources.BombShooter, Resources.SniperShooter];
 
         for (let i = 0; i < turretSprites.length; i++) {
             const icon = new ex.Actor({
