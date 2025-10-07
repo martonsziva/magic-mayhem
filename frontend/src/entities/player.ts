@@ -14,14 +14,28 @@ export class Player extends ex.Actor {
     private readonly SPEED = 350;
     private readonly radius = 300;
 
-    private firerate = 135; //ms
+    private firerate = 160; //ms
     private lastShotTime = 0;
-    private damage = 4;
+    private damage = 5;
+
+    private readonly WAND_UPGRADE_COST = 60;
+    private lastWandUpgradeTime = 0;
+    private readonly wandUpgradeInterval = 500;
+    private readonly wandDamageIncrement = 1;
+    private readonly firerateDecrement = 20;
+    private readonly minFirerate = 80;
+
+    // private wandLevelFireRate: number[] = [1000, 500, 400, 350, 300];
+
+    // private wandLevel = 1;
+    // private readonly maxWandLevel = 5;
 
     //turrets
     private turrets: Turret[];
     private lastTurretPlacementTime: number = 0;
     private readonly turretPlacementInterval: number = 500;
+
+    private selectedOption: 'PlayerUpgrade' | 'Turret' = 'PlayerUpgrade';
 
     private turretOptions = [SingleShooter, MultiShooter, BombShooter];
     private selectedTurretOptionIndex: number = 0;
@@ -71,7 +85,7 @@ export class Player extends ex.Actor {
         });
 
         const circleGraphic = new ex.Circle({
-            radius: SingleShooter.RADIUS,
+            radius: this.radius,
             color: ex.Color.LightGray,
             opacity: 0.05
         });
@@ -127,6 +141,8 @@ export class Player extends ex.Actor {
     }
 
     private spawnTurret(): void {
+        // if(this.selectedOption !== 'Turret') return;
+
         const currentTime = Date.now();
 
         const newTurretClass = this.turretOptions[this.selectedTurretOptionIndex];
@@ -153,6 +169,31 @@ export class Player extends ex.Actor {
         this.gameScene.add(turret);
     }
 
+    private upgradeWand(): void {
+        const currentTime = Date.now();
+
+        if(this.gems < this.WAND_UPGRADE_COST) {
+            return;
+        }
+        if(currentTime - this.lastWandUpgradeTime < this.wandUpgradeInterval) {
+            return;
+        }
+
+        this.gems -= this.WAND_UPGRADE_COST;
+        this.hud.updateCashLbl(this.gems);
+        this.lastWandUpgradeTime = currentTime;
+        this.damage += this.wandDamageIncrement;
+        this.firerate = Math.max(this.minFirerate, this.firerate - this.firerateDecrement);
+    }
+
+    private buyResource(): void {
+        if(this.selectedOption === 'Turret') {
+            this.spawnTurret();
+        } else if(this.selectedOption === 'PlayerUpgrade') {
+            this.upgradeWand();
+        }
+    }
+
     public onPreUpdate(engine: ex.Engine, elapsed: number): void {
         this.radiusIndicator.pos = this.pos.clone();
 
@@ -162,24 +203,34 @@ export class Player extends ex.Actor {
 
         if(keysPressed.includes(ex.Keys.Digit1)) {
             this.hud.updateSelectedTurret(0);
-            this.selectedTurretOptionIndex = 0;
+            this.selectedOption = 'PlayerUpgrade';
             this.updateRadiusCircle();
         }
 
         if(keysPressed.includes(ex.Keys.Digit2)) {
             this.hud.updateSelectedTurret(1);
-            this.selectedTurretOptionIndex = 1;
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = 0;
             this.updateRadiusCircle();
         }
 
         if(keysPressed.includes(ex.Keys.Digit3)) {
             this.hud.updateSelectedTurret(2);
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = 1;
+            this.updateRadiusCircle();
+        }
+
+        if(keysPressed.includes(ex.Keys.Digit4)) {
+            this.hud.updateSelectedTurret(3);
+            this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 2;
             this.updateRadiusCircle();
         }
 
         if(keysPressed.includes(ex.Keys.Space)) {
-            this.spawnTurret();
+            this.buyResource();
+            // this.spawnTurret();
         }
          const now = Date.now();
         if (now - this.lastShotTime < this.firerate) return;
@@ -215,8 +266,13 @@ export class Player extends ex.Actor {
     }
 
     private updateRadiusCircle(): void {
-        const turretClass = this.turretOptions[this.selectedTurretOptionIndex];
-        const radius = turretClass.RADIUS;
+        let radius;
+        if(this.selectedOption == 'PlayerUpgrade') {
+            radius = this.radius;
+        } else {
+            const turretClass = this.turretOptions[this.selectedTurretOptionIndex];
+            radius = turretClass.RADIUS;
+        }
 
         const graphic = this.radiusIndicator.graphics.current as ex.Circle;
         graphic.radius = radius;

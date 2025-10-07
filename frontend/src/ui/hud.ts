@@ -44,8 +44,20 @@ export class HUD extends ex.Actor {
         const startY = MainConfig.SCREEN_HEIGHT - 80;
         const spacing = 80;
 
+        const playerIcon = new ex.Actor({
+            pos: ex.vec(startX, startY),
+            width: 50,
+            height: 50
+        });
+        let playerSprite = Resources.Player.toSprite();
+        playerSprite.width = playerIcon.width;
+        playerSprite.height = playerIcon.height;
+        playerIcon.graphics.use(playerSprite);
+        this.addChild(playerIcon);
+        this.turretIcons.push(playerIcon);
+
         const singleIcon = new ex.Actor({
-          pos: ex.vec(startX, startY),
+          pos: ex.vec(startX + spacing, startY),
           width: 50,
           height: 50
         });
@@ -57,7 +69,7 @@ export class HUD extends ex.Actor {
         this.turretIcons.push(singleIcon);
 
         const multiIcon = new ex.Actor({
-          pos: ex.vec(startX + spacing, startY),
+          pos: ex.vec(startX + spacing * 2, startY),
           width: 50,
           height: 50
         });
@@ -69,7 +81,7 @@ export class HUD extends ex.Actor {
         this.turretIcons.push(multiIcon);
 
         const bombIcon = new ex.Actor({
-          pos: ex.vec(startX + spacing * 2, startY),
+          pos: ex.vec(startX + spacing * 3, startY),
           width: 50,
           height: 50
         });
