@@ -26,6 +26,8 @@ export class Player extends ex.Actor {
     private turretOptions = [SingleShooter, MultiShooter, BombShooter];
     private selectedTurretOptionIndex: number = 0;
 
+    private radiusIndicator: ex.Actor;
+
     //resources
     private gems: number;
     private hitPoints: number;
@@ -63,20 +65,33 @@ export class Player extends ex.Actor {
             color: ex.Color.Transparent,    
         })
 
-        const sprite = Resources.Player.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
-        
+        this.radiusIndicator = new ex.Actor({
+            pos: this.pos.clone(),
+            z: this.z - 1
+        });
+
+        const circleGraphic = new ex.Circle({
+            radius: SingleShooter.RADIUS,
+            color: ex.Color.LightGray,
+            opacity: 0.05
+        });
+        this.radiusIndicator.graphics.use(circleGraphic);
+
         this.gameScene = gameScene;
         this.turrets = [];
         this.gems = MainConfig.STARTING_CASH;
         this.hitPoints = MainConfig.STARTING_HEALTH;
         this.hud = new HUD(this.gems, this.hitPoints);
-    }
+
+        const sprite = Resources.Player.toSprite();
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+    }   
 
     public onInitialize(engine: ex.Engine): void {
         engine.add(this.hud);
+        engine.add(this.radiusIndicator);
     }
 
     private getPressedKeys(engine: ex.Engine): ex.Keys[] {
@@ -88,15 +103,19 @@ export class Player extends ex.Actor {
         for(const key of keysPressed) {
             switch (key) {
                 case ex.Keys.W:
+                case ex.Keys.Up:
                     movement = movement.add(ex.Vector.Up);
                     break;
                 case ex.Keys.A:
+                case ex.Keys.Left:
                     movement = movement.add(ex.Vector.Left);
                     break;
                 case ex.Keys.S:
+                case ex.Keys.Down:
                     movement = movement.add(ex.Vector.Down);
                     break;
                 case ex.Keys.D:
+                case ex.Keys.Right:
                     movement = movement.add(ex.Vector.Right);
                     break;
             }
@@ -135,6 +154,8 @@ export class Player extends ex.Actor {
     }
 
     public onPreUpdate(engine: ex.Engine, elapsed: number): void {
+        this.radiusIndicator.pos = this.pos.clone();
+
         const keysPressed = this.getPressedKeys(engine);
 
         this.move(keysPressed);
@@ -142,16 +163,19 @@ export class Player extends ex.Actor {
         if(keysPressed.includes(ex.Keys.Digit1)) {
             this.hud.updateSelectedTurret(0);
             this.selectedTurretOptionIndex = 0;
+            this.updateRadiusCircle();
         }
 
         if(keysPressed.includes(ex.Keys.Digit2)) {
             this.hud.updateSelectedTurret(1);
             this.selectedTurretOptionIndex = 1;
+            this.updateRadiusCircle();
         }
 
         if(keysPressed.includes(ex.Keys.Digit3)) {
             this.hud.updateSelectedTurret(2);
             this.selectedTurretOptionIndex = 2;
+            this.updateRadiusCircle();
         }
 
         if(keysPressed.includes(ex.Keys.Space)) {
@@ -188,5 +212,13 @@ export class Player extends ex.Actor {
     public shoot(target: Enemy): void {
         const bullet = new Bullet(this.pos.x, this.pos.y, target.pos.x, target.pos.y, this.radius + 50, this.damage);
         this.gameScene.add(bullet);
+    }
+
+    private updateRadiusCircle(): void {
+        const turretClass = this.turretOptions[this.selectedTurretOptionIndex];
+        const radius = turretClass.RADIUS;
+
+        const graphic = this.radiusIndicator.graphics.current as ex.Circle;
+        graphic.radius = radius;
     }
 }

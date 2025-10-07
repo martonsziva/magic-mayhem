@@ -7,9 +7,10 @@ import { Turret } from './turret';
 
 export class MultiShooter extends Turret {
     public static BUILDING_COST: number = 80;
+    public static RADIUS: number = 100;
   constructor(spawnPos: ex.Vector, gameScene: GameScene) {
     super(spawnPos, gameScene, {
-      radius: 100,
+      radius: MultiShooter.RADIUS,
       firerate: 600,
       damage: 6,
     });

@@ -6,10 +6,11 @@ import { Resources } from '../utility/resources';
 
 export class BombShooter extends Turret {
   public static BUILDING_COST: number = 120;
+  public static RADIUS: number = 200;
 
   constructor(spawnPos: ex.Vector, gameScene: GameScene) {
     super(spawnPos, gameScene, {
-      radius: 250,
+      radius: BombShooter.RADIUS,
       firerate: 1500, 
       damage: 18, 
     });
