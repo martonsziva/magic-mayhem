@@ -25,7 +25,6 @@ export class TextInput extends ex.ScreenElement {
 
     // Capture keyboard input globally
     this.scene?.engine.input.keyboard.on('press', (evt) => {
-        console.log("Button pressed:", evt.key);
       if (evt.key === ex.Keys.Backspace) {
         this.text = this.text.slice(0, -1);
       } else if (this.text.length < 20) {

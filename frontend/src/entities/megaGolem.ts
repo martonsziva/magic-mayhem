@@ -27,7 +27,6 @@ export class MegaGolem extends Enemy {
         if (!this.isAlive) return;
         this.isAlive = false;
         this.kill();
-        console.log("Overidden method called");
         this.eventEmitter.emit('killed', { reward: this.reward });
         this.eventEmitter.emit('spawnOnDeath', { pos: this.pos.clone(), wayPointIndex: this.wayPointIndex, distanceTraveled: this.distanceTraveled });
     }

@@ -60,12 +60,9 @@ export class GameScene extends ex.Scene {
         pos?: ex.Vector,
         wayPointIndex?: number,
         distanceTraveled?: number) => T, data?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number }): void {
-        console.log("data", {...data});
         const enemy = data ? new EnemyClass(this.scaling, data.pos, data.wayPointIndex, data.distanceTraveled): new EnemyClass(this.scaling, path[0].clone(), 0, 0);
 
-        console.log("enemy", {...enemy});
         enemy.eventEmitter.on('spawnOnDeath', (data) => {
-            console.log(`Spawning additional enemies due to ${enemy.constructor.name} death`);
             for(let i = 0; i< 3; i++) {
                 setTimeout(() => {
                     this.spawnEnemy(Bat, data);
@@ -74,7 +71,7 @@ export class GameScene extends ex.Scene {
             for(let i = 0; i < 2; i++) {
                 setTimeout(() => {
                     this.spawnEnemy(Golem, data);
-                }, i * 50);
+                }, i * 150);
             }
         });
 

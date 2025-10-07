@@ -14,21 +14,23 @@ export class Player extends ex.Actor {
     private readonly SPEED = 350;
     private readonly radius = 300;
 
-    private firerate = 160; //ms
+    private firerate; //ms
     private lastShotTime = 0;
-    private damage = 5;
+    private damage;
 
-    private readonly WAND_UPGRADE_COST = 60;
     private lastWandUpgradeTime = 0;
     private readonly wandUpgradeInterval = 500;
-    private readonly wandDamageIncrement = 1;
-    private readonly firerateDecrement = 20;
-    private readonly minFirerate = 80;
 
-    // private wandLevelFireRate: number[] = [1000, 500, 400, 350, 300];
+    private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 130, 80];
+    private wandLevelDamage: number[] =  [12, 14, 18, 24, 30, 48, 95]
+    private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2500];
+    //DPS by level: 15, 21, 36, 80, 166, 369, 1187
+    //DPS increase by level: 6, 15, 44, 86, 203, 818
+    //DPS per gem spent: 0.3, 0.1875, 0.1467, 0.1228, 0.1133, 0.1096
+    //PRICE by level:0, 20, 80, 150,280, 600, 2500
 
-    // private wandLevel = 1;
-    // private readonly maxWandLevel = 5;
+    private wandLevel = 1;
+    private readonly maxWandLevel = 7;
 
     //turrets
     private turrets: Turret[];
@@ -96,6 +98,9 @@ export class Player extends ex.Actor {
         this.gems = MainConfig.STARTING_CASH;
         this.hitPoints = MainConfig.STARTING_HEALTH;
         this.hud = new HUD(this.gems, this.hitPoints);
+
+        this.firerate = this.wandLevelFireRate[0];
+        this.damage = this.wandLevelDamage[0];
 
         const sprite = Resources.Player.toSprite();
         sprite.width = this.width;
@@ -170,20 +175,27 @@ export class Player extends ex.Actor {
     }
 
     private upgradeWand(): void {
+        if(this.wandLevel >= this.maxWandLevel) return;
+        const cost = this.wandUpgradeCosts[this.wandLevel - 1];
+
         const currentTime = Date.now();
 
-        if(this.gems < this.WAND_UPGRADE_COST) {
+        if(this.gems < cost) {
             return;
         }
         if(currentTime - this.lastWandUpgradeTime < this.wandUpgradeInterval) {
             return;
         }
 
-        this.gems -= this.WAND_UPGRADE_COST;
+        this.gems -= this.wandUpgradeCosts[this.wandLevel - 1];
         this.hud.updateCashLbl(this.gems);
         this.lastWandUpgradeTime = currentTime;
-        this.damage += this.wandDamageIncrement;
-        this.firerate = Math.max(this.minFirerate, this.firerate - this.firerateDecrement);
+
+        this.wandLevel += 1;
+        this.damage = this.wandLevelDamage[this.wandLevel - 1];
+        this.firerate = this.wandLevelFireRate[this.wandLevel - 1];
+        console.log(`Wand upgraded to level ${this.wandLevel}. Damage: ${this.damage}, Firerate: ${this.firerate}ms`);
+        console.log('Next upgrade cost: ' + (this.wandLevel <= this.wandUpgradeCosts.length ? this.wandUpgradeCosts[this.wandLevel - 1] : 'N/A'));
     }
 
     private buyResource(): void {

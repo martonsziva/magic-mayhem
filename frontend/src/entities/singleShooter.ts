@@ -10,8 +10,8 @@ export class SingleShooter extends Turret {
     super(spawnPos, gameScene, {
       radius: SingleShooter.RADIUS,
       firerate: 400,
-      damage: 5,
-    });
+      damage: 6,
+    }); // DPS: 15
 
     const sprite = Resources.Turret.toSprite();
     sprite.width = this.width;
