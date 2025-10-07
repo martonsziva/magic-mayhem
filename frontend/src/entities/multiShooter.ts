@@ -13,6 +13,7 @@ export class MultiShooter extends Turret {
       radius: MultiShooter.RADIUS,
       firerate: 500,
       damage: 10,
+      upgradeCost: 320
     }); // MAX_DPS: 160 SINGLE DPS: 20
 
 
@@ -34,6 +35,17 @@ export class MultiShooter extends Turret {
         new ex.Vector(-1, -1).normalize(),
     ];
 
+    if(this.isUpgraded) {
+        directions.push(new ex.Vector(0.5, 1).normalize());
+        directions.push(new ex.Vector(-0.5, 1).normalize());
+        directions.push(new ex.Vector(0.5, -1).normalize());
+        directions.push(new ex.Vector(-0.5, -1).normalize());
+        directions.push(new ex.Vector(1, 0.5).normalize());
+        directions.push(new ex.Vector(-1, 0.5).normalize());
+        directions.push(new ex.Vector(1, -0.5).normalize());
+        directions.push(new ex.Vector(-1, -0.5).normalize());
+    }
+
     for (const d of directions) {
         const bullet = new Bullet(
             this.pos.x,
@@ -45,5 +57,19 @@ export class MultiShooter extends Turret {
         );
         this.engine?.add(bullet);
     }
+  }
+
+  public upgrade(): void {
+    if(this.isUpgraded) return;
+
+    this.isUpgraded = true;
+    this.firerate = 300;
+    this.damage = 12;
+
+    const sprite = Resources.MultiShooterUpgraded.toSprite();
+    sprite.width = this.width;
+    sprite.height = this.height;
+    this.graphics.use(sprite);
+    //MAX_DPS: 480 SINGLE DPS: 37.5
   }
 }

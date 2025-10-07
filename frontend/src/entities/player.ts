@@ -249,6 +249,17 @@ export class Player extends ex.Actor {
             this.updateRadiusCircle();
         }
 
+        if (keysPressed.includes(ex.Keys.U)) {
+            const nearbyTurret = this.findNearbyTurret();
+            if (nearbyTurret) {
+              if(nearbyTurret.getIsUpgraded()) return;
+              if (this.gems < nearbyTurret.getUpgradeCost()) return;
+              nearbyTurret.upgrade();
+              this.gems -= nearbyTurret.getUpgradeCost();
+              this.hud.updateCashLbl(this.gems);
+            }
+        }
+
         if(keysPressed.includes(ex.Keys.Space)) {
             this.buyResource();
             // this.spawnTurret();
@@ -297,5 +308,14 @@ export class Player extends ex.Actor {
 
         const graphic = this.radiusIndicator.graphics.current as ex.Circle;
         graphic.radius = radius;
+    }
+
+    private findNearbyTurret(): Turret | null {
+      for (const turret of this.turrets) {
+        if (this.pos.distance(turret.pos) < 60) {
+          return turret;
+        }
+      }
+      return null;
     }
 }

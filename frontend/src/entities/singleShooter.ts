@@ -11,9 +11,10 @@ export class SingleShooter extends Turret {
       radius: SingleShooter.RADIUS,
       firerate: 500,
       damage: 8,
+      upgradeCost: 150
     }); // DPS: 16
 
-    const sprite = Resources.Turret.toSprite();
+    const sprite = Resources.SingleShooter.toSprite();
     sprite.width = this.width;
     sprite.height = this.height;
     this.graphics.use(sprite);
@@ -33,5 +34,18 @@ export class SingleShooter extends Turret {
       this.damage
     );
     this.engine?.add(bullet);
+  }
+
+  public upgrade(): void {
+    if(this.isUpgraded) return;
+
+    this.isUpgraded = true;
+    this.firerate = 160;
+
+    const sprite = Resources.SingleShooterUpgraded.toSprite();
+    sprite.width = this.width;
+    sprite.height = this.height;
+    this.graphics.use(sprite);
+    //DPS: 95.2
   }
 }

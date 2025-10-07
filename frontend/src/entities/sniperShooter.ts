@@ -15,6 +15,7 @@ export class SniperShooter extends Turret {
       radius: SniperShooter.RADIUS,
       firerate: 2100, 
       damage: 190, 
+      upgradeCost: 920 
     });// DPS: 85.7
 
     const sprite = Resources.SniperShooter.toSprite(); 
@@ -47,4 +48,17 @@ export class SniperShooter extends Turret {
     const explosion = new Explosion(spawnPos, 0.2, 128, 128, 45);
     this.scene?.add(explosion);
   }
+
+    public upgrade(): void {
+        if(this.isUpgraded) return;
+
+        this.isUpgraded = true;
+        this.damage = 1350;
+
+        const sprite = Resources.SniperShooterUpgraded.toSprite();
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+        //DPS: 578.5
+    }
 }

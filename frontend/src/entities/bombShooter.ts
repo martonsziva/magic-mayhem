@@ -7,12 +7,14 @@ import { Resources } from '../utility/resources';
 export class BombShooter extends Turret {
   public static BUILDING_COST: number = 160;
   public static RADIUS: number = 225;
+  private explosionRadius: number = 175;
 
   constructor(spawnPos: ex.Vector, gameScene: GameScene) {
     super(spawnPos, gameScene, {
       radius: BombShooter.RADIUS,
       firerate: 1400, 
-      damage: 23, 
+      damage: 23,
+      upgradeCost: 480
     });// DPS: 16.4
 
     const sprite = Resources.BombShooter.toSprite(); 
@@ -33,9 +35,25 @@ export class BombShooter extends Turret {
       this.radius + 100,
       this.damage,
       this.gameScene,
-      200 
+      this.explosionRadius 
     );
 
     this.engine?.add(bomb);
   }
+
+    public upgrade(): void {
+        if(this.isUpgraded) return;
+
+        this.isUpgraded = true;
+        this.firerate = 1150;
+        this.damage = 55;
+        this.explosionRadius = 225;
+
+        const sprite = Resources.BombShooterUpgraded.toSprite();
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+
+        //DPS: 38.8
+    }
 }

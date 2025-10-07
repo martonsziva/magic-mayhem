@@ -115,7 +115,7 @@ export class HUD extends ex.Actor {
         );
         this.addChild(this.wandUpgradeBarFill);
 
-        const turretSprites = [Resources.Turret, Resources.MultiShooter, Resources.BombShooter, Resources.SniperShooter];
+        const turretSprites = [Resources.SingleShooter, Resources.MultiShooter, Resources.BombShooter, Resources.SniperShooter];
 
         for (let i = 0; i < turretSprites.length; i++) {
             const icon = new ex.Actor({

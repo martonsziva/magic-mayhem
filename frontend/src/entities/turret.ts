@@ -7,10 +7,13 @@ export abstract class Turret extends ex.Actor {
   protected firerate: number;
   protected damage: number;
 
+  protected upgradeCost: number;
+
   protected lastShotTime = 0;
   protected engine: ex.Engine | null = null;
   protected gameScene: GameScene;
 
+  protected isUpgraded: boolean = false;
 
   constructor(
     spawnPos: ex.Vector,
@@ -19,6 +22,7 @@ export abstract class Turret extends ex.Actor {
       radius?: number;
       firerate?: number;
       damage?: number;
+      upgradeCost?: number;
     } = {}
   ) {
     super({
@@ -32,6 +36,7 @@ export abstract class Turret extends ex.Actor {
     this.firerate = options.firerate ?? 400;
     this.damage = options.damage ?? 5;
     this.gameScene = gameScene;
+    this.upgradeCost = options.upgradeCost ?? 500;
   }
 
 
@@ -101,4 +106,14 @@ export abstract class Turret extends ex.Actor {
   }
 
   protected abstract shoot(target: Enemy, dir: ex.Vector): void;
+
+  public abstract upgrade(): void;
+
+  public getIsUpgraded(): boolean {
+    return this.isUpgraded;
+  }
+
+  public getUpgradeCost(): number {
+    return this.upgradeCost;
+}
 }
