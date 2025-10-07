@@ -12,8 +12,9 @@ export class MultiShooter extends Turret {
     super(spawnPos, gameScene, {
       radius: MultiShooter.RADIUS,
       firerate: 600,
-      damage: 6,
-    });
+      damage: 8,
+    }); // MAX_DPS: 107.3 SINGLE DPS: 13.3
+
 
     const sprite = Resources.MultiShooter.toSprite();
     sprite.width = this.width;
@@ -39,7 +40,7 @@ export class MultiShooter extends Turret {
             this.pos.y,
             this.pos.x + d.x * (this.radius + 50),
             this.pos.y + d.y * (this.radius + 50),
-            this.radius + 50,
+            this.radius + 20,
             this.damage
         );
         this.engine?.add(bullet);

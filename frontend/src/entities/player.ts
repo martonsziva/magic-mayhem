@@ -97,7 +97,9 @@ export class Player extends ex.Actor {
         this.turrets = [];
         this.gems = MainConfig.STARTING_CASH;
         this.hitPoints = MainConfig.STARTING_HEALTH;
-        this.hud = new HUD(this.gems, this.hitPoints);
+        this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST], this.wandUpgradeCosts
+            , this.wandLevel, this.maxWandLevel
+        );
 
         this.firerate = this.wandLevelFireRate[0];
         this.damage = this.wandLevelDamage[0];
@@ -194,8 +196,7 @@ export class Player extends ex.Actor {
         this.wandLevel += 1;
         this.damage = this.wandLevelDamage[this.wandLevel - 1];
         this.firerate = this.wandLevelFireRate[this.wandLevel - 1];
-        console.log(`Wand upgraded to level ${this.wandLevel}. Damage: ${this.damage}, Firerate: ${this.firerate}ms`);
-        console.log('Next upgrade cost: ' + (this.wandLevel <= this.wandUpgradeCosts.length ? this.wandUpgradeCosts[this.wandLevel - 1] : 'N/A'));
+        this.hud.updateWandLevel(this.wandLevel);
     }
 
     private buyResource(): void {

@@ -9,12 +9,29 @@ export class HUD extends ex.Actor {
     private initialHealth: number;
 
     private turretIcons: ex.Actor[] = [];
+    private turretCostLabels: ex.Label[] = [];
     private selectionHighlight: ex.Actor;
-    
-    constructor(cashAmount: number, healthAmount: number) {
+
+    //wand
+    private wandCostLbl: ex.Label;
+    private wandUpgradeBarBg: ex.Actor;
+    private wandUpgradeBarFill: ex.Actor;
+    private wandCurrentLevel: number = 1;
+    private readonly wandMaxLevel: number;
+
+    private readonly turretCosts: number[];
+    private readonly wandUpgradeCosts: number[];
+
+    constructor(cashAmount: number, healthAmount: number, turretCosts: number[], wandUpgradeCosts: number[],
+        wandStartLevel: number = 1, maxWandLevel: number = 7
+    ) {
         super();
         this.initialCash = cashAmount;
         this.initialHealth = healthAmount;
+        this.turretCosts = turretCosts;
+        this.wandUpgradeCosts = wandUpgradeCosts;
+        this.wandCurrentLevel = wandStartLevel;
+        this.wandMaxLevel = maxWandLevel;
     }
     
     onInitialize(): void {
@@ -56,41 +73,71 @@ export class HUD extends ex.Actor {
         this.addChild(playerIcon);
         this.turretIcons.push(playerIcon);
 
-        const singleIcon = new ex.Actor({
-          pos: ex.vec(startX + spacing, startY),
-          width: 50,
-          height: 50
+        this.wandCostLbl = new ex.Label({
+            pos: ex.vec(startX, startY + 35),
+            font: new ex.Font({ family: 'Arial', size: 16, color: ex.Color.Yellow }),
+            text: `${this.wandUpgradeCosts[0]}💎`
         });
-        let singleSprite = Resources.Turret.toSprite();
-        singleSprite.width = singleIcon.width;
-        singleSprite.height = singleIcon.height;
-        singleIcon.graphics.use(singleSprite);
-        this.addChild(singleIcon);
-        this.turretIcons.push(singleIcon);
+        this.addChild(this.wandCostLbl);
 
-        const multiIcon = new ex.Actor({
-          pos: ex.vec(startX + spacing * 2, startY),
-          width: 50,
-          height: 50
-        });
-        let multiSprite = Resources.MultiShooter.toSprite();
-        multiSprite.width = multiIcon.width;
-        multiSprite.height = multiIcon.height;
-        multiIcon.graphics.use(multiSprite);
-        this.addChild(multiIcon);
-        this.turretIcons.push(multiIcon);
+        const barWidth = 50;
+        const barHeight = 8;
+        const barX = startX;
+        const barY = startY + 60; 
 
-        const bombIcon = new ex.Actor({
-          pos: ex.vec(startX + spacing * 3, startY),
-          width: 50,
-          height: 50
+        this.wandUpgradeBarBg = new ex.Actor({
+            pos: ex.vec(barX, barY),
+            width: barWidth,
+            height: barHeight
         });
-        let bombSprite = Resources.BombShooter.toSprite();
-        bombSprite.width = bombIcon.width;
-        bombSprite.height = bombIcon.height;
-        bombIcon.graphics.use(bombSprite);
-        this.addChild(bombIcon);
-        this.turretIcons.push(bombIcon);
+        this.wandUpgradeBarBg.graphics.use(
+            new ex.Rectangle({
+                width: barWidth,
+                height: barHeight,
+                color: ex.Color.Gray,
+                strokeColor: ex.Color.White,
+                lineWidth: 1
+            })
+        );
+        this.addChild(this.wandUpgradeBarBg);
+
+        this.wandUpgradeBarFill = new ex.Actor({
+            pos: ex.vec(barX - barWidth / 2 + (barWidth / this.wandMaxLevel) / 2, barY),
+            width: barWidth / this.wandMaxLevel, // 1/7 filled
+            height: barHeight
+        });
+        this.wandUpgradeBarFill.graphics.use(
+            new ex.Rectangle({
+                width: this.wandUpgradeBarFill.width,
+                height: barHeight,
+                color: ex.Color.Green
+            })
+        );
+        this.addChild(this.wandUpgradeBarFill);
+
+        const turretSprites = [Resources.Turret, Resources.MultiShooter, Resources.BombShooter];
+
+        for (let i = 0; i < turretSprites.length; i++) {
+            const icon = new ex.Actor({
+                pos: ex.vec(startX + spacing * (i+1), startY),
+                width: 50,
+                height: 50
+            });
+            let sprite = turretSprites[i].toSprite();
+            sprite.width = icon.width;
+            sprite.height = icon.height;
+            icon.graphics.use(sprite);
+            this.addChild(icon);
+            this.turretIcons.push(icon);
+
+            const costLabel = new ex.Label({
+                pos: ex.vec(startX + spacing * (i+1), startY + 35),
+                font: new ex.Font({ family: 'Arial', size: 16, color: ex.Color.Yellow }),
+                text: `${this.turretCosts[i]}💎`
+            });
+            this.addChild(costLabel);
+            this.turretCostLabels.push(costLabel);
+        }
 
         this.selectionHighlight = new ex.Actor({
           width: 70,
@@ -130,4 +177,27 @@ export class HUD extends ex.Actor {
       this.selectionHighlight.pos = this.turretIcons[index].pos.clone();
     }
 
+    public updateWandLevel(level: number): void {
+        this.wandCurrentLevel = level;
+
+        const barWidth = this.wandUpgradeBarBg.width;
+        const fillWidth = (barWidth / this.wandMaxLevel) * level;
+
+        const fillGraphic = this.wandUpgradeBarFill.graphics.current as ex.Rectangle;
+        fillGraphic.width = fillWidth;
+
+        this.wandUpgradeBarFill.pos.x = this.wandUpgradeBarBg.pos.x - barWidth / 2 + fillWidth / 2;
+
+        if (level >= this.wandMaxLevel) {
+            fillGraphic.color = ex.Color.Yellow;
+        } else {
+            fillGraphic.color = ex.Color.Green;
+        }
+        this.updateWandCostLbl(level);
+    }
+
+    private updateWandCostLbl(level: number): void  {
+        if(!this.wandCostLbl) return;
+        this.wandCostLbl.text = level < this.wandMaxLevel ? `${this.wandUpgradeCosts[level - 1]}💎` : 'MAX';
+    }
 }

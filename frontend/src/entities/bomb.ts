@@ -5,7 +5,7 @@ import { GameScene } from '../scenes/gameScene';
 import { Explosion } from './explosion';
 
 export class Bomb extends ex.Actor {
-  private readonly SPEED: number = 400;
+  private readonly SPEED: number = 500;
   private readonly explosionRadius: number;
   private readonly damage: number;
   private readonly range: number;
@@ -24,8 +24,8 @@ export class Bomb extends ex.Actor {
   ) {
     super({
       pos: new ex.Vector(x, y),
-      width: 24,
-      height: 24,
+      width: 26,
+      height: 26,
       color: ex.Color.Transparent,
     });
 

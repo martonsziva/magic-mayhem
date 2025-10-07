@@ -12,8 +12,8 @@ export class BombShooter extends Turret {
     super(spawnPos, gameScene, {
       radius: BombShooter.RADIUS,
       firerate: 1500, 
-      damage: 18, 
-    });
+      damage: 20, 
+    });// DPS: 13.3
 
     const sprite = Resources.BombShooter.toSprite(); 
     sprite.width = this.width;
