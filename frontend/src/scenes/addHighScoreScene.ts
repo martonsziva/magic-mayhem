@@ -37,7 +37,7 @@ export class AddHighScoreScene extends ex.Scene {
         this.add(postHighScoreLabel);
         
         postHighScoreLabel.on('pointerdown', () => {
-            const username = input.getValue() || "Anonymous";
+            const username = input.getValue();
             console.log("Posting high score...");
             const newScore: Score = { username: username, score: this.score };
             this.scoreService?.postScore(newScore).then(response => {

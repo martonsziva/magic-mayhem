@@ -1,5 +1,6 @@
 package com.example.demo.score;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -27,6 +28,12 @@ public class ScoreController {
     @PostMapping
     public ScoreResponse addNewScore(@RequestBody Score newScore) {
         return scoreService.saveAndRank(newScore);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleIllegalArgumentException(IllegalArgumentException e) {
+        return e.getMessage();
     }
 
 }
