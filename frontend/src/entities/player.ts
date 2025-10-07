@@ -22,12 +22,12 @@ export class Player extends ex.Actor {
     private lastWandUpgradeTime = 0;
     private readonly wandUpgradeInterval = 500;
 
-    private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 130, 70];
-    private wandLevelDamage: number[] =  [12, 14, 18, 24, 30, 48, 98]
+    private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60];
+    private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114]
     private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2000];
-    //DPS by level: 15, 21, 36, 80, 166, 369, 1400
-    //DPS increase by level: 6, 15, 44, 86, 203, 1031
-    //DPS per gem spent: 0.3, 0.1875, 0.1467, 0.1228, 0.1133, 
+    //DPS by level: 15, 21, 36, 80, 166, 452, 1140
+    //DPS increase by level: 6, 15, 44, 86, 286, 688
+    //DPS per gem spent: 0.3, 0.1875, 0.24, 0.306, 0.277, 0.54
     //PRICE by level:0, 20, 80, 150,280, 600, 2500
 
     private wandLevel = 1;
