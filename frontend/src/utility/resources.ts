@@ -4,7 +4,7 @@ import * as ex from 'excalibur';
 import impImg from '../../assets/img/imp.png';
 import bulletImg from '../../assets/img/bullet.png';
 import singleShooterImg from '../../assets/img/single_shooter_turret.png';
-import golemImg from '../../assets/img/golem_v2.png';
+import golemImg from '../../assets/img/golem.png';
 import batImg from '../../assets/img/bat.png';
 import megaGolemImg from '../../assets/img/mega_golem.png';
 import playerImg from '../../assets/img/player.png';
