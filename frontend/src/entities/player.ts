@@ -124,10 +124,10 @@ export class Player extends ex.Actor {
     private move(keysPressed: ex.Keys[]): void {
         let movement: ex.Vector = ex.Vector.Zero.clone();
         
-        if (keysPressed.includes(keyBindings.moveUp)) movement = movement.add(ex.Vector.Up);
-        if (keysPressed.includes(keyBindings.moveDown)) movement = movement.add(ex.Vector.Down);
-        if (keysPressed.includes(keyBindings.moveLeft)) movement = movement.add(ex.Vector.Left);
-        if (keysPressed.includes(keyBindings.moveRight)) movement = movement.add(ex.Vector.Right);
+        if (keysPressed.includes(keyBindings.Up)) movement = movement.add(ex.Vector.Up);
+        if (keysPressed.includes(keyBindings.Down)) movement = movement.add(ex.Vector.Down);
+        if (keysPressed.includes(keyBindings.Left)) movement = movement.add(ex.Vector.Left);
+        if (keysPressed.includes(keyBindings.Right)) movement = movement.add(ex.Vector.Right);
 
         if(movement.magnitude > 0) {
             movement = movement.normalize();
@@ -200,41 +200,41 @@ export class Player extends ex.Actor {
 
         this.move(keysPressed);
 
-        if(keysPressed.includes(keyBindings.selectPlayerUpgrade)) {
+        if(keysPressed.includes(keyBindings.InventorySlot1)) {
             this.hud.updateSelectedTurret(0);
             this.selectedOption = 'PlayerUpgrade';
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(keyBindings.selectTurret1)) {
+        if(keysPressed.includes(keyBindings.InventorySlot2)) {
             this.hud.updateSelectedTurret(1);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 0;
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(keyBindings.selectTurret2)) {
+        if(keysPressed.includes(keyBindings.InventorySlot3)) {
             this.hud.updateSelectedTurret(2);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 1;
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(keyBindings.selectTurret3)) {
+        if(keysPressed.includes(keyBindings.InventorySlot4)) {
             this.hud.updateSelectedTurret(3);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 2;
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(keyBindings.selectTurret4)) {
+        if(keysPressed.includes(keyBindings.InventorySlot5)) {
             this.hud.updateSelectedTurret(4);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 3;
             this.updateRadiusCircle();
         }
 
-        if (keysPressed.includes(keyBindings.upgradeTurret)) {
+        if (keysPressed.includes(keyBindings.Upgrade)) {
             const nearbyTurret = this.findNearbyTurret();
             if (nearbyTurret) {
               if(nearbyTurret.getIsUpgraded()) return;
@@ -245,7 +245,7 @@ export class Player extends ex.Actor {
             }
         }
 
-        if(keysPressed.includes(keyBindings.buyResource)) {
+        if(keysPressed.includes(keyBindings.Use)) {
             this.buyResource();
         }
          const now = Date.now();

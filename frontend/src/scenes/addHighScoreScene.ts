@@ -53,5 +53,16 @@ export class AddHighScoreScene extends ex.Scene {
                 console.error("Error posting high score:", err);
             });
         });
+
+        const returnToMenuLabel = new ex.Label({
+          text: 'Return to Menu',
+          pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2 + 250, MainConfig.SCREEN_HEIGHT - 50),
+          font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Red })
+        });
+        this.add(returnToMenuLabel);
+    
+        returnToMenuLabel.on('pointerdown', () => {
+          engine.goToScene('menuScene');
+        });
     }
 }

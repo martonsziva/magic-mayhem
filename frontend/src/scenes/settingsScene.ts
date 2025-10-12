@@ -24,7 +24,7 @@ export class SettingsScene extends ex.Scene {
 
     const actions: KeyAction[] = Object.keys(keyBindings) as KeyAction[];
     const startY = 200;
-    const spacing = 50;
+    const spacing = 40;
 
     actions.forEach((action, i) => {
       const readableKey = this.getReadableKey(keyBindings[action]);

@@ -13,7 +13,7 @@ export class MultiShooter extends Turret {
       radius: MultiShooter.RADIUS,
       firerate: 500,
       damage: 10,
-      upgradeCost: 320
+      upgradeCost: 310
     }); // MAX_DPS: 160 SINGLE DPS: 20
 
 
@@ -63,7 +63,7 @@ export class MultiShooter extends Turret {
     if(this.isUpgraded) return;
 
     this.isUpgraded = true;
-    this.firerate = 300;
+    this.firerate = 400;
     this.damage = 12;
 
     const sprite = Resources.MultiShooterUpgraded.toSprite();

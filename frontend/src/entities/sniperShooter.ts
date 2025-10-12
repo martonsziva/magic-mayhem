@@ -7,16 +7,16 @@ import { Enemy } from './enemy';
 import { Explosion } from './explosion';
 
 export class SniperShooter extends Turret {
-  public static BUILDING_COST: number = 320;
+  public static BUILDING_COST: number = 360;
   public static RADIUS: number = 2000;
 
   constructor(spawnPos: ex.Vector, gameScene: GameScene) {
     super(spawnPos, gameScene, {
       radius: SniperShooter.RADIUS,
       firerate: 2100, 
-      damage: 190, 
-      upgradeCost: 920 
-    });// DPS: 85.7
+      damage: 210, 
+      upgradeCost: 820 
+    });// DPS: 100
 
     const sprite = Resources.SniperShooter.toSprite(); 
     sprite.width = this.width;
@@ -34,7 +34,6 @@ export class SniperShooter extends Turret {
       const now = Date.now();
       if (now - this.lastShotTime >= this.firerate) {
         this.shoot(target, dir);
-        console.log("Sniper shooting at: ", target);
         this.lastShotTime = now;
       }
     }
@@ -53,12 +52,12 @@ export class SniperShooter extends Turret {
         if(this.isUpgraded) return;
 
         this.isUpgraded = true;
-        this.damage = 1350;
+        this.damage = 990;
 
         const sprite = Resources.SniperShooterUpgraded.toSprite();
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
-        //DPS: 578.5
+        //DPS: 471.4
     }
 }

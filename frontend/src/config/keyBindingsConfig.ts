@@ -1,34 +1,34 @@
 import * as ex from 'excalibur';
 
 export type KeyAction =
-  | 'moveUp'
-  | 'moveDown'
-  | 'moveLeft'
-  | 'moveRight'
-  | 'buyResource'
-  | 'upgradeTurret'
-  | 'selectPlayerUpgrade'
-  | 'selectTurret1'
-  | 'selectTurret2'
-  | 'selectTurret3'
-  | 'selectTurret4';
+  | 'Up'
+  | 'Down'
+  | 'Left'
+  | 'Right'
+  | 'Use'
+  | 'Upgrade'
+  | 'IntventorySlot1'
+  | 'InventorySlot2'
+  | 'InventorySlot3'
+  | 'InventorySlot4'
+  | 'InventorySlot5';
 
 export interface KeyBindings {
   [action: string]: ex.Keys;
 }
 
 export const defaultKeyBindings: KeyBindings = {
-  moveUp: ex.Keys.W,
-  moveDown: ex.Keys.S,
-  moveLeft: ex.Keys.A,
-  moveRight: ex.Keys.D,
-  buyResource: ex.Keys.Space,
-  upgradeTurret: ex.Keys.U,
-  selectPlayerUpgrade: ex.Keys.Digit1,
-  selectTurret1: ex.Keys.Digit2,
-  selectTurret2: ex.Keys.Digit3,
-  selectTurret3: ex.Keys.Digit4,
-  selectTurret4: ex.Keys.Digit5,
+  Up: ex.Keys.W,
+  Down: ex.Keys.S,
+  Left: ex.Keys.A,
+  Right: ex.Keys.D,
+  Use: ex.Keys.Space,
+  Upgrade: ex.Keys.U,
+  InventorySlot1: ex.Keys.Digit1,
+  InventorySlot2: ex.Keys.Digit2,
+  InventorySlot3: ex.Keys.Digit3,
+  InventorySlot4: ex.Keys.Digit4,
+  InventorySlot5: ex.Keys.Digit5,
 };
 
 export let keyBindings: KeyBindings = { ...defaultKeyBindings };

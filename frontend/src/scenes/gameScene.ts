@@ -41,6 +41,8 @@ export class GameScene extends ex.Scene {
     private scalingIncreaseInterval: number = 75000;
     private scalingTimer: number = 0;
     private scaling: number = 1.0;
+    private scalingIntervalStep: number = 35000; //35000
+    private scalingMinInterval: number = 20000; //20000
     
     private score: number = 0;
 
@@ -159,10 +161,13 @@ export class GameScene extends ex.Scene {
             }
         }
         if(this.scalingTimer >= this.scalingIncreaseInterval) {
+            if(this.scaling >= 2.5) {
+                this.scalingMinInterval = 4000;
+            }
             this.scaling += 0.1;
             console.log(`Scaling increased to ${this.scaling.toFixed(1)}`); 
             this.scalingTimer = 0;
-            this.scalingIncreaseInterval = Math.max(20000, this.scalingIncreaseInterval - 35000);
+            this.scalingIncreaseInterval = Math.max(this.scalingMinInterval, this.scalingIncreaseInterval - this.scalingIntervalStep);
         }
     }
 }

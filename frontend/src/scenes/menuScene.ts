@@ -8,15 +8,17 @@ export class MenuScene extends ex.Scene {
     public onInitialize(engine: ex.Engine): void {
         const welcomeLabel = new ex.Label({
             text: `Magic Mayhem!`,
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2),
-            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Blue }),
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/3),
+            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Blue, textAlign: ex.TextAlign.Center }),
+            anchor: ex.Vector.Half,
         });
         this.add(welcomeLabel);
 
         const startLabel = new ex.Label({
             text: 'START',
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 100),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Green })
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Green, textAlign: ex.TextAlign.Center }),
+            anchor: ex.Vector.Half,
         });
         this.add(startLabel);
 
@@ -29,10 +31,11 @@ export class MenuScene extends ex.Scene {
             engine.goToScene('gameScene');
         });
 
-         const logHighScoreLabel = new ex.Label({
+        const logHighScoreLabel = new ex.Label({
             text: 'High Scores',
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 200),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Yellow })
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Yellow, textAlign: ex.TextAlign.Center }),
+            anchor: ex.Vector.Half,
         });
         this.add(logHighScoreLabel);
 
@@ -47,16 +50,17 @@ export class MenuScene extends ex.Scene {
         });
 
         const settingsLabel = new ex.Label({
-          text: 'Settings',
-          pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 300),
-          font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
+            text: 'Settings',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 300),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White, textAlign: ex.TextAlign.Center }),
+            anchor: ex.Vector.Half,
         });
         this.add(settingsLabel);
         
         settingsLabel.on('pointerdown', () => {
-          const settingsScene = new SettingsScene();
-          engine.addScene('settingsScene', settingsScene);
-          engine.goToScene('settingsScene');
+            const settingsScene = new SettingsScene();
+            engine.addScene('settingsScene', settingsScene);
+            engine.goToScene('settingsScene');
         });
     }
 }

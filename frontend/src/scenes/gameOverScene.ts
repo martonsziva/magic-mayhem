@@ -19,15 +19,15 @@ export class GameOverScene extends ex.Scene {
     public onInitialize(engine: ex.Engine): void {
         const gameOverLabel = new ex.Label({
             text: `Game Over!\nScore: ${this.score}`,
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2),
-            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Red }),
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/3),
+            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Red, textAlign: ex.TextAlign.Center }),
         });
         this.add(gameOverLabel);
 
         const restartLabel = new ex.Label({
             text: 'Click to Restart',
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 100),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White, textAlign: ex.TextAlign.Center })
         });
         this.add(restartLabel);
 
@@ -40,26 +40,10 @@ export class GameOverScene extends ex.Scene {
             engine.goToScene('gameScene');
         });
 
-        const menuLabel = new ex.Label({
-            text: 'Return to Menu',
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 200),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
-        });
-        this.add(menuLabel);
-        
-        menuLabel.on('pointerdown', () => {
-            const menuScene = new MenuScene();
-            if('menuScene' in engine.scenes) {
-                engine.removeScene('menuScene');
-            }
-            engine.addScene('menuScene', menuScene);
-            engine.goToScene('menuScene');
-        });
-
         const postHighScoreLabel = new ex.Label({
             text: 'Post High Score',
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 300),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 200),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White, textAlign: ex.TextAlign.Center })
         });
         this.add(postHighScoreLabel);
         
@@ -70,6 +54,22 @@ export class GameOverScene extends ex.Scene {
             }
             engine.addScene('addHighScoreScene', addHighScoreScene);
             engine.goToScene('addHighScoreScene');
+        });
+
+        const menuLabel = new ex.Label({
+            text: 'Return to Menu',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 300),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Red, textAlign: ex.TextAlign.Center })
+        });
+        this.add(menuLabel);
+        
+        menuLabel.on('pointerdown', () => {
+            const menuScene = new MenuScene();
+            if('menuScene' in engine.scenes) {
+                engine.removeScene('menuScene');
+            }
+            engine.addScene('menuScene', menuScene);
+            engine.goToScene('menuScene');
         });
     }
 }
