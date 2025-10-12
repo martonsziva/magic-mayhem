@@ -26,7 +26,7 @@ export const path: ex.Vector[] = [
     new ex.Vector(400, 500),
 
     // Right
-    new ex.Vector(1200, 500)
+    new ex.Vector(1280, 500)
 ]
 
 export const pathSegmentLengths: number[] = [];
