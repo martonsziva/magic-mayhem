@@ -10,6 +10,7 @@ import { SingleShooter } from './singleShooter';
 import { MultiShooter } from './multiShooter';
 import { BombShooter } from './bombShooter';
 import { SniperShooter } from './sniperShooter';
+import { keyBindings } from '../config/keyBindingsConfig';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -122,26 +123,12 @@ export class Player extends ex.Actor {
 
     private move(keysPressed: ex.Keys[]): void {
         let movement: ex.Vector = ex.Vector.Zero.clone();
-        for(const key of keysPressed) {
-            switch (key) {
-                case ex.Keys.W:
-                case ex.Keys.Up:
-                    movement = movement.add(ex.Vector.Up);
-                    break;
-                case ex.Keys.A:
-                case ex.Keys.Left:
-                    movement = movement.add(ex.Vector.Left);
-                    break;
-                case ex.Keys.S:
-                case ex.Keys.Down:
-                    movement = movement.add(ex.Vector.Down);
-                    break;
-                case ex.Keys.D:
-                case ex.Keys.Right:
-                    movement = movement.add(ex.Vector.Right);
-                    break;
-            }
-        }
+        
+        if (keysPressed.includes(keyBindings.moveUp)) movement = movement.add(ex.Vector.Up);
+        if (keysPressed.includes(keyBindings.moveDown)) movement = movement.add(ex.Vector.Down);
+        if (keysPressed.includes(keyBindings.moveLeft)) movement = movement.add(ex.Vector.Left);
+        if (keysPressed.includes(keyBindings.moveRight)) movement = movement.add(ex.Vector.Right);
+
         if(movement.magnitude > 0) {
             movement = movement.normalize();
         }
@@ -149,8 +136,6 @@ export class Player extends ex.Actor {
     }
 
     private spawnTurret(): void {
-        // if(this.selectedOption !== 'Turret') return;
-
         const currentTime = Date.now();
 
         const newTurretClass = this.turretOptions[this.selectedTurretOptionIndex];
@@ -215,41 +200,41 @@ export class Player extends ex.Actor {
 
         this.move(keysPressed);
 
-        if(keysPressed.includes(ex.Keys.Digit1)) {
+        if(keysPressed.includes(keyBindings.selectPlayerUpgrade)) {
             this.hud.updateSelectedTurret(0);
             this.selectedOption = 'PlayerUpgrade';
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(ex.Keys.Digit2)) {
+        if(keysPressed.includes(keyBindings.selectTurret1)) {
             this.hud.updateSelectedTurret(1);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 0;
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(ex.Keys.Digit3)) {
+        if(keysPressed.includes(keyBindings.selectTurret2)) {
             this.hud.updateSelectedTurret(2);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 1;
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(ex.Keys.Digit4)) {
+        if(keysPressed.includes(keyBindings.selectTurret3)) {
             this.hud.updateSelectedTurret(3);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 2;
             this.updateRadiusCircle();
         }
 
-        if(keysPressed.includes(ex.Keys.Digit5)) {
+        if(keysPressed.includes(keyBindings.selectTurret4)) {
             this.hud.updateSelectedTurret(4);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 3;
             this.updateRadiusCircle();
         }
 
-        if (keysPressed.includes(ex.Keys.U)) {
+        if (keysPressed.includes(keyBindings.upgradeTurret)) {
             const nearbyTurret = this.findNearbyTurret();
             if (nearbyTurret) {
               if(nearbyTurret.getIsUpgraded()) return;
@@ -260,9 +245,8 @@ export class Player extends ex.Actor {
             }
         }
 
-        if(keysPressed.includes(ex.Keys.Space)) {
+        if(keysPressed.includes(keyBindings.buyResource)) {
             this.buyResource();
-            // this.spawnTurret();
         }
          const now = Date.now();
         if (now - this.lastShotTime < this.firerate) return;

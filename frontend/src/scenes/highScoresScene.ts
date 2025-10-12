@@ -35,7 +35,7 @@ export class HighScoresScene extends ex.Scene {
 
         const returnToMenuLabel = new ex.Label({
             text: 'Return to Menu',
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT - 50),
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2 + 250, MainConfig.SCREEN_HEIGHT - 50),
             font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Red })
         });
         this.add(returnToMenuLabel);

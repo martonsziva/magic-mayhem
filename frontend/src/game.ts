@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { MainConfig } from './config/mainConfig';
 import { MenuScene } from './scenes/menuScene';
 import { loader } from './utility/resources';
+import { loadKeyBindings } from './config/keyBindingsConfig';
 
 export class Game {
     private gameEngine: ex.Engine;
@@ -18,6 +19,7 @@ export class Game {
         });
 
         this.gameEngine.start(loader).then(() => {
+            loadKeyBindings();
             this.gameEngine.goToScene('menuScene');
         });
     }

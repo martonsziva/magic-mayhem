@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { HighScoresScene } from './highScoresScene';
+import { SettingsScene } from './settingsScene';
 
 export class MenuScene extends ex.Scene {
     public onInitialize(engine: ex.Engine): void {
@@ -43,6 +44,19 @@ export class MenuScene extends ex.Scene {
             }
             engine.addScene('highScoresScene', newHighScoresScene);
             engine.goToScene('highScoresScene');
+        });
+
+        const settingsLabel = new ex.Label({
+          text: 'Settings',
+          pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 300),
+          font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
+        });
+        this.add(settingsLabel);
+        
+        settingsLabel.on('pointerdown', () => {
+          const settingsScene = new SettingsScene();
+          engine.addScene('settingsScene', settingsScene);
+          engine.goToScene('settingsScene');
         });
     }
 }
