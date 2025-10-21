@@ -72,9 +72,11 @@ export abstract class Enemy extends ex.Actor {
         color: ex.Color.Red,
         anchor: ex.Vector.Zero, // Anchor it to the left
     });
+  }
 
-    this.addChild(this.healthBarBg);
-    this.addChild(this.healthBarFg);
+  onInitialize(engine: ex.Engine): void {
+      engine.add(this.healthBarBg);
+    engine.add(this.healthBarFg);
   }
   
 
@@ -107,6 +109,9 @@ export abstract class Enemy extends ex.Actor {
     this.vel = direction.scale(this.speed);
 
     this.rotation = Math.atan2(direction.y, direction.x);
+
+    this.healthBarBg.pos = this.pos.add(new ex.Vector(0, -this.height/2 - 6));
+    this.healthBarFg.pos = this.pos.add(new ex.Vector(-25, -this.height/2 - 9));
 
     const moveDist = this.speed * (delta / 1000);
     this.distanceTraveled += moveDist;
