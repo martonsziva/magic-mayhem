@@ -28,6 +28,7 @@ export class MegaGolem extends Enemy {
         this.isAlive = false;
         this.kill();
         this.eventEmitter.emit('killed', { reward: this.reward });
+        this.removeHealthBar();
         this.eventEmitter.emit('spawnOnDeath', { pos: this.pos.clone(), wayPointIndex: this.wayPointIndex, distanceTraveled: this.distanceTraveled });
     }
 }

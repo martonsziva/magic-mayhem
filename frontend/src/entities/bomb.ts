@@ -5,7 +5,7 @@ import { GameScene } from '../scenes/gameScene';
 import { Explosion } from './explosion';
 
 export class Bomb extends ex.Actor {
-    private readonly SPEED: number = 500;
+    private readonly speed: number;
     private readonly explosionRadius: number;
     private readonly damage: number;
     private readonly range: number;
@@ -20,7 +20,8 @@ export class Bomb extends ex.Actor {
         range: number,
         damage: number,
         gameScene: GameScene,
-        explosionRadius: number = 100) {
+        explosionRadius: number = 100,
+        speed: number = 500) {
         super({
           pos: new ex.Vector(x, y),
           width: 26,
@@ -38,9 +39,10 @@ export class Bomb extends ex.Actor {
         this.startPos = new ex.Vector(x, y);
         this.gameScene = gameScene;
         this.explosionRadius = explosionRadius;
+        this.speed = speed;
 
         const dir = new ex.Vector(targetX - x, targetY - y).normalize();
-        this.vel = dir.scale(this.SPEED);
+        this.vel = dir.scale(this.speed);
     }
 
     onInitialize(engine: ex.Engine): void {
@@ -60,7 +62,12 @@ export class Bomb extends ex.Actor {
             }
         }
 
-        const explosion = new Explosion(this.pos, 1, 128, 128, 60);
+        let explosion;
+        if(this.explosionRadius > 200) {
+            explosion = new Explosion(this.pos, 1.2, 128, 128, 60);
+        } else {
+            explosion = new Explosion(this.pos, 1, 128, 128, 60);
+        }
         this.scene?.add(explosion);
 
         this.kill();

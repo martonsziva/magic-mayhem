@@ -10,10 +10,10 @@ export class SingleShooter extends Turret {
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
         super(spawnPos, gameScene, {
             radius: SingleShooter.RADIUS,
-            firerate: 500,
+            firerate: 480,
             damage: 9,
-            upgradeCost: 130
-        }); // DPS: 18
+            upgradeCost: 210
+        }); // DPS: 18.75
 
         const sprite = Resources.SingleShooter.toSprite();
         sprite.width = this.width;
@@ -40,12 +40,12 @@ export class SingleShooter extends Turret {
         if(this.isUpgraded) return;
 
         this.isUpgraded = true;
-        this.firerate = 180;
+        this.firerate = 130;
 
         const sprite = Resources.SingleShooterUpgraded.toSprite();
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
-        //DPS: 50
+        //DPS: 69.23
     }
 }

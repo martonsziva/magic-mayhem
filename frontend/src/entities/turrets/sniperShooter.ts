@@ -12,10 +12,10 @@ export class SniperShooter extends Turret {
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
         super(spawnPos, gameScene, {
             radius: SniperShooter.RADIUS,
-            firerate: 2100, 
-            damage: 210, 
-            upgradeCost: 820 
-        });// DPS: 100
+            firerate: 1800, 
+            damage: 225, 
+            upgradeCost: 720 
+        });// DPS: 125
 
         const sprite = Resources.SniperShooter.toSprite(); 
         sprite.width = this.width;
@@ -51,12 +51,12 @@ export class SniperShooter extends Turret {
         if(this.isUpgraded) return;
 
         this.isUpgraded = true;
-        this.damage = 990;
+        this.damage = 850;
 
         const sprite = Resources.SniperShooterUpgraded.toSprite();
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
-        //DPS: 471.4
+        //DPS: 472.22
     }
 }

@@ -84,8 +84,7 @@ export abstract class Enemy extends ex.Actor {
     protected killByPlayer(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
-        this.healthBarBg.kill();
-        this.healthBarFg.kill();
+        this.removeHealthBar();
         this.kill();
         this.eventEmitter.emit('killed', { reward: this.reward });
     }
@@ -93,8 +92,14 @@ export abstract class Enemy extends ex.Actor {
     public escape(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
+        this.removeHealthBar();
         this.kill();
         this.eventEmitter.emit('escaped', { damage: this.damage });
+    }
+
+    protected removeHealthBar(): void {
+        this.healthBarBg.kill();
+        this.healthBarFg.kill();
     }
 
     onPostUpdate(engine: ex.Engine, delta: number): void {
