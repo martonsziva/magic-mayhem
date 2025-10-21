@@ -5,41 +5,41 @@ import { Bomb } from '../bomb';
 import { Resources } from '../../utility/resources';
 
 export class BombShooter extends Turret {
-  public static BUILDING_COST: number = 160;
-  public static RADIUS: number = 225;
-  private explosionRadius: number = 175;
+    public static BUILDING_COST: number = 160;
+    public static RADIUS: number = 225;
+    private explosionRadius: number = 175;
 
-  constructor(spawnPos: ex.Vector, gameScene: GameScene) {
-    super(spawnPos, gameScene, {
-      radius: BombShooter.RADIUS,
-      firerate: 1400, 
-      damage: 23,
-      upgradeCost: 520
-    });// DPS: 16.4
+    constructor(spawnPos: ex.Vector, gameScene: GameScene) {
+        super(spawnPos, gameScene, {
+          radius: BombShooter.RADIUS,
+          firerate: 1400, 
+          damage: 23,
+          upgradeCost: 520
+        });// DPS: 16.4
 
-    const sprite = Resources.BombShooter.toSprite(); 
-    sprite.width = this.width;
-    sprite.height = this.height;
-    this.graphics.use(sprite);
-  }
+        const sprite = Resources.BombShooter.toSprite(); 
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+    }
 
-  protected shoot(target: ex.Actor, dir: ex.Vector): void {
-    const mouthOffset = dir.scale(this.width / 2);
-    const spawnPos = this.pos.add(mouthOffset);
+    protected shoot(target: ex.Actor, dir: ex.Vector): void {
+        const mouthOffset = dir.scale(this.width / 2);
+        const spawnPos = this.pos.add(mouthOffset);
 
-    const bomb = new Bomb(
-      spawnPos.x,
-      spawnPos.y,
-      target.pos.x,
-      target.pos.y,
-      this.radius + 100,
-      this.damage,
-      this.gameScene,
-      this.explosionRadius 
-    );
+        const bomb = new Bomb(
+            spawnPos.x,
+            spawnPos.y,
+            target.pos.x,
+            target.pos.y,
+            this.radius + 100,
+            this.damage,
+            this.gameScene,
+            this.explosionRadius 
+        );
 
-    this.engine?.add(bomb);
-  }
+        this.engine?.add(bomb);
+    }
 
     public upgrade(): void {
         if(this.isUpgraded) return;

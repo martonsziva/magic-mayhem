@@ -1,5 +1,4 @@
 import * as ex from 'excalibur';
-import { Imp } from './enemies/imp';
 import { Enemy } from './enemies/enemy';
 import { Resources } from '../utility/resources';
 
@@ -46,9 +45,8 @@ export class Bullet extends ex.Actor {
             this.kill();
             return;
         }
-        // Calculate distance travelled
-        const travelled = this.pos.distance(this.startPos);
 
+        const travelled = this.pos.distance(this.startPos);
         if (travelled > this.range) {
             this.kill();
         }

@@ -1,5 +1,4 @@
 import * as ex from 'excalibur';
-import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { ScoreService } from '../score/scoreService';
 import { Score } from '../score/score';
@@ -11,7 +10,6 @@ export class HighScoresScene extends ex.Scene {
     private loadingLabel?: ex.Label;
     private errorLabel?: ex.Label;
 
-
     constructor(highlightRank?: number) {
         super();
         this.highlightRank = highlightRank;
@@ -19,14 +17,14 @@ export class HighScoresScene extends ex.Scene {
 
     public onInitialize(engine: ex.Engine): void {
         this.loadingLabel = new ex.Label({
-          text: 'Loading high scores...',
-          pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
-          font: new ex.Font({
-            size: 28,
-            family: 'Arial',
-            color: ex.Color.Yellow,
-            textAlign: ex.TextAlign.Center,
-          }),
+            text: 'Loading high scores...',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
+            font: new ex.Font({
+                size: 28,
+                family: 'Arial',
+                color: ex.Color.Yellow,
+                textAlign: ex.TextAlign.Center,
+            }),
         });
         this.add(this.loadingLabel);
 
@@ -49,14 +47,14 @@ export class HighScoresScene extends ex.Scene {
             }
 
             this.errorLabel = new ex.Label({
-              text: 'Failed to load high scores.\nPlease check your connection and try again.',
-              pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
-              font: new ex.Font({
-                size: 24,
-                family: 'Arial',
-                color: ex.Color.Red,
-                textAlign: ex.TextAlign.Center,
-              }),
+                text: 'Failed to load high scores.\nPlease check your connection and try again.',
+                pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
+                font: new ex.Font({
+                    size: 24,
+                    family: 'Arial',
+                    color: ex.Color.Red,
+                    textAlign: ex.TextAlign.Center,
+                }),
             });
             this.add(this.errorLabel);
         });

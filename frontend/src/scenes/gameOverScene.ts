@@ -2,14 +2,10 @@ import * as ex from 'excalibur';
 import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { MenuScene } from './menuScene';
-import { ScoreService } from '../score/scoreService';
-import { Score } from '../score/score';
-import { TextInput } from '../input/textInput';
 import { AddHighScoreScene } from './addHighScoreScene';
 
 export class GameOverScene extends ex.Scene {
     private score: number;
-    private scoreService: ScoreService = new ScoreService();
 
     constructor(score: number) {
         super();

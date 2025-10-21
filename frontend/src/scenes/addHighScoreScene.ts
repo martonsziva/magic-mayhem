@@ -21,10 +21,7 @@ export class AddHighScoreScene extends ex.Scene {
     }
 
     public onInitialize(engine: ex.Engine): void {
-        const input = new TextInput(
-          new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 100 + 100),
-             200
-        );
+        const input = new TextInput(new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 100 + 100), 200);
         this.add(input);
 
         const gameOverLabel = new ex.Label({
@@ -44,25 +41,24 @@ export class AddHighScoreScene extends ex.Scene {
         this.postHighScoreLabel.on('pointerdown', async () => {
             if(this.isPosting) return;
             this.isPosting = true;
-            
+
             this.postHighScoreLabel!.color = ex.Color.LightGray;
             
-           if (!this.loadingLabel) {
-              this.loadingLabel = new ex.Label({
-                text: 'Posting high score...',
-                pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 350),
-                font: new ex.Font({ size: 24, family: 'Arial', color: ex.Color.Yellow }),
-              });
-              this.add(this.loadingLabel);
+            if (!this.loadingLabel) {
+                this.loadingLabel = new ex.Label({
+                    text: 'Posting high score...',
+                    pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 350),
+                    font: new ex.Font({ size: 24, family: 'Arial', color: ex.Color.Yellow }),
+                });
+                this.add(this.loadingLabel);
             } else {
-              this.loadingLabel.text = 'Posting high score...';
-              this.loadingLabel.color = ex.Color.Yellow;
+                this.loadingLabel.text = 'Posting high score...';
+                this.loadingLabel.color = ex.Color.Yellow;
             }
 
-
             if (this.errorLabel) {
-              this.remove(this.errorLabel);
-              this.errorLabel = undefined;
+                this.remove(this.errorLabel);
+                this.errorLabel = undefined;
             }
 
             const username = input.getValue();
@@ -88,29 +84,29 @@ export class AddHighScoreScene extends ex.Scene {
                 this.loadingLabel!.color = ex.Color.Red;
 
                 this.errorLabel = new ex.Label({
-                  text: 'Server unreachable or timeout. Please try again.',
-                  pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 380),
-                  font: new ex.Font({ size: 20, family: 'Arial', color: ex.Color.Red }),
+                    text: 'Server unreachable or timeout. Please try again.',
+                    pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 380),
+                    font: new ex.Font({ size: 20, family: 'Arial', color: ex.Color.Red }),
                 });
                 this.add(this.errorLabel);
             })
             .finally(() => {
                 setTimeout(() => {
-                  this.isPosting = false;
-                  this.postHighScoreLabel!.color = ex.Color.White;
+                    this.isPosting = false;
+                    this.postHighScoreLabel!.color = ex.Color.White;
                 }, 1500);
             });
         });
 
         const returnToMenuLabel = new ex.Label({
-          text: 'Return to Menu',
-          pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2 + 250, MainConfig.SCREEN_HEIGHT - 50),
-          font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Red })
+            text: 'Return to Menu',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2 + 250, MainConfig.SCREEN_HEIGHT - 50),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Red })
         });
         this.add(returnToMenuLabel);
     
         returnToMenuLabel.on('pointerdown', () => {
-          engine.goToScene('menuScene');
+            engine.goToScene('menuScene');
         });
     }
 }

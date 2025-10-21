@@ -76,7 +76,6 @@ export class Player extends ex.Actor {
 
     private gameScene: GameScene;
 
-
     constructor(gameScene: GameScene) {
         super({
             pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
@@ -200,12 +199,12 @@ export class Player extends ex.Actor {
 
         this.nearbyTurret = this.findNearbyTurret();
 
-       for (const turret of this.turrets) {
-          if (turret === this.nearbyTurret) {
-            turret.highlight();
-          } else {
-            turret.removeHighlight();
-          }
+        for (const turret of this.turrets) {
+            if (turret === this.nearbyTurret) {
+                turret.highlight();
+            } else {
+                turret.removeHighlight();
+            }
         }
 
         const keysPressed = this.getPressedKeys(engine);
@@ -248,19 +247,21 @@ export class Player extends ex.Actor {
 
         if (keysPressed.includes(keyBindings.Upgrade)) {
             if (this.nearbyTurret) {
-              if(this.nearbyTurret.getIsUpgraded()) return;
-              if (this.gems < this.nearbyTurret.getUpgradeCost()) return;
-              this.nearbyTurret.upgrade();
-              this.nearbyTurret.removeHighlight();
-              this.gems -= this.nearbyTurret.getUpgradeCost();
-              this.hud.updateCashLbl(this.gems);
+                if(this.nearbyTurret.getIsUpgraded()) return;
+                if (this.gems < this.nearbyTurret.getUpgradeCost()) return;
+
+                this.nearbyTurret.upgrade();
+                this.nearbyTurret.removeHighlight();
+                this.gems -= this.nearbyTurret.getUpgradeCost();
+                this.hud.updateCashLbl(this.gems);
             }
         }
 
         if(keysPressed.includes(keyBindings.Use)) {
             this.buyResource();
         }
-         const now = Date.now();
+         
+        const now = Date.now();
         if (now - this.lastShotTime < this.firerate) return;
 
         let closest: Enemy | null = this.findClosestEnemy();
@@ -307,11 +308,11 @@ export class Player extends ex.Actor {
     }
 
     private findNearbyTurret(): Turret | null {
-      for (const turret of this.turrets) {
-        if (this.pos.distance(turret.pos) < 60) {
-          return turret;
+        for (const turret of this.turrets) {
+            if (this.pos.distance(turret.pos) < 60) {
+                return turret;
+            }
         }
-      }
-      return null;
+        return null;
     }
 }

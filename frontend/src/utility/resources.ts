@@ -1,6 +1,5 @@
 import * as ex from 'excalibur';
 
-// Import images (works with Vite/webpack)
 import impImg from '../../assets/img/imp.png';
 import bulletImg from '../../assets/img/bullet.png';
 import singleShooterImg from '../../assets/img/single_shooter_turret.png';
@@ -20,25 +19,28 @@ import bombImg from '../../assets/img/bomb.png';
 import explosionImg from '../../assets/img/explosion.png';
 
 export const Resources = {
-  Imp: new ex.ImageSource(impImg),
-  Bullet: new ex.ImageSource(bulletImg),
-  SingleShooter: new ex.ImageSource(singleShooterImg),
-  Golem: new ex.ImageSource(golemImg),
-  Bat: new ex.ImageSource(batImg),
-  MegaGolem: new ex.ImageSource(megaGolemImg),
+    //player
     Player: new ex.ImageSource(playerImg),
+    //enemies
+    Imp: new ex.ImageSource(impImg),
+    Golem: new ex.ImageSource(golemImg),
+    Bat: new ex.ImageSource(batImg),
+    MegaGolem: new ex.ImageSource(megaGolemImg),
+    //turrets
+    SingleShooter: new ex.ImageSource(singleShooterImg),
     MultiShooter: new ex.ImageSource(multiShooterImg),
     BombShooter: new ex.ImageSource(bombShooterImg),
     SniperShooter: new ex.ImageSource(sniperShooterImg),
-    //upgrade versions
+    //turrets upgraded
     SingleShooterUpgraded: new ex.ImageSource(singleShooterUpgradedImg), 
     MultiShooterUpgraded: new ex.ImageSource(multiShooterUpgradedImg),
     BombShooterUpgraded: new ex.ImageSource(bombShooterUpgradedImg),
     SniperShooterUpgraded: new ex.ImageSource(sniperShooterUpgradedImg),
-    //misc
+    //projectiles
+    Bullet: new ex.ImageSource(bulletImg),
     Bomb: new ex.ImageSource(bombImg),
+    //animations
     Explosion: new ex.ImageSource(explosionImg),
 };
 
-// Loader that preloads everything
 export const loader = new ex.Loader(Object.values(Resources));

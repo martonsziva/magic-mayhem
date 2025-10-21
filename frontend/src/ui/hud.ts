@@ -38,10 +38,10 @@ export class HUD extends ex.Actor {
         this.cashLbl = new ex.Label({
             pos: ex.vec(MainConfig.SCREEN_WIDTH - 150, MainConfig.SCREEN_HEIGHT - 50),
             font: new ex.Font({
-                    family: 'Arial',
-                    size: 20,
-                    color: ex.Color.Yellow
-                  })
+                family: 'Arial',
+                size: 20,
+                color: ex.Color.Yellow
+            })
         });
         this.addChild(this.cashLbl);
         this.updateCashLbl(this.initialCash);
@@ -49,10 +49,10 @@ export class HUD extends ex.Actor {
         this.healthLbl = new ex.Label({
             pos: ex.vec(MainConfig.SCREEN_WIDTH - 150, MainConfig.SCREEN_HEIGHT - 100),
             font: new ex.Font({
-                    family: 'Arial',
-                    size: 20,
-                    color: ex.Color.Red
-                  })
+                family: 'Arial',
+                size: 20,
+                color: ex.Color.Red
+            })
         });
         this.addChild(this.healthLbl);
         this.updateHealthLbl(this.initialHealth);
@@ -140,10 +140,10 @@ export class HUD extends ex.Actor {
         }
 
         this.selectionHighlight = new ex.Actor({
-          width: 70,
-          height: 70,
-          color: ex.Color.Transparent,
-          anchor: ex.Vector.Half // so it centers correctly
+            width: 70,
+            height: 70,
+            color: ex.Color.Transparent,
+            anchor: ex.Vector.Half // so it centers correctly
         });
 
         this.selectionHighlight.graphics.use(
@@ -173,8 +173,8 @@ export class HUD extends ex.Actor {
     }
 
     public updateSelectedTurret(index: number): void {
-      if (!this.selectionHighlight || !this.turretIcons[index]) return;
-      this.selectionHighlight.pos = this.turretIcons[index].pos.clone();
+        if (!this.selectionHighlight || !this.turretIcons[index]) return;
+        this.selectionHighlight.pos = this.turretIcons[index].pos.clone();
     }
 
     public updateWandLevel(level: number): void {
