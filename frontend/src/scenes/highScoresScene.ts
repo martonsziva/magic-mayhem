@@ -6,9 +6,11 @@ import { Score } from '../score/score';
 
 export class HighScoresScene extends ex.Scene {
     private scoreService: ScoreService = new ScoreService();
-
     private highScores: Score[] = [];
     private highlightRank?: number;
+    private loadingLabel?: ex.Label;
+    private errorLabel?: ex.Label;
+
 
     constructor(highlightRank?: number) {
         super();
@@ -16,12 +18,47 @@ export class HighScoresScene extends ex.Scene {
     }
 
     public onInitialize(engine: ex.Engine): void {
+        this.loadingLabel = new ex.Label({
+          text: 'Loading high scores...',
+          pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
+          font: new ex.Font({
+            size: 28,
+            family: 'Arial',
+            color: ex.Color.Yellow,
+            textAlign: ex.TextAlign.Center,
+          }),
+        });
+        this.add(this.loadingLabel);
+
         this.scoreService.getTop10HighScore().then(scores => {
             this.highScores = scores;
             console.log("Fetched high scores:", this.highScores);
+
+            if (this.loadingLabel) {
+                this.remove(this.loadingLabel);
+                this.loadingLabel = undefined;
+            }
+
             this.displayHighScores();
         }).catch(err => {
             console.error("Error fetching high scores:", err);
+
+            if (this.loadingLabel) {
+                this.remove(this.loadingLabel);
+                this.loadingLabel = undefined;
+            }
+
+            this.errorLabel = new ex.Label({
+              text: 'Failed to load high scores.\nPlease check your connection and try again.',
+              pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
+              font: new ex.Font({
+                size: 24,
+                family: 'Arial',
+                color: ex.Color.Red,
+                textAlign: ex.TextAlign.Center,
+              }),
+            });
+            this.add(this.errorLabel);
         });
 
         if (this.highlightRank) {
