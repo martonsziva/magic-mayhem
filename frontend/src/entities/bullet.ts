@@ -1,6 +1,6 @@
 import * as ex from 'excalibur';
-import { Imp } from './imp';
-import { Enemy } from './enemy';
+import { Imp } from './enemies/imp';
+import { Enemy } from './enemies/enemy';
 import { Resources } from '../utility/resources';
 
 export class Bullet extends ex.Actor {

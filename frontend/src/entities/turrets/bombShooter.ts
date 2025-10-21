@@ -1,8 +1,8 @@
 import * as ex from 'excalibur';
 import { Turret } from './turret';
-import { GameScene } from '../scenes/gameScene';
-import { Bomb } from './bomb';
-import { Resources } from '../utility/resources';
+import { GameScene } from '../../scenes/gameScene';
+import { Bomb } from '../bomb';
+import { Resources } from '../../utility/resources';
 
 export class BombShooter extends Turret {
   public static BUILDING_COST: number = 160;

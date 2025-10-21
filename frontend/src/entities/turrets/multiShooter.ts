@@ -1,8 +1,8 @@
 import * as ex from 'excalibur';
 
-import { GameScene } from '../scenes/gameScene';
-import { Resources } from '../utility/resources';
-import { Bullet } from './bullet';
+import { GameScene } from '../../scenes/gameScene';
+import { Resources } from '../../utility/resources';
+import { Bullet } from '../bullet';
 import { Turret } from './turret';
 
 export class MultiShooter extends Turret {

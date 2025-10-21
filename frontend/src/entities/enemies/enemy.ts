@@ -1,5 +1,5 @@
 import * as ex from 'excalibur';
-import { path, totalPathLength } from '../utility/pathManager';
+import { path, totalPathLength } from '../../utility/pathManager';
 
 export interface EnemyEvents {
   killed: { reward: number };

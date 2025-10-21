@@ -1,7 +1,7 @@
 import * as ex from "excalibur";
 import { Enemy } from "./enemy";
-import { path } from "../utility/pathManager";
-import { Resources } from "../utility/resources";
+import { path } from "../../utility/pathManager";
+import { Resources } from "../../utility/resources";
 
 export class MegaGolem extends Enemy {
   constructor(scaling: number, pos: ex.Vector = path[0].clone(),

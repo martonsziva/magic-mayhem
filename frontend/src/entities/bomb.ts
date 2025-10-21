@@ -1,5 +1,5 @@
 import * as ex from 'excalibur';
-import { Enemy } from './enemy';
+import { Enemy } from './enemies/enemy';
 import { Resources } from '../utility/resources';
 import { GameScene } from '../scenes/gameScene';
 import { Explosion } from './explosion';

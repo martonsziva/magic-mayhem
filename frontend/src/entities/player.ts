@@ -1,15 +1,15 @@
 import * as ex from 'excalibur';
 import { MainConfig } from '../config/mainConfig';
-import { Turret } from './turret';
+import { Turret } from './turrets/turret';
 import { HUD } from '../ui/hud';
 import { GameScene } from '../scenes/gameScene';
-import { Enemy } from './enemy';
+import { Enemy } from './enemies/enemy';
 import { Bullet } from './bullet';
 import { Resources } from '../utility/resources';
-import { SingleShooter } from './singleShooter';
-import { MultiShooter } from './multiShooter';
-import { BombShooter } from './bombShooter';
-import { SniperShooter } from './sniperShooter';
+import { SingleShooter } from './turrets/singleShooter';
+import { MultiShooter } from './turrets/multiShooter';
+import { BombShooter } from './turrets/bombShooter';
+import { SniperShooter } from './turrets/sniperShooter';
 import { keyBindings } from '../config/keyBindingsConfig';
 
 export class Player extends ex.Actor {

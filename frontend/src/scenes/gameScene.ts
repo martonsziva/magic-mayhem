@@ -1,13 +1,13 @@
 import * as ex from 'excalibur';
 import { Player } from '../entities/player';
-import { Imp } from '../entities/imp';
+import { Imp } from '../entities/enemies/imp';
 import { PathDrawer } from '../utility/pathDrawer';
 import { path } from '../utility/pathManager';
-import { Golem } from '../entities/golem';
-import { Enemy } from '../entities/enemy';
+import { Golem } from '../entities/enemies/golem';
+import { Enemy } from '../entities/enemies/enemy';
 import { GameOverScene } from './gameOverScene';
-import { Bat } from '../entities/bat';
-import { MegaGolem } from '../entities/megaGolem';
+import { Bat } from '../entities/enemies/bat';
+import { MegaGolem } from '../entities/enemies/megaGolem';
 
 export class GameScene extends ex.Scene {
     private player: Player;

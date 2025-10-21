@@ -1,6 +1,6 @@
 import * as ex from 'excalibur';
-import { GameScene } from '../scenes/gameScene';
-import { Enemy } from './enemy';
+import { GameScene } from '../../scenes/gameScene';
+import { Enemy } from '../enemies/enemy';
 
 export abstract class Turret extends ex.Actor {
   protected radius: number;

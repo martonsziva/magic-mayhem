@@ -2,7 +2,7 @@ import { Score } from "./score";
 import { ScoreResponse } from "./scoreResponse";
 
 export class ScoreService {
-    private apiUrl = 'http://192.168.0.206:8080/api/scores'; // ip for testing on local network: 192.168.0.206
+    private apiUrl = 'http://localhost:8080/api/scores'; // ip for testing on local network: 192.168.0.206
 
     public async getHighScores(): Promise<Score[]> {
         const response = await fetch(this.apiUrl, {

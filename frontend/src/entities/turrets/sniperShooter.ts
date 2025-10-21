@@ -1,10 +1,10 @@
 import * as ex from 'excalibur';
 import { Turret } from './turret';
-import { GameScene } from '../scenes/gameScene';
-import { Bomb } from './bomb';
-import { Resources } from '../utility/resources';
-import { Enemy } from './enemy';
-import { Explosion } from './explosion';
+import { GameScene } from '../../scenes/gameScene';
+import { Bomb } from '../bomb';
+import { Resources } from '../../utility/resources';
+import { Enemy } from '../enemies/enemy';
+import { Explosion } from '../explosion';
 
 export class SniperShooter extends Turret {
   public static BUILDING_COST: number = 360;
