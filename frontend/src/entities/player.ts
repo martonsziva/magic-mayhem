@@ -46,6 +46,8 @@ export class Player extends ex.Actor {
 
     private radiusIndicator: ex.Actor;
 
+    private nearbyTurret: Turret | null = null;
+
     //resources
     private gems: number;
     private hitPoints: number;
@@ -196,6 +198,16 @@ export class Player extends ex.Actor {
     public onPreUpdate(engine: ex.Engine, elapsed: number): void {
         this.radiusIndicator.pos = this.pos.clone();
 
+        this.nearbyTurret = this.findNearbyTurret();
+
+       for (const turret of this.turrets) {
+          if (turret === this.nearbyTurret) {
+            turret.highlight();
+          } else {
+            turret.removeHighlight();
+          }
+        }
+
         const keysPressed = this.getPressedKeys(engine);
 
         this.move(keysPressed);
@@ -235,12 +247,12 @@ export class Player extends ex.Actor {
         }
 
         if (keysPressed.includes(keyBindings.Upgrade)) {
-            const nearbyTurret = this.findNearbyTurret();
-            if (nearbyTurret) {
-              if(nearbyTurret.getIsUpgraded()) return;
-              if (this.gems < nearbyTurret.getUpgradeCost()) return;
-              nearbyTurret.upgrade();
-              this.gems -= nearbyTurret.getUpgradeCost();
+            if (this.nearbyTurret) {
+              if(this.nearbyTurret.getIsUpgraded()) return;
+              if (this.gems < this.nearbyTurret.getUpgradeCost()) return;
+              this.nearbyTurret.upgrade();
+              this.nearbyTurret.removeHighlight();
+              this.gems -= this.nearbyTurret.getUpgradeCost();
               this.hud.updateCashLbl(this.gems);
             }
         }

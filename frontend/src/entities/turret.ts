@@ -6,14 +6,15 @@ export abstract class Turret extends ex.Actor {
   protected radius: number;
   protected firerate: number;
   protected damage: number;
-
   protected upgradeCost: number;
-
   protected lastShotTime = 0;
   protected engine: ex.Engine | null = null;
   protected gameScene: GameScene;
-
   protected isUpgraded: boolean = false;
+
+  private highlightCircle: ex.Actor | null = null;
+  private costLabel: ex.Label | null = null;
+  private isHighlighted: boolean = false;
 
   constructor(
     spawnPos: ex.Vector,
@@ -116,4 +117,50 @@ export abstract class Turret extends ex.Actor {
   public getUpgradeCost(): number {
     return this.upgradeCost;
 }
+
+    public highlight(): void {
+        if(this.isHighlighted || this.isUpgraded) return;
+        this.isHighlighted = true;
+
+        this.highlightCircle = new ex.Actor({
+            pos: this.pos.clone(),
+          z: this.z - 1,
+        });
+
+        const circle = new ex.Circle({
+          radius: this.width * 0.8,
+          color: ex.Color.Yellow,
+          opacity: 0.3,
+        });
+
+        this.highlightCircle.graphics.use(circle);
+        this.engine?.add(this.highlightCircle);
+
+        this.costLabel = new ex.Label({
+            font: new ex.Font({ family: 'Arial', size: 16, color: ex.Color.Yellow , textAlign: ex.TextAlign.Center }),
+            text: `${this.upgradeCost}💎`,
+          pos: ex.vec(this.pos.x,this.pos.y - this.height - 10 ),
+          color: ex.Color.Yellow,
+        });
+
+        this.engine?.add(this.costLabel);
+    }
+
+  public removeHighlight() {
+    if (!this.isHighlighted) return;
+    this.isHighlighted = false;
+
+    if (this.highlightCircle) {
+      this.engine?.remove(this.highlightCircle);
+      this.highlightCircle = null;
+    }
+
+    if (this.costLabel) {
+      this.engine?.remove(this.costLabel);
+      this.costLabel = null;
+    }
+
+    this.actions.clearActions();
+  }
+    
 }
