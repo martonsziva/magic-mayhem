@@ -39,3 +39,35 @@ export const totalPathLength: number = (() => {
     }
     return total;
 })();
+
+export function isPositionOnPath(pos: ex.Vector, pathWidth: number = 50): boolean {
+    for (let i = 0; i < path.length - 1; i++) {
+        const segmentStart = path[i];
+        const segmentEnd = path[i + 1];
+       
+        // Calculate distance from point to line segment
+        const distanceToSegment = distanceToLineSegment(
+            pos, 
+            segmentStart, 
+            segmentEnd
+        );
+        
+        if (distanceToSegment < pathWidth / 2) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function distanceToLineSegment(point: ex.Vector, lineStart: ex.Vector, lineEnd: ex.Vector): number {
+    const lineLength = lineStart.distance(lineEnd);
+    if (lineLength === 0) return point.distance(lineStart);
+    
+    // Calculate projection of point onto line segment
+    const t = Math.max(0, Math.min(1, 
+        (point.sub(lineStart)).dot(lineEnd.sub(lineStart)) / (lineLength * lineLength)
+    ));
+    
+    const projection = lineStart.add(lineEnd.sub(lineStart).scale(t));
+    return point.distance(projection);
+}

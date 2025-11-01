@@ -11,6 +11,7 @@ import { MultiShooter } from './turrets/multiShooter';
 import { BombShooter } from './turrets/bombShooter';
 import { SniperShooter } from './turrets/sniperShooter';
 import { keyBindings } from '../config/keyBindingsConfig';
+import { isPositionOnPath } from '../utility/pathManager';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -146,6 +147,10 @@ export class Player extends ex.Actor {
         }
         if(currentTime - this.lastTurretPlacementTime < this.turretPlacementInterval) {
             return;
+        }
+
+        if(isPositionOnPath(this.pos, 100)) {
+            return; 
         }
 
         const minDistance = 50; 
