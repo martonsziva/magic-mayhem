@@ -108,21 +108,39 @@ export abstract class Enemy extends ex.Actor {
           return;
         }
 
-        const target = path[this.wayPointIndex];
-        const direction = target.sub(this.pos).normalize();
-        this.vel = direction.scale(this.speed);
+        let moveDist = this.speed * (delta / 1000);
 
-        this.rotation = Math.atan2(direction.y, direction.x);
+        while (moveDist > 0 && this.wayPointIndex < path.length - 1) {
+          const next = path[this.wayPointIndex + 1];
+          const toNext = next.sub(this.pos);
+          const distanceToNext = toNext.size;
+        
+          if (moveDist >= distanceToNext) {
+            this.pos = next.clone();
+            this.distanceTraveled += distanceToNext;
+            moveDist -= distanceToNext;
+            this.wayPointIndex++;
+          } else {
+            const direction = toNext.normalize();
+            const step = direction.scale(moveDist);
+            this.pos = this.pos.add(step);
+            this.distanceTraveled += moveDist;
+            moveDist = 0;
+          }
+        }
+    
+        if (this.wayPointIndex >= path.length - 1) {
+          this.escape();
+          return;
+        }
+    
+        const nextTarget = path[this.wayPointIndex + 1];
+        const dir = nextTarget.sub(this.pos).normalize();
+        this.rotation = Math.atan2(dir.y, dir.x);
+        this.vel = dir.scale(this.speed);
 
         this.healthBarBg.pos = this.pos.add(new ex.Vector(0, -this.height/2 - 6));
         this.healthBarFg.pos = this.pos.add(new ex.Vector(-25, -this.height/2 - 9));
-
-        const moveDist = this.speed * (delta / 1000);
-        this.distanceTraveled += moveDist;
-
-        if (this.pos.distance(target) < 5) {
-          this.wayPointIndex++;
-        }
     }
 
     public takeDamage(damage: number): void {
