@@ -3,7 +3,7 @@ import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { ScoreService } from '../score/scoreService';
 import { Score } from '../score/score';
-import { TextInput } from '../input/textInput';
+import { TextInput } from '../ui/textInput';
 import { HighScoresScene } from './highScoresScene';
 
 export class AddHighScoreScene extends ex.Scene {
