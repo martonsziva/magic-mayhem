@@ -1,4 +1,4 @@
-package com.example.demo.score;
+package com.magicmayhem.score;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -1,9 +1,8 @@
-package com.example.demo.score;
+package com.magicmayhem.score;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController

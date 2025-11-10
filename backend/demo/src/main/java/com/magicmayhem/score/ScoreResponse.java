@@ -1,4 +1,4 @@
-package com.example.demo.score;
+package com.magicmayhem.score;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.example.demo.score;
+package com.magicmayhem.score;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
