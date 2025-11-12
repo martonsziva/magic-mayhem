@@ -137,7 +137,6 @@ export abstract class Enemy extends ex.Actor {
         const nextTarget = path[this.wayPointIndex + 1];
         const dir = nextTarget.sub(this.pos).normalize();
         this.rotation = Math.atan2(dir.y, dir.x);
-        this.vel = dir.scale(this.speed);
 
         this.healthBarBg.pos = this.pos.add(new ex.Vector(0, -this.height/2 - 6));
         this.healthBarFg.pos = this.pos.add(new ex.Vector(-25, -this.height/2 - 9));
