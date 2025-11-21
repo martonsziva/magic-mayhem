@@ -2,8 +2,9 @@ import { Score } from "./score";
 import { ScoreResponse } from "./scoreResponse";
 
 export class ScoreService {
-    private apiUrl = 'http://localhost:8080/api/scores'; // ip for testing on local network: 192.168.0.206
+    // private apiUrl = 'http://localhost:8080/api/scores'; // ip for testing on local network: 192.168.0.206
 
+    private apiUrl = import.meta.env.VITE_API_URL + '/scores';
     public async getHighScores(): Promise<Score[]> {
         const response = await fetch(this.apiUrl, {
             method: 'GET',
