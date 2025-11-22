@@ -14,7 +14,7 @@ export class BombShooter extends Turret {
         super(spawnPos, gameScene, {
           radius: BombShooter.RADIUS,
           firerate: 1400, 
-          damage: 27,
+          damage: 28,
           upgradeCost: 470
         });// DPS: 16.4
 
