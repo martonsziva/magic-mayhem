@@ -4,6 +4,6 @@ export class MainConfig {
     public static readonly SCREEN_HEIGHT = 720;
 
     //PLAYER
-    public static readonly STARTING_CASH = 250;
+    public static readonly STARTING_GEMS = 250;
     public static readonly STARTING_HEALTH = 10;
 }

@@ -3,9 +3,9 @@ import { MainConfig } from '../config/mainConfig';
 import { Resources } from '../utility/resources';
 
 export class HUD extends ex.Actor {
-    protected cashLbl: ex.Label;
+    protected gemLbl: ex.Label;
     protected healthLbl: ex.Label;
-    private initialCash: number;
+    private initialGems: number;
     private initialHealth: number;
 
     private turretIcons: ex.Actor[] = [];
@@ -22,11 +22,11 @@ export class HUD extends ex.Actor {
     private readonly turretCosts: number[];
     private readonly wandUpgradeCosts: number[];
 
-    constructor(cashAmount: number, healthAmount: number, turretCosts: number[], wandUpgradeCosts: number[],
+    constructor(gemAmount: number, healthAmount: number, turretCosts: number[], wandUpgradeCosts: number[],
         wandStartLevel: number = 1, maxWandLevel: number = 7
     ) {
         super();
-        this.initialCash = cashAmount;
+        this.initialGems = gemAmount;
         this.initialHealth = healthAmount;
         this.turretCosts = turretCosts;
         this.wandUpgradeCosts = wandUpgradeCosts;
@@ -35,7 +35,7 @@ export class HUD extends ex.Actor {
     }
     
     onInitialize(): void {
-        this.cashLbl = new ex.Label({
+        this.gemLbl = new ex.Label({
             pos: ex.vec(MainConfig.SCREEN_WIDTH - 150, MainConfig.SCREEN_HEIGHT - 50),
             font: new ex.Font({
                 family: 'Arial',
@@ -43,8 +43,8 @@ export class HUD extends ex.Actor {
                 color: ex.Color.Yellow
             })
         });
-        this.addChild(this.cashLbl);
-        this.updateCashLbl(this.initialCash);
+        this.addChild(this.gemLbl);
+        this.updateGemLbl(this.initialGems);
 
         this.healthLbl = new ex.Label({
             pos: ex.vec(MainConfig.SCREEN_WIDTH - 150, MainConfig.SCREEN_HEIGHT - 100),
@@ -160,10 +160,10 @@ export class HUD extends ex.Actor {
         this.addChild(this.selectionHighlight);
     }
 
-    public updateCashLbl(cashAmount: number): void {
-        if(!this.cashLbl) return;
+    public updateGemLbl(gemAmount: number): void {
+        if(!this.gemLbl) return;
 
-        this.cashLbl.text = `${"Cash: " + cashAmount}`
+        this.gemLbl.text = `${"Gems: " + gemAmount}`
     }
 
     public updateHealthLbl(healthAmount: number): void {

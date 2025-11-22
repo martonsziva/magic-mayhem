@@ -55,7 +55,7 @@ export class Player extends ex.Actor {
 
     public setGems(amount: number) {
         this.gems = amount;
-        this.hud.updateCashLbl(this.gems);
+        this.hud.updateGemLbl(this.gems);
     }
 
     public setHitPoints(amount: number) {
@@ -99,7 +99,7 @@ export class Player extends ex.Actor {
 
         this.gameScene = gameScene;
         this.turrets = [];
-        this.gems = MainConfig.STARTING_CASH;
+        this.gems = MainConfig.STARTING_GEMS;
         this.hitPoints = MainConfig.STARTING_HEALTH;
         this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST], this.wandUpgradeCosts
             , this.wandLevel, this.maxWandLevel
@@ -161,7 +161,7 @@ export class Player extends ex.Actor {
         }
 
         this.gems -= newTurretClass.BUILDING_COST;
-        this.hud.updateCashLbl(this.gems);
+        this.hud.updateGemLbl(this.gems);
         this.lastTurretPlacementTime = currentTime;
         const turret = new newTurretClass(this.pos, this.gameScene);
         this.turrets.push(turret);
@@ -182,7 +182,7 @@ export class Player extends ex.Actor {
         }
 
         this.gems -= this.wandUpgradeCosts[this.wandLevel - 1];
-        this.hud.updateCashLbl(this.gems);
+        this.hud.updateGemLbl(this.gems);
         this.lastWandUpgradeTime = currentTime;
 
         this.wandLevel += 1;
@@ -258,7 +258,7 @@ export class Player extends ex.Actor {
                 this.nearbyTurret.upgrade();
                 this.nearbyTurret.removeHighlight();
                 this.gems -= this.nearbyTurret.getUpgradeCost();
-                this.hud.updateCashLbl(this.gems);
+                this.hud.updateGemLbl(this.gems);
             }
         }
 
