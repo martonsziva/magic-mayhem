@@ -48,8 +48,8 @@ export class BombShooter extends Turret {
 
         this.isUpgraded = true;
         this.firerate = 700;
-        this.damage = 51;
-        this.explosionRadius = 210;
+        this.damage = 49;
+        this.explosionRadius = 200;
         this.bombSpeed = 800;
 
         const sprite = Resources.BombShooterUpgraded.toSprite();
