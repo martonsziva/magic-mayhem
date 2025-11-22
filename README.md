@@ -1,32 +1,30 @@
 # Magic Mayhem
 
-Magic Mayhem is a full-stack game project with a Spring Boot + PostgreSQL backend and an Angular frontend.
-This guide explains how to run everything locally.
+Magic Mayhem is a full-stack browser-based game featuring a **Spring Boot + PostgreSQL backend** and an **Angular frontend**.  
+The entire application is fully containerized, meaning **you only need Docker installed to run the game.**
 
-## Requirements
-- Java 17+
-- Node.js 18+
-- npm (comes with Node)
-- PostgreSQL (database)
+---
 
-## Database setup
-1. START Postgresql - default port is 5432
-2. Create user/database according to the credentials in a `scr/main/resources/application.properties`
-3. you can change the credentials anytime in the application.properties
+## 🚀 How to Run the Game
 
-## Backend setup
-1. Run the commands from the `backend/demo` directory
-2. Build the project
-.\mvnw.cmd clean package
-mvn clean package - if maven is installed globally
+### **✔ Prerequisites**
 
-3. Run the backend
-java -jar target/magic-mayhem-0.0.1-SNAPSHOT.jar
+- **Docker Desktop installed and running**  
+  (Recommended: Docker Engine 24+)
 
-## Frontend setup
-1. Run the command from th `frontend` directory
-2. Build the project
-npm install
+> No need to install Java, Node.js, Angular CLI, or PostgreSQL locally — everything runs inside Docker containers.
 
-3. Run the frontend
-npm run start 
+---
+
+### **▶ Start the Game**
+
+1. **Clone the repository**
+   ```sh
+   git clone <REPOSITORY_URL>
+   cd magic-mayhem
+
+2. **Build and start the containers**
+   ```sh
+   docker-compose up --build
+
+3. **Open `localhost:80` in your bowser and enjoy the game!**
