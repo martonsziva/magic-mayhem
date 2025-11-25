@@ -49,7 +49,14 @@ export class ScoreService {
             body: JSON.stringify(score)
         });
         if (!response.ok) {
-            throw new Error('Failed to post high score');
+            let errorMessage = 'Failed to post high score';
+            try {
+                const text = await response.text();
+                if(text) errorMessage = text;
+            } catch {
+                // ignore parsing error
+            }
+            throw new Error(errorMessage);  
         }
         return await response.json();
     }

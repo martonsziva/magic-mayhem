@@ -84,7 +84,7 @@ export class AddHighScoreScene extends ex.Scene {
                 this.loadingLabel!.color = ex.Color.Red;
 
                 this.errorLabel = new ex.Label({
-                    text: 'Server unreachable or timeout. Please try again.',
+                    text: err.message,
                     pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 380),
                     font: new ex.Font({ size: 20, family: 'Arial', color: ex.Color.Red }),
                 });

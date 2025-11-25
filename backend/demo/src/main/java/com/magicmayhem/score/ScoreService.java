@@ -18,7 +18,7 @@ public class ScoreService {
 
     public ScoreResponse saveAndRank(Score newScore) {
         if(newScore.getScore() == null || newScore.getScore() < 0) {
-            throw new IllegalArgumentException("Score must be above 0.");
+            throw new IllegalArgumentException("Score cannot be negative.");
         }
         if(newScore.getUsername() == null || newScore.getUsername().trim().isEmpty()) {
             throw new IllegalArgumentException("Username cannot be empty.");
