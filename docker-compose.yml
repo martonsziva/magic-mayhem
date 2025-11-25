@@ -25,6 +25,7 @@ services:
       database:
         condition: service_healthy
     environment:
+      SPRING_PROFILES_ACTIVE: docker
       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/game_scores
       SPRING_DATASOURCE_USERNAME: marton_admin
       SPRING_DATASOURCE_PASSWORD: adatbazis123
