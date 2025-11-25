@@ -216,6 +216,14 @@ export class Player extends ex.Actor {
 
         this.move(keysPressed);
 
+        // Prevent player from leaving the screen
+        const halfW = this.width / 2;
+        const halfH = this.height / 2;
+            
+        this.pos.x = Math.max(halfW, Math.min(this.pos.x, MainConfig.SCREEN_WIDTH - halfW));
+        this.pos.y = Math.max(halfH, Math.min(this.pos.y, MainConfig.SCREEN_HEIGHT - halfH));
+
+
         if(keysPressed.includes(keyBindings.InventorySlot1)) {
             this.hud.updateSelectedTurret(0);
             this.selectedOption = 'PlayerUpgrade';
