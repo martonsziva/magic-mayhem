@@ -63,7 +63,7 @@ export class HighScoresScene extends ex.Scene {
             const rankLabel = new ex.Label({
                 text: `Your rank: ${this.highlightRank}`,
                 pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 50),
-                font: new ex.Font({ size: 32, family: 'Arial', color: ex.Color.Yellow })
+                font: new ex.Font({ size: 32, family: 'Arial', color: ex.Color.Yellow, textAlign: ex.TextAlign.Center }),
             });
             this.add(rankLabel);
         }
