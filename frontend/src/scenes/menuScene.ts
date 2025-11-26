@@ -4,6 +4,7 @@ import { MainConfig } from '../config/mainConfig';
 import { HighScoresScene } from './highScoresScene';
 import { SettingsScene } from './settingsScene';
 import { HelpScene } from './helpScene';
+import { Resources } from '../utility/resources';
 
 export class MenuScene extends ex.Scene {
     public onInitialize(engine: ex.Engine): void {
@@ -77,5 +78,35 @@ export class MenuScene extends ex.Scene {
             engine.addScene('helpScene', helpScene);
             engine.goToScene('helpScene');
         });
+        
+        this.addSpriteIcons();
+    }
+
+    private addSpriteIcons(): void {
+        const turretActor = new ex.Actor({
+            pos: new ex.Vector(60, MainConfig.SCREEN_HEIGHT - 60),
+            width: 256,
+            height: 256,
+            anchor: ex.Vector.Half,
+            rotation: -Math.PI / 4
+        });
+        const sprite = Resources.SingleShooter.toSprite();
+        sprite.width = turretActor.width;
+        sprite.height = turretActor.height;
+        turretActor.graphics.use(sprite);
+        this.add(turretActor);
+
+        const impActor = new ex.Actor({
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH - 60, MainConfig.SCREEN_HEIGHT - 60),
+            width: 256,
+            height: 256,
+            anchor: ex.Vector.Half,
+            rotation: Math.PI + Math.PI / 4
+        });
+        const impSprite = Resources.Imp.toSprite();
+        impSprite.width = impActor.width;
+        impSprite.height = impActor.height;
+        impActor.graphics.use(impSprite);
+        this.add(impActor);
     }
 }
