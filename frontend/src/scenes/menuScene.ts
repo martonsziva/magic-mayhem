@@ -3,6 +3,7 @@ import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { HighScoresScene } from './highScoresScene';
 import { SettingsScene } from './settingsScene';
+import { HelpScene } from './helpScene';
 
 export class MenuScene extends ex.Scene {
     public onInitialize(engine: ex.Engine): void {
@@ -61,6 +62,20 @@ export class MenuScene extends ex.Scene {
             const settingsScene = new SettingsScene();
             engine.addScene('settingsScene', settingsScene);
             engine.goToScene('settingsScene');
+        });
+
+        const helpLabel = new ex.Label({
+            text: 'Help',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH - 40, 10),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White, textAlign: ex.TextAlign.Center }),
+            anchor: ex.Vector.Half,
+        });
+        this.add(helpLabel);
+
+        helpLabel.on('pointerdown', () => {
+            const helpScene = new HelpScene();
+            engine.addScene('helpScene', helpScene);
+            engine.goToScene('helpScene');
         });
     }
 }
