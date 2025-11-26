@@ -62,11 +62,18 @@ export class HighScoresScene extends ex.Scene {
         if (this.highlightRank) {
             const rankLabel = new ex.Label({
                 text: `Your rank: ${this.highlightRank}`,
-                pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 50),
+                pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 100),
                 font: new ex.Font({ size: 32, family: 'Arial', color: ex.Color.Yellow, textAlign: ex.TextAlign.Center }),
             });
             this.add(rankLabel);
         }
+
+        const titleLabel = new ex.Label({
+            text: 'High Scores',
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 50),
+            font: new ex.Font({ size: 48, family: 'Arial', color: ex.Color.Yellow, textAlign: ex.TextAlign.Center }),
+        });
+        this.add(titleLabel);
 
         const returnToMenuLabel = new ex.Label({
             text: 'Return to Menu',
@@ -84,7 +91,7 @@ export class HighScoresScene extends ex.Scene {
         this.highScores.forEach((score, index) => {
             const scoreLabel = new ex.Label({
                 text: `${index + 1}. ${score.username}: ${score.score}`,
-                pos: new ex.Vector(MainConfig.SCREEN_WIDTH/4, 100 + index * 50),
+                pos: new ex.Vector(MainConfig.SCREEN_WIDTH/4, 150 + index * 50),
                 font: new ex.Font({ size: 24, family: 'Arial', color: ex.Color.White })
             });
             this.add(scoreLabel);

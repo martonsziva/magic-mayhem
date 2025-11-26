@@ -21,20 +21,27 @@ export class AddHighScoreScene extends ex.Scene {
     }
 
     public onInitialize(engine: ex.Engine): void {
-        const input = new TextInput(new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 100 + 100), 200);
+        const input = new TextInput(new ex.Vector(MainConfig.SCREEN_WIDTH / 2 - 100, 100 + 125), 200);
         this.add(input);
 
-        const gameOverLabel = new ex.Label({
-            text: `Submit score!\nScore: ${this.score}`,
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/4, 100),
-            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Red }),
+        const submitScoreLabel = new ex.Label({
+            text: `Submit score!`,
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, 50),
+            font: new ex.Font({ size: 56, family: 'Arial', color: ex.Color.Red, textAlign: ex.TextAlign.Center }),
         });
-        this.add(gameOverLabel);
+        this.add(submitScoreLabel);
+
+        const scoreLabel = new ex.Label({
+            text: `Score: ${this.score}`,
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 100 + 50),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Yellow, textAlign: ex.TextAlign.Center }),
+        })
+        this.add(scoreLabel);
 
         this.postHighScoreLabel = new ex.Label({
             text: 'Post High Score',
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/4, 100 + 200),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White })
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, 100 + 200),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White, textAlign: ex.TextAlign.Center })
         });
         this.add(this.postHighScoreLabel);
         
@@ -47,8 +54,8 @@ export class AddHighScoreScene extends ex.Scene {
             if (!this.loadingLabel) {
                 this.loadingLabel = new ex.Label({
                     text: 'Posting high score...',
-                    pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 350),
-                    font: new ex.Font({ size: 24, family: 'Arial', color: ex.Color.Yellow }),
+                    pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 350),
+                    font: new ex.Font({ size: 24, family: 'Arial', color: ex.Color.Yellow, textAlign: ex.TextAlign.Center }),
                 });
                 this.add(this.loadingLabel);
             } else {
@@ -85,8 +92,8 @@ export class AddHighScoreScene extends ex.Scene {
 
                 this.errorLabel = new ex.Label({
                     text: err.message,
-                    pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 4, 380),
-                    font: new ex.Font({ size: 20, family: 'Arial', color: ex.Color.Red }),
+                    pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, 380),
+                    font: new ex.Font({ size: 20, family: 'Arial', color: ex.Color.Red, textAlign: ex.TextAlign.Center }),
                 });
                 this.add(this.errorLabel);
             })
@@ -100,8 +107,8 @@ export class AddHighScoreScene extends ex.Scene {
 
         const returnToMenuLabel = new ex.Label({
             text: 'Return to Menu',
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2 + 250, MainConfig.SCREEN_HEIGHT - 50),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Red })
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT/2 + 300),
+            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Red, textAlign: ex.TextAlign.Center })
         });
         this.add(returnToMenuLabel);
     

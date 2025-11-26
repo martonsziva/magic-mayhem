@@ -7,9 +7,9 @@ import { SettingsScene } from './settingsScene';
 export class MenuScene extends ex.Scene {
     public onInitialize(engine: ex.Engine): void {
         const welcomeLabel = new ex.Label({
-            text: `Magic Mayhem!`,
+            text: `MAGIC MAYHEM`,
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/3),
-            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Blue, textAlign: ex.TextAlign.Center }),
+            font: new ex.Font({ size: 72, family: 'Arial', color: ex.Color.Blue, textAlign: ex.TextAlign.Center }),
             anchor: ex.Vector.Half,
         });
         this.add(welcomeLabel);
@@ -17,7 +17,7 @@ export class MenuScene extends ex.Scene {
         const startLabel = new ex.Label({
             text: 'START',
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 100),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.Green, textAlign: ex.TextAlign.Center }),
+            font: new ex.Font({ size: 42, family: 'Arial', color: ex.Color.Green, textAlign: ex.TextAlign.Center }),
             anchor: ex.Vector.Half,
         });
         this.add(startLabel);

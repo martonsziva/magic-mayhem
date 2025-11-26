@@ -14,12 +14,19 @@ export class GameOverScene extends ex.Scene {
 
     public onInitialize(engine: ex.Engine): void {
         const gameOverLabel = new ex.Label({
-            text: `Game Over!\nScore: ${this.score}`,
+            text: `Game Over!`,
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/3),
-            font: new ex.Font({ size: 40, family: 'Arial', color: ex.Color.Red, textAlign: ex.TextAlign.Center }),
+            font: new ex.Font({ size: 72, family: 'Arial', color: ex.Color.Red, textAlign: ex.TextAlign.Center }),
         });
         this.add(gameOverLabel);
 
+        const scoreLabel = new ex.Label({
+            text: `Score: ${this.score}`,
+            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/3 + 100),
+            font: new ex.Font({ size: 42, family: 'Arial', color: ex.Color.Yellow, textAlign: ex.TextAlign.Center })
+        })
+        this.add(scoreLabel);
+        
         const restartLabel = new ex.Label({
             text: 'Click to Restart',
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 100),
