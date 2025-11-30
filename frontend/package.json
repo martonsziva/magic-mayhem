@@ -1,7 +1,14 @@
 {
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@vitest/ui": "^4.0.14",
+    "canvas": "^3.2.0",
+    "happy-dom": "^20.0.11",
+    "jsdom": "^27.2.0",
     "typescript": "5.8.3",
-    "vite": "6.3.5"
+    "vite": "6.3.5",
+    "vitest": "^4.0.14",
+    "vitest-canvas-mock": "^1.1.2"
   },
   "dependencies": {
     "excalibur": "0.30.3"
@@ -9,7 +16,9 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "serve": "vite preview"
-    }
-
+    "serve": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage"
+  }
 }
