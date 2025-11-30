@@ -7,6 +7,7 @@ import { HelpScene } from './helpScene';
 import { Resources } from '../utility/resources';
 
 export class MenuScene extends ex.Scene {
+    // initialize the scene elements
     public onInitialize(engine: ex.Engine): void {
         const welcomeLabel = new ex.Label({
             text: `MAGIC MAYHEM`,
@@ -82,6 +83,7 @@ export class MenuScene extends ex.Scene {
         this.addSpriteIcons();
     }
 
+    // helper method to add sprite icons
     private addSpriteIcons(): void {
         const turretActor = new ex.Actor({
             pos: new ex.Vector(60, MainConfig.SCREEN_HEIGHT - 60),

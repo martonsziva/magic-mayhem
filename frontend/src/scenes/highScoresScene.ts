@@ -10,11 +10,13 @@ export class HighScoresScene extends ex.Scene {
     private loadingLabel?: ex.Label;
     private errorLabel?: ex.Label;
 
+    // constructor to initialize highlight rank
     constructor(highlightRank?: number) {
         super();
         this.highlightRank = highlightRank;
     }
 
+    // initialize the scene elements
     public onInitialize(engine: ex.Engine): void {
         this.loadingLabel = new ex.Label({
             text: 'Loading high scores...',
@@ -87,6 +89,7 @@ export class HighScoresScene extends ex.Scene {
         });
     }
 
+    // display the list of high scores
     private displayHighScores(): void {
         this.highScores.forEach((score, index) => {
             const scoreLabel = new ex.Label({

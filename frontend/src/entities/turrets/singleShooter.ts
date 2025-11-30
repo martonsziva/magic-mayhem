@@ -13,7 +13,7 @@ export class SingleShooter extends Turret {
             firerate: 470,
             damage: 8,
             upgradeCost: 210
-        }); // DPS: 17.02
+        }); 
 
         const sprite = Resources.SingleShooter.toSprite();
         sprite.width = this.width;
@@ -46,6 +46,5 @@ export class SingleShooter extends Turret {
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
-        //DPS: 73.84
     }
 }

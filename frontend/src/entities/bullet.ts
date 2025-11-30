@@ -8,6 +8,7 @@ export class Bullet extends ex.Actor {
     private startPos: ex.Vector;
     private damage: number;
     
+    // set default values in constructor
     constructor(x: number, y: number, targetX: number, targetY: number, range: number, damage: number) {
         super({
             pos: new ex.Vector(x, y),
@@ -28,6 +29,7 @@ export class Bullet extends ex.Actor {
         this.vel = direction.scale(this.SPEED);
     }
 
+    // add collision detection
     onInitialize(engine: ex.Engine): void {
         this.on('collisionstart', (event) => {
             const other = event.other.owner;
@@ -39,6 +41,7 @@ export class Bullet extends ex.Actor {
         });
     }
 
+    // handle movement and range checking
     onPostUpdate(engine: ex.Engine, delta: number): void {
         // Remove bullet if out of bounds
         if (this.pos.x < 0 || this.pos.x > engine.drawWidth || this.pos.y < 0 || this.pos.y > engine.drawHeight) {

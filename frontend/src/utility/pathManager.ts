@@ -1,5 +1,6 @@
 import * as ex from 'excalibur';
 
+// defined the path waypoints for enemies to follow
 export const path: ex.Vector[] = [
     // Start 
     new ex.Vector(50, -20),
@@ -29,6 +30,7 @@ export const path: ex.Vector[] = [
     new ex.Vector(1280, 500)
 ]
 
+// calculate lengths of each path segment and total path length
 export const pathSegmentLengths: number[] = [];
 export const totalPathLength: number = (() => {
     let total = 0;
@@ -40,6 +42,7 @@ export const totalPathLength: number = (() => {
     return total;
 })();
 
+// check if a position is on or near the path within a certain width
 export function isPositionOnPath(pos: ex.Vector, pathWidth: number = 50): boolean {
     for (let i = 0; i < path.length - 1; i++) {
         const segmentStart = path[i];
@@ -59,6 +62,7 @@ export function isPositionOnPath(pos: ex.Vector, pathWidth: number = 50): boolea
     return false;
 }
 
+// helper function to calculate distance from point to line segment
 function distanceToLineSegment(point: ex.Vector, lineStart: ex.Vector, lineEnd: ex.Vector): number {
     const lineLength = lineStart.distance(lineEnd);
     if (lineLength === 0) return point.distance(lineStart);

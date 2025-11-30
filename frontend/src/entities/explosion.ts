@@ -7,6 +7,7 @@ export class Explosion extends ex.Actor {
 
     private readonly scaleFactor: number;
   
+    // set default values in constructor
     constructor(pos: ex.Vector, scaleFactor = 1, frameWidth = 128, frameHeight = 128, frameDuration = 60) {
         super({ 
             pos,
@@ -20,6 +21,7 @@ export class Explosion extends ex.Actor {
         this.frameDuration = frameDuration;
     }
 
+    // add explosion animation
     onInitialize(engine: ex.Engine): void {
         const sheet = ex.SpriteSheet.fromImageSource({
             image: Resources.Explosion,

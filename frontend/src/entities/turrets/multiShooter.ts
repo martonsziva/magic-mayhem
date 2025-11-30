@@ -15,7 +15,7 @@ export class MultiShooter extends Turret {
             firerate: 500,
             damage: 9,
             upgradeCost: 310
-        }); // MAX_DPS: 160 SINGLE DPS: 20
+        }); 
 
 
         const sprite = Resources.MultiShooter.toSprite();

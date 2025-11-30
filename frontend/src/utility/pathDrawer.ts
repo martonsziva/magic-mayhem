@@ -1,9 +1,11 @@
 import * as ex from 'excalibur';
 
+// utility to draw the path on the game scene
 export class PathDrawer extends ex.Actor {
     private path: ex.Vector[];
     private drawingColor: ex.Color;
 
+    // set default values in constructor
     constructor(path: ex.Vector[]) {
         super({
             pos: ex.vec(0, 0),
@@ -13,6 +15,7 @@ export class PathDrawer extends ex.Actor {
         this.drawingColor = ex.Color.fromRGB(46, 111, 64);
     }
 
+    // draw the path lines between the waypoints
     onInitialize(): void {
         this.z = -1;
         this.graphics.onPostDraw = (gctx) => {

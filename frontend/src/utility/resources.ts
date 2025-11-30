@@ -18,6 +18,7 @@ import sniperShooterUpgradedImg from '../../assets/img/sniper_shooter_turret_upg
 import bombImg from '../../assets/img/bomb.png';
 import explosionImg from '../../assets/img/explosion.png';
 
+// central resource manager for game assets
 export const Resources = {
     //player
     Player: new ex.ImageSource(playerImg),
@@ -43,4 +44,5 @@ export const Resources = {
     Explosion: new ex.ImageSource(explosionImg),
 };
 
+// load all resources before game start
 export const loader = new ex.Loader(Object.values(Resources));

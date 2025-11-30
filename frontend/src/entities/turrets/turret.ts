@@ -16,6 +16,7 @@ export abstract class Turret extends ex.Actor {
     private costLabel: ex.Label | null = null;
     private isHighlighted: boolean = false;
 
+    // set default value in constructor
     constructor(
         spawnPos: ex.Vector,
         gameScene: GameScene,
@@ -40,10 +41,12 @@ export abstract class Turret extends ex.Actor {
     }
 
 
+    // store engine reference
     onInitialize(engine: ex.Engine): void {
         this.engine = engine;
     }
   
+    // find the enemy with the highest hp on the screen
     protected findStrongestEnemyOnScreen(): Enemy | null {
         let strongestEnemy: Enemy | null = null;
         let highestHealth = -1;
@@ -64,6 +67,7 @@ export abstract class Turret extends ex.Actor {
         return strongestEnemy;
     }
 
+    // find the closest enemy within the radius
     protected findClosestEnemy(): Enemy | null {
         let closestEnemy: Enemy | null = null;
         let closestDistance = Infinity;
@@ -78,6 +82,7 @@ export abstract class Turret extends ex.Actor {
         return closestEnemy;
     }
 
+    // find the first enemy within the radius
     protected findFirstEnemy(): Enemy | null {
         let firstEnemy: Enemy | null = null;
         let maxProgress = -1;
@@ -91,6 +96,7 @@ export abstract class Turret extends ex.Actor {
         return firstEnemy;
     }
 
+    // rotate and shoot towards target
     public onPreUpdate(): void {
         const target = this.findFirstEnemy();
         if (target) {
@@ -105,18 +111,23 @@ export abstract class Turret extends ex.Actor {
         }
     }
 
+    // abstract shoot method
     protected abstract shoot(target: Enemy, dir: ex.Vector): void;
 
+    // abstract upgrade method
     public abstract upgrade(): void;
 
+    // get upgrade status
     public getIsUpgraded(): boolean {
         return this.isUpgraded;
     }
 
+    // get upgrade cost
     public getUpgradeCost(): number {
         return this.upgradeCost;
     }
 
+    // highlight turret when selected
     public highlight(): void {
         if(this.isHighlighted || this.isUpgraded) return;
         this.isHighlighted = true;
@@ -145,6 +156,7 @@ export abstract class Turret extends ex.Actor {
         this.engine?.add(this.costLabel);
     }
 
+    // remove highlight from turret
     public removeHighlight() {
         if (!this.isHighlighted) return;
         this.isHighlighted = false;

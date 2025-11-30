@@ -15,11 +15,13 @@ export class AddHighScoreScene extends ex.Scene {
     private postHighScoreLabel?: ex.Label;
     private isPosting: boolean = false;
 
+    // constructor to initialize the score
     constructor(score: number) {
         super();
         this.score = score;
     }
 
+    // initialize the scene elements
     public onInitialize(engine: ex.Engine): void {
         const input = new TextInput(new ex.Vector(MainConfig.SCREEN_WIDTH / 2 - 100, 100 + 125), 200);
         this.add(input);

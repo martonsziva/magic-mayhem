@@ -7,6 +7,7 @@ export class SettingsScene extends ex.Scene {
     private actionLabels: Map<KeyAction, ex.Label> = new Map();
     private editButtons: Map<KeyAction, ex.Label> = new Map();
 
+    // initialize the scene elements
     public onInitialize(engine: ex.Engine): void {
         loadKeyBindings();
 
@@ -95,6 +96,7 @@ export class SettingsScene extends ex.Scene {
         });
     }
 
+    // helper method to get readable key name
     private getReadableKey(rawKey: string): string {
         if (!rawKey) return '';
         if (rawKey.startsWith('Key')) return rawKey.replace('Key', '');

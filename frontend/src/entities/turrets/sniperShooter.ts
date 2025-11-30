@@ -15,7 +15,7 @@ export class SniperShooter extends Turret {
             firerate: 1800, 
             damage: 215, 
             upgradeCost: 700 
-        });// DPS: 125
+        });
 
         const sprite = Resources.SniperShooter.toSprite(); 
         sprite.width = this.width;
@@ -57,6 +57,5 @@ export class SniperShooter extends Turret {
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
-        //DPS: 472.22
     }
 }

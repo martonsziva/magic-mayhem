@@ -12,6 +12,7 @@ export class Bomb extends ex.Actor {
     private readonly startPos: ex.Vector;
     private readonly gameScene: GameScene;
 
+    // set default values in constructor
     constructor(
         x: number,
         y: number,
@@ -45,6 +46,7 @@ export class Bomb extends ex.Actor {
         this.vel = dir.scale(this.speed);
     }
 
+    // add collision detection
     onInitialize(engine: ex.Engine): void {
         this.on('collisionstart', (evt) => {
             const other = evt.other.owner;
@@ -54,6 +56,7 @@ export class Bomb extends ex.Actor {
         });
     }
 
+    // handle explosion logic
     private explode(): void {
         for (const enemy of this.gameScene.getEnemies()) {
             const dist = this.pos.distance(enemy.pos);
@@ -73,6 +76,7 @@ export class Bomb extends ex.Actor {
         this.kill();
     }
 
+    // handle movement and range checking
     onPostUpdate(engine: ex.Engine, delta: number): void {
         // Remove bullet if out of bounds
         if (this.pos.x < 0 || this.pos.x > engine.drawWidth || this.pos.y < 0 || this.pos.y > engine.drawHeight) {

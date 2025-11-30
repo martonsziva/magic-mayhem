@@ -34,6 +34,7 @@ export abstract class Enemy extends ex.Actor {
 
     public eventEmitter = new ex.EventEmitter<EnemyEvents>();
 
+    // set default values in constructor
     constructor(scaling: number,  pos: ex.Vector = path[0].clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0,
@@ -72,15 +73,18 @@ export abstract class Enemy extends ex.Actor {
         });
     }
 
+    // add health bar to the game
     onInitialize(engine: ex.Engine): void {
         engine.add(this.healthBarBg);
         engine.add(this.healthBarFg);
     }
   
+    // get progress as a percentage of total path length
     public get progressPercent(): number {
         return (this.distanceTraveled / totalPathLength) * 100;
     }
 
+    // handle being killed by player
     protected killByPlayer(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
@@ -88,7 +92,7 @@ export abstract class Enemy extends ex.Actor {
         this.kill();
         this.eventEmitter.emit('killed', { reward: this.reward });
     }
-
+    // handle getting to the end of the path
     public escape(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
@@ -97,11 +101,13 @@ export abstract class Enemy extends ex.Actor {
         this.eventEmitter.emit('escaped', { damage: this.damage });
     }
 
+    // remove health bar from the game
     protected removeHealthBar(): void {
         this.healthBarBg.kill();
         this.healthBarFg.kill();
     }
 
+    // update enemy position along path
     onPostUpdate(engine: ex.Engine, delta: number): void {
         if (this.wayPointIndex >= path.length) {
           this.escape();
@@ -142,6 +148,7 @@ export abstract class Enemy extends ex.Actor {
         this.healthBarFg.pos = this.pos.add(new ex.Vector(-25, -this.height/2 - 9));
     }
 
+    // handle taking damage
     public takeDamage(damage: number): void {
         this.hitPoints -= damage;
         if (this.hitPoints <= 0) {
@@ -150,11 +157,13 @@ export abstract class Enemy extends ex.Actor {
         this.updateHealthLabel();
     }
 
+    // update health bar based on current hit points
     protected updateHealthLabel(): void {
         const healthPercentage = this.hitPoints / this.maxHealth;
         this.healthBarFg.scale.x = healthPercentage;
     }
 
+    // get base max health without scaling
     public getBaseMaxHealth(): number {
         return this.baseMaxHealth;
     }

@@ -27,10 +27,6 @@ export class Player extends ex.Actor {
     private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60];
     private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114]
     private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2000];
-    //DPS by level: 15, 21, 36, 80, 166, 452, 1140
-    //DPS increase by level: 6, 15, 44, 86, 286, 688
-    //DPS per gem spent: 0.3, 0.1875, 0.24, 0.306, 0.277, 0.54
-    //PRICE by level:0, 20, 80, 150,280, 600, 2500
 
     private wandLevel = 1;
     private readonly maxWandLevel = 7;
@@ -53,6 +49,7 @@ export class Player extends ex.Actor {
     private gems: number;
     private hitPoints: number;
 
+    // getters and setters
     public setGems(amount: number) {
         this.gems = amount;
         this.hud.updateGemLbl(this.gems);
@@ -71,12 +68,11 @@ export class Player extends ex.Actor {
         return this.gems;
     }
 
-    //hud
-    //? Might be able to use gameScene instead of engine!
     private hud: HUD;
 
     private gameScene: GameScene;
 
+    // set default values in constructor
     constructor(gameScene: GameScene) {
         super({
             pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
@@ -114,15 +110,18 @@ export class Player extends ex.Actor {
         this.graphics.use(sprite);
     }   
 
+    // add HUD and radius indicator to the engine
     public onInitialize(engine: ex.Engine): void {
         engine.add(this.hud);
         engine.add(this.radiusIndicator);
     }
 
+    // handle input
     private getPressedKeys(engine: ex.Engine): ex.Keys[] {
         return engine.input.keyboard.getKeys();
     }
 
+    // handle movement
     private move(keysPressed: ex.Keys[]): void {
         let movement: ex.Vector = ex.Vector.Zero.clone();
         
@@ -137,6 +136,7 @@ export class Player extends ex.Actor {
         this.vel = movement.scale(this.SPEED);        
     }
 
+    // handle turret spawning
     private spawnTurret(): void {
         const currentTime = Date.now();
 
@@ -168,6 +168,7 @@ export class Player extends ex.Actor {
         this.gameScene.add(turret);
     }
 
+    // handle wand upgrading
     private upgradeWand(): void {
         if(this.wandLevel >= this.maxWandLevel) return;
         const cost = this.wandUpgradeCosts[this.wandLevel - 1];
@@ -191,6 +192,7 @@ export class Player extends ex.Actor {
         this.hud.updateWandLevel(this.wandLevel);
     }
 
+    // handle buying resources (turret or wand)
     private buyResource(): void {
         if(this.selectedOption === 'Turret') {
             this.spawnTurret();
@@ -199,6 +201,7 @@ export class Player extends ex.Actor {
         }
     }
 
+    // handle key presses and shooting
     public onPreUpdate(engine: ex.Engine, elapsed: number): void {
         this.radiusIndicator.pos = this.pos.clone();
 
@@ -288,6 +291,7 @@ export class Player extends ex.Actor {
         }
     }
 
+    // find the closest enemy within the radius
     private findClosestEnemy(): Enemy | null {
             let closestEnemy: Enemy | null = null;
             let closestDistance = Infinity;
@@ -302,11 +306,13 @@ export class Player extends ex.Actor {
             return closestEnemy;
         }
 
+    // handle shooting
     public shoot(target: Enemy): void {
         const bullet = new Bullet(this.pos.x, this.pos.y, target.pos.x, target.pos.y, this.radius + 50, this.damage);
         this.gameScene.add(bullet);
     }
 
+    // update radius circle based on selected turret option
     private updateRadiusCircle(): void {
         let radius;
         if(this.selectedOption == 'PlayerUpgrade') {
@@ -320,6 +326,7 @@ export class Player extends ex.Actor {
         graphic.radius = radius;
     }
 
+    // find nearby turret for upgrading
     private findNearbyTurret(): Turret | null {
         for (const turret of this.turrets) {
             if (this.pos.distance(turret.pos) < 60) {

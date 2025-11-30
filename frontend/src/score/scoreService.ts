@@ -5,6 +5,7 @@ export class ScoreService {
     // private apiUrl = 'http://localhost:8080/api/scores'; // ip for testing on local network: 192.168.0.206
 
     private apiUrl = import.meta.env.VITE_API_URL + '/scores';
+    // get the list of high scores from the backend
     public async getHighScores(): Promise<Score[]> {
         const response = await fetch(this.apiUrl, {
             method: 'GET',
@@ -18,6 +19,7 @@ export class ScoreService {
         return await response.json();
     }
 
+    // get the list of top 10 high scores from the backend
     public async getTop10HighScore(): Promise<Score[]> {
         const response = await fetch(`${this.apiUrl}/top10`, {
             method: 'GET',
@@ -31,6 +33,7 @@ export class ScoreService {
         return await response.json();
     }
 
+    // log high scores to console for debugging
     public async logHighScores(): Promise<void> {
         try {
             const scores = await this.getHighScores();
@@ -40,6 +43,7 @@ export class ScoreService {
         }
     }
 
+    // post a new high score to the backend
     public async postScore(score: Score): Promise<ScoreResponse> {
         const response = await fetch(this.apiUrl, {
             method: 'POST',

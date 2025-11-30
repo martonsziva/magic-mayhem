@@ -16,7 +16,7 @@ export class BombShooter extends Turret {
           firerate: 1400, 
           damage: 28,
           upgradeCost: 470
-        });// DPS: 16.4
+        });
 
         const sprite = Resources.BombShooter.toSprite(); 
         sprite.width = this.width;
@@ -56,7 +56,5 @@ export class BombShooter extends Turret {
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
-
-        //DPS: 85.45
     }
 }

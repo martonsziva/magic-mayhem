@@ -4,6 +4,7 @@ import { MenuScene } from './menuScene';
 import { Resources } from '../utility/resources';
 
 export class HelpScene extends ex.Scene {
+    // initialize the scene elements
     public onInitialize(engine: ex.Engine): void {
         const helpTitleLabel = new ex.Label({
             text: 'Help and credits',
@@ -60,6 +61,7 @@ export class HelpScene extends ex.Scene {
         this.addSpriteWithText(Resources.SingleShooter, "Tower", 160);
     }
 
+    // helper method to add sprite with text
     private addSpriteWithText(spriteImg: ex.ImageSource, label: string, gap: number): void {
         const actor = new ex.Actor({
             pos: new ex.Vector(MainConfig.SCREEN_WIDTH - 250, MainConfig.SCREEN_HEIGHT/2 - 100 + gap),

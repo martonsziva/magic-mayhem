@@ -9,6 +9,7 @@ import { GameOverScene } from './gameOverScene';
 import { Bat } from '../entities/enemies/bat';
 import { MegaGolem } from '../entities/enemies/megaGolem';
 
+// configuration interface for easier enemy spawning management
 interface SpawnConfig {
     enemyClass: new (scaling: number, pos?: ex.Vector, wayPointIndex?: number, distanceTraveled?: number) => Enemy;
     interval: number;
@@ -25,6 +26,7 @@ export class GameScene extends ex.Scene {
     private pathDrawer: PathDrawer;
     private enemies: Enemy[] = [];
     
+    // enemy spawn configurations
     private spawnConfigs: SpawnConfig[] = [
         {
             enemyClass: Imp,
@@ -59,6 +61,7 @@ export class GameScene extends ex.Scene {
         }
     ];
 
+    // scaling values for increasing difficulty over time
     private scalingIncreaseInterval: number = 75000;
     private scalingTimer: number = 0;
     private scaling: number = 1.0;
@@ -67,6 +70,7 @@ export class GameScene extends ex.Scene {
     
     private score: number = 0;
 
+    // add remove and get enemies
     public addEnemy(enemy: Enemy): void {
         this.enemies.push(enemy);
     }
@@ -79,6 +83,7 @@ export class GameScene extends ex.Scene {
         return this.enemies;
     }
 
+    // spawn enemy method with event handling
     public spawnEnemy<T extends Enemy>(
         EnemyClass: new (scaling: number, pos?: ex.Vector, wayPointIndex?: number, distanceTraveled?: number) => T,
         data?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number }
@@ -124,6 +129,7 @@ export class GameScene extends ex.Scene {
         this.add(enemy);
     }
 
+    // initialize the game scene
     public onInitialize(engine: ex.Engine): void {
         this.pathDrawer = new PathDrawer(path);
         this.add(this.pathDrawer);
@@ -134,6 +140,7 @@ export class GameScene extends ex.Scene {
         this.spawnEnemy(Imp);
     }
 
+    // update spawn timers and scaling values
     public onPostUpdate(engine: ex.Engine, elapsed: number): void {
         // Handle all enemy spawns
         this.spawnConfigs.forEach(config => {
@@ -171,7 +178,6 @@ export class GameScene extends ex.Scene {
                 this.scalingMinInterval = 4000;
             }
             this.scaling += 0.1;
-            console.log(`Scaling increased to ${this.scaling.toFixed(1)}`);
             this.scalingTimer = 0;
             this.scalingIncreaseInterval = Math.max(
                 this.scalingMinInterval,

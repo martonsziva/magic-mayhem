@@ -1,15 +1,18 @@
 import * as ex from 'excalibur';
 
+// custom text input UI element
 export class TextInput extends ex.ScreenElement {
     private label: ex.Label;
     private cursorVisible = true;
     private cursorTimer = 0;
     private text = '';
 
+    // constructor to set position and width
     constructor(pos: ex.Vector, width: number = 200) {
         super({ pos, width, height: 40 });
     }
 
+    // initialize the text input element
     public onInitialize() {
         this.label = new ex.Label({
             text: '',
@@ -35,10 +38,12 @@ export class TextInput extends ex.ScreenElement {
         });
     }
 
+    // update the label text with cursor
     private updateLabel() {
         this.label.text = this.text + (this.cursorVisible ? '|' : '');
     }
 
+    // update the cursor visibility and label text
     public onPreUpdate(_engine: ex.Engine, delta: number) {
         // Blink cursor
         this.cursorTimer += delta;
@@ -49,6 +54,7 @@ export class TextInput extends ex.ScreenElement {
         }
     }
 
+    // get the current value of the text input
     public getValue(): string {
         return this.text;
     }

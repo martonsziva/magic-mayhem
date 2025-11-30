@@ -7,11 +7,13 @@ import { AddHighScoreScene } from './addHighScoreScene';
 export class GameOverScene extends ex.Scene {
     private score: number;
 
+    // constructor to initialize the score
     constructor(score: number) {
         super();
         this.score = score;
     }
 
+    // initialize the scene elements
     public onInitialize(engine: ex.Engine): void {
         const gameOverLabel = new ex.Label({
             text: `Game Over!`,

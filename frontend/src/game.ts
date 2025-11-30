@@ -7,6 +7,7 @@ import { loadKeyBindings } from './config/keyBindingsConfig';
 export class Game {
     private gameEngine: ex.Engine;
 
+    // initialize the game engine and load the menu scene
     constructor() {
         this.gameEngine = new ex.Engine({
             width: MainConfig.SCREEN_WIDTH,
@@ -27,6 +28,7 @@ export class Game {
         });
     }
 
+    // handle responsive resizing of the game canvas
     private resizeGame(): void {
         const aspectRatio = MainConfig.SCREEN_WIDTH / MainConfig.SCREEN_HEIGHT;
         const windowWidth = window.innerWidth;
