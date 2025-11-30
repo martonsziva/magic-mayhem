@@ -12,10 +12,13 @@ public class ScoreService {
         this.scoreRepository = scoreRepository;
     }
 
+    // return all scores from the database
     public List<Score> getAll() {
         return scoreRepository.findAll();
     }
 
+    // save new score to the database
+    // return the rank of the new score
     public ScoreResponse saveAndRank(Score newScore) {
         if(newScore.getScore() == null || newScore.getScore() < 0) {
             throw new IllegalArgumentException("Score cannot be negative.");
@@ -31,6 +34,7 @@ public class ScoreService {
         return new ScoreResponse(topScores, rank);
     }
 
+    //return the top 10 scores
     public List<Score> getTop10Scores() {
         return scoreRepository.findTop10ByOrderByScoreDesc();
     }

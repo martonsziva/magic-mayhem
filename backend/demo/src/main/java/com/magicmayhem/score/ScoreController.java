@@ -14,21 +14,25 @@ public class ScoreController {
         this.scoreService = scoreService;
     }
 
+    // return: all scores from the database
     @GetMapping
     public List<Score> getScores() {
         return scoreService.getAll();
     }
 
+    // return: top 10 scores from the database
     @GetMapping("/top10")
     public List<Score> getTop10Scores() {
         return scoreService.getTop10Scores();
     }
 
+    // add new score to the database
     @PostMapping
     public ScoreResponse addNewScore(@RequestBody Score newScore) {
         return scoreService.saveAndRank(newScore);
     }
 
+    // exception handler
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String handleIllegalArgumentException(IllegalArgumentException e) {

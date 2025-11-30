@@ -10,14 +10,13 @@ public class Score {
     private Long id;
     private String username;
     private Integer score;
-
     public Score() {}
-
     public Score(String username, Integer score) {
         this.username = username;
         this.score = score;
     }
 
+    //getters, setters
     public String getUsername() {
         return username;
     }

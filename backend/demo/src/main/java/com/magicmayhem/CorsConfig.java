@@ -10,6 +10,7 @@ public class CorsConfig {
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
+            // overrides the cors configuration for all endpoints
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")

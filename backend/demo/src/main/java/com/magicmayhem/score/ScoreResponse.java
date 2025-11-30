@@ -11,6 +11,7 @@ public class ScoreResponse {
         this.newScoreRank = newScoreRank;
     }
 
+    //getters, setters
     public List<Score> getTopScores() {
         return topScores;
     }
