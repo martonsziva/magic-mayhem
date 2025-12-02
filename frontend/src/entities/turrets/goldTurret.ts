@@ -1,0 +1,86 @@
+import * as ex from 'excalibur';
+import { Turret } from './turret';
+import { Resources } from '../../utility/resources';
+import { GameScene } from '../../scenes/gameScene';
+import { Bullet } from '../bullet';
+import { Gem } from '../gem';
+
+export class GoldTurret extends Turret {
+    public static BUILDING_COST: number = 100;
+    public static RADIUS: number = 250;
+    private gemValue: number = 8; // value back in 125 seconds
+
+    //spawning config
+    private gemSpawnInterval: number = 10000; // spawn gem every 10 seconds
+    private lastGemSpawnTime: number = 0;
+
+    constructor(spawnPos: ex.Vector, gameScene: GameScene) {
+        super(spawnPos, gameScene, {
+            radius: GoldTurret.RADIUS,
+            firerate: 700,
+            damage: 6,
+            upgradeCost: 300
+        });
+
+        const sprite = Resources.SingleShooter.toSprite();
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+
+        const now = Date.now();
+        this.lastGemSpawnTime = now;
+    }
+
+    protected shoot(target: ex.Actor, dir: ex.Vector): void {
+        const mouthOffset = dir.scale(this.width / 2);
+        const spawnPos = this.pos.add(mouthOffset);
+
+        const bullet = new Bullet(
+            spawnPos.x,
+            spawnPos.y,
+            target.pos.x,
+            target.pos.y,
+            this.radius + 50,
+            this.damage
+        );
+        this.engine?.add(bullet);
+    }
+
+    public upgrade(): void {
+        if (this.isUpgraded) return;
+
+        this.isUpgraded = true;
+        this.damage = 10;
+        this.gemValue = 70; // value back in 86 seconds
+        this.gemSpawnInterval = 20000;
+
+        const sprite = Resources.SingleShooterUpgraded.toSprite();
+        sprite.width = this.width;
+        sprite.height = this.height;
+        this.graphics.use(sprite);
+    }
+
+    private spawnGem(): void {
+        const gem = Resources.Bomb.toSprite();
+        gem.width = 20;
+        gem.height = 20;
+
+        const spawnRadius = 60; 
+        const angle = Math.random() * Math.PI * 2;
+        const gemX = this.pos.x + Math.cos(angle) * spawnRadius;
+        const gemY = this.pos.y + Math.sin(angle) * spawnRadius;
+
+        const gemActor = new Gem(gemX, gemY, this.gemValue);
+        this.engine?.add(gemActor);
+    }
+
+    public onPreUpdate(): void {
+        super.onPreUpdate();
+        
+        const now = Date.now();
+        if (now - this.lastGemSpawnTime >= this.gemSpawnInterval) {
+            this.spawnGem();
+            this.lastGemSpawnTime = now;
+        }
+    }
+}

@@ -11,7 +11,8 @@ export type KeyAction =
   | 'InventorySlot2'
   | 'InventorySlot3'
   | 'InventorySlot4'
-  | 'InventorySlot5';
+  | 'InventorySlot5'
+  | 'InventorySlot6';
 
 export interface KeyBindings {
   [action: string]: ex.Keys;
@@ -29,6 +30,7 @@ export const defaultKeyBindings: KeyBindings = {
   InventorySlot3: ex.Keys.Digit3,
   InventorySlot4: ex.Keys.Digit4,
   InventorySlot5: ex.Keys.Digit5,
+  InventorySlot6: ex.Keys.Digit6
 };
 
 export let keyBindings: KeyBindings = { ...defaultKeyBindings };
