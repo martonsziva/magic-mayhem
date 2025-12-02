@@ -8,8 +8,8 @@ export class Gem extends ex.Actor {
     constructor(x: number, y: number, value: number) {
         super({
             pos: new ex.Vector(x, y),
-            width: 20,
-            height: 20,
+            width: 24,
+            height: 24,
             collisionType: ex.CollisionType.Passive
         });
 
@@ -17,7 +17,7 @@ export class Gem extends ex.Actor {
     }
 
     public onInitialize(engine: ex.Engine): void {
-        const gem = Resources.Bomb.toSprite();
+        const gem = Resources.Gem.toSprite();
 
         gem.width = this.width;
         gem.height = this.height;

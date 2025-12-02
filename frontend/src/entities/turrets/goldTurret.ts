@@ -22,7 +22,7 @@ export class GoldTurret extends Turret {
             upgradeCost: 300
         });
 
-        const sprite = Resources.SingleShooter.toSprite();
+        const sprite = Resources.GemTurret.toSprite();
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
@@ -54,17 +54,13 @@ export class GoldTurret extends Turret {
         this.gemValue = 70; // value back in 86 seconds
         this.gemSpawnInterval = 20000;
 
-        const sprite = Resources.SingleShooterUpgraded.toSprite();
+        const sprite = Resources.GemTurretUpgraded.toSprite();
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
     }
 
     private spawnGem(): void {
-        const gem = Resources.Bomb.toSprite();
-        gem.width = 20;
-        gem.height = 20;
-
         const spawnRadius = 60; 
         const angle = Math.random() * Math.PI * 2;
         const gemX = this.pos.x + Math.cos(angle) * spawnRadius;

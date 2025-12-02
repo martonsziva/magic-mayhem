@@ -10,13 +10,16 @@ import playerImg from '../../assets/img/player.png';
 import multiShooterImg from '../../assets/img/multi_shooter_turret.png';
 import bombShooterImg from '../../assets/img/bomb_shooter_turret.png';
 import sniperShooterImg from '../../assets/img/sniper_shooter_turret.png';
+import gemTurretImg from '../../assets/img/gem_turret.png';
 import singleShooterUpgradedImg from '../../assets/img/single_shooter_turret_upgraded.png';
 import multiShooterUpgradedImg from '../../assets/img/multi_shooter_turret_upgraded.png';
 import bombShooterUpgradedImg from '../../assets/img/bomb_shooter_turret_upgraded.png';
 import sniperShooterUpgradedImg from '../../assets/img/sniper_shooter_turret_upgraded.png';
+import gemTurretUpgradedImg from '../../assets/img/gem_turret_upgraded.png';
 
 import bombImg from '../../assets/img/bomb.png';
 import explosionImg from '../../assets/img/explosion.png';
+import gemImg from '../../assets/img/gem.png';
 
 // central resource manager for game assets
 export const Resources = {
@@ -32,16 +35,20 @@ export const Resources = {
     MultiShooter: new ex.ImageSource(multiShooterImg),
     BombShooter: new ex.ImageSource(bombShooterImg),
     SniperShooter: new ex.ImageSource(sniperShooterImg),
+    GemTurret: new ex.ImageSource(gemTurretImg),
     //turrets upgraded
     SingleShooterUpgraded: new ex.ImageSource(singleShooterUpgradedImg), 
     MultiShooterUpgraded: new ex.ImageSource(multiShooterUpgradedImg),
     BombShooterUpgraded: new ex.ImageSource(bombShooterUpgradedImg),
     SniperShooterUpgraded: new ex.ImageSource(sniperShooterUpgradedImg),
+    GemTurretUpgraded: new ex.ImageSource(gemTurretUpgradedImg),
     //projectiles
     Bullet: new ex.ImageSource(bulletImg),
     Bomb: new ex.ImageSource(bombImg),
     //animations
     Explosion: new ex.ImageSource(explosionImg),
+    //other
+    Gem: new ex.ImageSource(gemImg)
 };
 
 // load all resources before game start
