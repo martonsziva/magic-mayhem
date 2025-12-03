@@ -40,7 +40,8 @@ export class SingleShooter extends Turret {
         if(this.isUpgraded) return;
 
         this.isUpgraded = true;
-        this.firerate = 130;
+        this.baseFirerate = 130;
+        this.isBoosted = false;
 
         const sprite = Resources.SingleShooterUpgraded.toSprite();
         sprite.width = this.width;

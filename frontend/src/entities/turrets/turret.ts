@@ -5,6 +5,8 @@ import { Enemy } from '../enemies/enemy';
 export abstract class Turret extends ex.Actor {
     protected radius: number;
     protected firerate: number;
+    protected baseFirerate: number;
+    protected isBoosted: boolean = false;
     protected damage: number;
     protected upgradeCost: number;
     protected lastShotTime = 0;
@@ -12,9 +14,14 @@ export abstract class Turret extends ex.Actor {
     protected gameScene: GameScene;
     protected isUpgraded: boolean = false;
 
+
     private highlightCircle: ex.Actor | null = null;
     private costLabel: ex.Label | null = null;
     private isHighlighted: boolean = false;
+
+    public setIsBoosted(value: boolean) {
+        this.isBoosted = value;
+    }
 
     // set default value in constructor
     constructor(
@@ -33,11 +40,14 @@ export abstract class Turret extends ex.Actor {
             color: ex.Color.Transparent,
         });
 
-        this.radius = options.radius ?? 250;
-        this.firerate = options.firerate ?? 400;
         this.damage = options.damage ?? 5;
         this.gameScene = gameScene;
         this.upgradeCost = options.upgradeCost ?? 500;
+
+        this.radius = options.radius ?? 250;
+        this.baseFirerate = options.firerate ?? 400;
+
+        this.firerate = this.baseFirerate;
     }
 
 
@@ -96,8 +106,28 @@ export abstract class Turret extends ex.Actor {
         return firstEnemy;
     }
 
+    protected toggleBoost(): void {
+        const player = this.gameScene.getPlayer();
+        const radius = player.getRadius();
+        const boost = player.getBoostMultiplier();
+        const dist = this.pos.distance(player.pos);
+        if(dist <= radius) {
+            if(!this.isBoosted) {
+                this.isBoosted = true;
+                this.firerate = this.baseFirerate * boost;
+            }
+        } else {
+            if(this.isBoosted) {
+                this.isBoosted = false;
+                this.firerate = this.baseFirerate;
+            }
+        }
+    }
+
     // rotate and shoot towards target
     public onPreUpdate(): void {
+        this.toggleBoost();
+
         const target = this.findFirstEnemy();
         if (target) {
             const dir = target.pos.sub(this.pos).normalize();

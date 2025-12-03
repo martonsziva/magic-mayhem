@@ -64,8 +64,9 @@ export class MultiShooter extends Turret {
         if(this.isUpgraded) return;
 
         this.isUpgraded = true;
-        this.firerate = 400;
+        this.baseFirerate = 400;
         this.damage = 11;
+        this.isBoosted = false;
 
         const sprite = Resources.MultiShooterUpgraded.toSprite();
         sprite.width = this.width;

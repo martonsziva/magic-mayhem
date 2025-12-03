@@ -16,18 +16,21 @@ import { GoldTurret } from './turrets/goldTurret';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
-    private readonly radius = 300;
-
+    private radius: number;
+    private boostMultiplier: number;
+    
     private firerate; //ms
     private lastShotTime = 0;
     private damage;
-
+    
     private lastWandUpgradeTime = 0;
     private readonly wandUpgradeInterval = 500;
-
+    
     private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60];
     private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114]
     private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2000];
+    private wandLevelRadius: number[] = [200, 225, 250, 275, 300, 325, 350];
+    private wandLevelBoost: number[] = [1, 0.97, 0.95, 0.92, 0.85, 0.75, 0.6];
 
     private wandLevel = 1;
     private readonly maxWandLevel = 7;
@@ -67,7 +70,7 @@ export class Player extends ex.Actor {
 
     public getGems(): number {
         return this.gems;
-    }
+}
 
     private hud: HUD;
 
@@ -87,6 +90,8 @@ export class Player extends ex.Actor {
             z: this.z - 1
         });
 
+        this.radius = this.wandLevelRadius[0];
+
         const circleGraphic = new ex.Circle({
             radius: this.radius,
             color: ex.Color.LightGray,
@@ -104,6 +109,7 @@ export class Player extends ex.Actor {
 
         this.firerate = this.wandLevelFireRate[0];
         this.damage = this.wandLevelDamage[0];
+        this.boostMultiplier = this.wandLevelBoost[0];
 
         const sprite = Resources.Player.toSprite();
         sprite.width = this.width;
@@ -190,7 +196,15 @@ export class Player extends ex.Actor {
         this.wandLevel += 1;
         this.damage = this.wandLevelDamage[this.wandLevel - 1];
         this.firerate = this.wandLevelFireRate[this.wandLevel - 1];
+        this.boostMultiplier = this.wandLevelBoost[this.wandLevel - 1];
+        this.radius = this.wandLevelRadius[this.wandLevel - 1];
+        this.updateRadiusCircle();
         this.hud.updateWandLevel(this.wandLevel);
+
+        // reset boost status on all turrets, so it updates with new boost multiplier
+        for (const turret of this.turrets) {
+            turret.setIsBoosted(false);
+        }
     }
 
     // handle buying resources (turret or wand)
@@ -342,5 +356,13 @@ export class Player extends ex.Actor {
             }
         }
         return null;
+    }
+
+    public getRadius(): number {
+        return this.radius;
+    }
+
+    public getBoostMultiplier(): number {
+        return this.boostMultiplier;
     }
 }

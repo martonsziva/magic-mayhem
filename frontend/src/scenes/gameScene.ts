@@ -208,4 +208,8 @@ export class GameScene extends ex.Scene {
             );
         }
     }
+
+    public getPlayer(): Player {
+        return this.player;
+    }
 }

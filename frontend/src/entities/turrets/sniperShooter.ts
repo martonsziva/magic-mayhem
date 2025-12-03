@@ -25,6 +25,8 @@ export class SniperShooter extends Turret {
 
 
     override onPreUpdate() {
+        this.toggleBoost();
+
         const target = this.findStrongestEnemyOnScreen();
         if (target) {
             const dir = target.pos.sub(this.pos).normalize();
@@ -52,6 +54,7 @@ export class SniperShooter extends Turret {
 
         this.isUpgraded = true;
         this.damage = 640;
+        this.isBoosted = false;
 
         const sprite = Resources.SniperShooterUpgraded.toSprite();
         sprite.width = this.width;

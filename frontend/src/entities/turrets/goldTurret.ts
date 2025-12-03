@@ -53,6 +53,7 @@ export class GoldTurret extends Turret {
         this.damage = 10;
         this.gemValue = 70; // value back in 86 seconds
         this.gemSpawnInterval = 20000;
+        this.isBoosted = false;
 
         const sprite = Resources.GemTurretUpgraded.toSprite();
         sprite.width = this.width;
