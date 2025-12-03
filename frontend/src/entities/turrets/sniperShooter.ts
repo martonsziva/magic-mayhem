@@ -6,15 +6,15 @@ import { Enemy } from '../enemies/enemy';
 import { Explosion } from '../explosion';
 
 export class SniperShooter extends Turret {
-    public static BUILDING_COST: number = 320;
+    public static BUILDING_COST: number = 360;
     public static RADIUS: number = 2000;
 
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
         super(spawnPos, gameScene, {
             radius: SniperShooter.RADIUS,
             firerate: 1800, 
-            damage: 215, 
-            upgradeCost: 700 
+            damage: 200, 
+            upgradeCost: 720 
         });
 
         const sprite = Resources.SniperShooter.toSprite(); 
@@ -51,7 +51,7 @@ export class SniperShooter extends Turret {
         if(this.isUpgraded) return;
 
         this.isUpgraded = true;
-        this.damage = 750;
+        this.damage = 640;
 
         const sprite = Resources.SniperShooterUpgraded.toSprite();
         sprite.width = this.width;

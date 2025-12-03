@@ -9,6 +9,7 @@ import { GameOverScene } from './gameOverScene';
 import { Bat } from '../entities/enemies/bat';
 import { MegaGolem } from '../entities/enemies/megaGolem';
 import { SuperBat } from '../entities/enemies/superBat';
+import { SuperMegaGolem } from '../entities/enemies/superMegaGolem';
 
 // configuration interface for easier enemy spawning management
 interface SpawnConfig {
@@ -57,15 +58,25 @@ export class GameScene extends ex.Scene {
             enemyClass: MegaGolem,
             interval: 70000,
             minInterval: 10000,
-            intervalStep: 10000,
+            intervalStep: 12500,
             timer: 0
         },
         {
             enemyClass: SuperBat,
             interval: 130000,
-            minInterval: 15000,
-            intervalStep: 30000,
+            minInterval: 25000,
+            intervalStep: 40000,
             timer: 0,
+            waveCount: 1,
+            waveIncrease: 0.5,
+            waveDelay: 125
+        },
+        {
+            enemyClass: SuperMegaGolem,
+            interval: 300000, //300000
+            minInterval: 20000,
+            intervalStep: 240000,
+            timer: 0
         }
     ];
 
@@ -73,8 +84,8 @@ export class GameScene extends ex.Scene {
     private scalingIncreaseInterval: number = 75000;
     private scalingTimer: number = 0;
     private scaling: number = 1.0;
-    private scalingIntervalStep: number = 35000;
-    private scalingMinInterval: number = 20000;
+    private scalingIntervalStep: number = 30000;
+    private scalingMinInterval: number = 30000;
     
     private score: number = 0;
 
@@ -185,10 +196,11 @@ export class GameScene extends ex.Scene {
         // Handle scaling
         this.scalingTimer += elapsed;
         if (this.scalingTimer >= this.scalingIncreaseInterval) {
-            if (this.scaling >= 2.5) {
+            if (this.scaling >= 3.0) {
                 this.scalingMinInterval = 4000;
             }
             this.scaling += 0.1;
+            console.log('SCALING INCREASED TO: ', this.scaling);
             this.scalingTimer = 0;
             this.scalingIncreaseInterval = Math.max(
                 this.scalingMinInterval,

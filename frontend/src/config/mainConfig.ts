@@ -5,5 +5,5 @@ export class MainConfig {
 
     //PLAYER
     public static readonly STARTING_GEMS = 250;
-    public static readonly STARTING_HEALTH = 10;
+    public static readonly STARTING_HEALTH = 15;
 }

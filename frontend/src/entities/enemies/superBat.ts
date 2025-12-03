@@ -9,9 +9,9 @@ export class SuperBat extends Enemy {
             wayPointIndex: number = 0,
             distanceTraveled: number = 0) {
             super(scaling, pos, wayPointIndex, distanceTraveled, {
-              speed: 220,
-              maxHealth: 300, 
-              reward: 20,
+              speed: 200,
+              maxHealth: 280, 
+              reward: 15,
               damage: 8,
               width: 63,
               height: 35,
@@ -35,7 +35,7 @@ export class SuperBat extends Enemy {
 
         public override getSpawnOnDeath() {
             return [
-                { enemy: Bat, count: 5, delay: 80 }
+                { enemy: Bat, count: 4, delay: 80 }
             ];
         }
 }
