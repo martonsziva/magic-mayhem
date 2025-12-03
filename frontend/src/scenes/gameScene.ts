@@ -8,6 +8,7 @@ import { Enemy } from '../entities/enemies/enemy';
 import { GameOverScene } from './gameOverScene';
 import { Bat } from '../entities/enemies/bat';
 import { MegaGolem } from '../entities/enemies/megaGolem';
+import { SuperBat } from '../entities/enemies/superBat';
 
 // configuration interface for easier enemy spawning management
 interface SpawnConfig {
@@ -55,9 +56,16 @@ export class GameScene extends ex.Scene {
         {
             enemyClass: MegaGolem,
             interval: 70000,
-            minInterval: 5000,
+            minInterval: 10000,
             intervalStep: 10000,
             timer: 0
+        },
+        {
+            enemyClass: SuperBat,
+            interval: 130000,
+            minInterval: 15000,
+            intervalStep: 30000,
+            timer: 0,
         }
     ];
 
@@ -93,12 +101,15 @@ export class GameScene extends ex.Scene {
             : new EnemyClass(this.scaling, path[0].clone(), 0, 0);
 
         enemy.eventEmitter.on('spawnOnDeath', (data) => {
-            for (let i = 0; i < 3; i++) {
-                setTimeout(() => this.spawnEnemy(Bat, data), i * 100);
-            }
-            for (let i = 0; i < 2; i++) {
-                setTimeout(() => this.spawnEnemy(Golem, data), i * 150);
-            }
+            const spawnRules = enemy.getSpawnOnDeath();
+
+            spawnRules.forEach(rule => {
+                for (let i = 0; i < rule.count; i++) {
+                    setTimeout(() => {
+                        this.spawnEnemy(rule.enemy, data);
+                    }, i * rule.delay);
+                }
+            });
         });
 
         enemy.eventEmitter.on("killed", (e) => {

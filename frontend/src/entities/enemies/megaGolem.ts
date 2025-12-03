@@ -2,6 +2,8 @@ import * as ex from "excalibur";
 import { Enemy } from "./enemy";
 import { path } from "../../utility/pathManager";
 import { Resources } from "../../utility/resources";
+import { Bat } from "./bat";
+import { Golem } from "./golem";
 
 export class MegaGolem extends Enemy {
     constructor(scaling: number, pos: ex.Vector = path[0].clone(),
@@ -30,5 +32,12 @@ export class MegaGolem extends Enemy {
         this.eventEmitter.emit('killed', { reward: this.reward });
         this.removeHealthBar();
         this.eventEmitter.emit('spawnOnDeath', { pos: this.pos.clone(), wayPointIndex: this.wayPointIndex, distanceTraveled: this.distanceTraveled });
+    }
+
+    public override getSpawnOnDeath() {
+        return [
+            { enemy: Bat, count: 3, delay: 100 },
+            { enemy: Golem, count: 2, delay: 150 }
+        ];
     }
 }

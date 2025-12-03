@@ -167,4 +167,8 @@ export abstract class Enemy extends ex.Actor {
     public getBaseMaxHealth(): number {
         return this.baseMaxHealth;
     }
+
+    public getSpawnOnDeath(): Array<{ enemy: any; count: number; delay: number }> {
+        return [];
+    }
 }

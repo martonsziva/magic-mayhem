@@ -6,6 +6,7 @@ import singleShooterImg from '../../assets/img/single_shooter_turret.png';
 import golemImg from '../../assets/img/golem.png';
 import batImg from '../../assets/img/bat.png';
 import megaGolemImg from '../../assets/img/mega_golem.png';
+import superBatImg from '../../assets/img/super_bat.png';
 import playerImg from '../../assets/img/player.png';
 import multiShooterImg from '../../assets/img/multi_shooter_turret.png';
 import bombShooterImg from '../../assets/img/bomb_shooter_turret.png';
@@ -20,6 +21,7 @@ import gemTurretUpgradedImg from '../../assets/img/gem_turret_upgraded.png';
 import bombImg from '../../assets/img/bomb.png';
 import explosionImg from '../../assets/img/explosion.png';
 import gemImg from '../../assets/img/gem.png';
+import { SuperBat } from '../entities/enemies/superBat';
 
 // central resource manager for game assets
 export const Resources = {
@@ -30,6 +32,7 @@ export const Resources = {
     Golem: new ex.ImageSource(golemImg),
     Bat: new ex.ImageSource(batImg),
     MegaGolem: new ex.ImageSource(megaGolemImg),
+    SuperBat: new ex.ImageSource(superBatImg),
     //turrets
     SingleShooter: new ex.ImageSource(singleShooterImg),
     MultiShooter: new ex.ImageSource(multiShooterImg),
