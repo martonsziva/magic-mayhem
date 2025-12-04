@@ -9,7 +9,7 @@ export class Imp extends Enemy {
         distanceTraveled: number = 0) {
         super(scaling, pos, wayPointIndex, distanceTraveled, {
           speed: 120,
-          maxHealth: 150,
+          maxHealth: 160,
           reward: 8,
           damage: 1,
           width: 45,

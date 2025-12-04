@@ -36,8 +36,7 @@ export class MegaGolem extends Enemy {
 
     public override getSpawnOnDeath() {
         return [
-            { enemy: Bat, count: 3, delay: 100 },
-            { enemy: Golem, count: 2, delay: 150 }
+            { enemy: Golem, count: 3, delay: 150 }
         ];
     }
 }

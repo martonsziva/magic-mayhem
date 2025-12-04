@@ -196,10 +196,11 @@ export class GameScene extends ex.Scene {
         // Handle scaling
         this.scalingTimer += elapsed;
         if (this.scalingTimer >= this.scalingIncreaseInterval) {
-            if (this.scaling >= 3.0) {
-                this.scalingMinInterval = 4000;
+            if (this.scaling >= 2.0) {
+                this.scaling += 0.3;
+            } else {
+                this.scaling += 0.1;
             }
-            this.scaling += 0.1;
             console.log('SCALING INCREASED TO: ', this.scaling);
             this.scalingTimer = 0;
             this.scalingIncreaseInterval = Math.max(
