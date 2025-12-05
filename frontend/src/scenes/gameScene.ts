@@ -196,12 +196,12 @@ export class GameScene extends ex.Scene {
         // Handle scaling
         this.scalingTimer += elapsed;
         if (this.scalingTimer >= this.scalingIncreaseInterval) {
-            if (this.scaling >= 3.5) {
+            if (this.scaling >= 2.9) {
                 const superMegaConfig = this.spawnConfigs.find(
                     cfg => cfg.enemyClass === SuperMegaGolem
                 );
                 if (superMegaConfig) {
-                    superMegaConfig.minInterval = 8000;
+                    superMegaConfig.minInterval = 7000;
                 }
             }
             if (this.scaling >= 2.0) {
@@ -209,7 +209,7 @@ export class GameScene extends ex.Scene {
             } else {
                 this.scaling += 0.1;
             }
-            console.log('SCALING INCREASED TO: ', this.scaling);
+            console.log('Scaling increased to:', this.scaling.toFixed(2));
             this.scalingTimer = 0;
             this.scalingIncreaseInterval = Math.max(
                 this.scalingMinInterval,
