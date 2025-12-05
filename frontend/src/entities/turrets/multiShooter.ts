@@ -21,15 +21,15 @@ export class MultiShooter extends Turret {
                 sprite: Resources.MultiShooter.toSprite()
             },
             {
-                firerate: 400,
-                damage: 11,
+                firerate: 500,
+                damage: 12,
                 radius: 100,
                 cost: 310,
                 sprite: Resources.MultiShooterUpgraded.toSprite()
             },
             {
-                firerate: 110,
-                damage: 15,
+                firerate: 130,
+                damage: 17,
                 radius: 100,
                 cost: 1050,
                 sprite: Resources.MultiShooterUpgradedMax.toSprite()
