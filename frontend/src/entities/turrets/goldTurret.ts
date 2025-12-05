@@ -37,7 +37,7 @@ export class GoldTurret extends Turret {
                 damage: 18,
                 radius: 250,
                 cost: 1600,
-                sprite: Resources.GemTurret.toSprite()
+                sprite: Resources.GemTurretUpgradedMax.toSprite()
             }
         ]; 
 

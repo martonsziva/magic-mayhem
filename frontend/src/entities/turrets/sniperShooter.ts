@@ -32,7 +32,7 @@ export class SniperShooter extends Turret {
                 damage: 3500,
                 radius: 2000,
                 cost: 3200,
-                sprite: Resources.SniperShooter.toSprite()
+                sprite: Resources.SniperShooterUpgradedMax.toSprite()
             }
         ]; 
     }

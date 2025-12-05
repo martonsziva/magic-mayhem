@@ -35,7 +35,7 @@ export class BombShooter extends Turret {
                 damage: 235,
                 radius: 225,
                 cost: 1800,
-                sprite: Resources.BombShooter.toSprite()
+                sprite: Resources.BombShooterUpgradedMax.toSprite()
             }
         ]; 
 

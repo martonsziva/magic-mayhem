@@ -30,7 +30,7 @@ export class SingleShooter extends Turret {
                 damage: 21,
                 radius: 275,
                 cost: 730,
-                sprite: Resources.SingleShooter.toSprite()
+                sprite: Resources.SingleShooterUpgradedMax.toSprite()
             }
         ]; 
     } 

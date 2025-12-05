@@ -18,6 +18,11 @@ import multiShooterUpgradedImg from '../../assets/img/multi_shooter_turret_upgra
 import bombShooterUpgradedImg from '../../assets/img/bomb_shooter_turret_upgraded.png';
 import sniperShooterUpgradedImg from '../../assets/img/sniper_shooter_turret_upgraded.png';
 import gemTurretUpgradedImg from '../../assets/img/gem_turret_upgraded.png';
+import singleShooterMaxUpgradeImg from '../../assets/img/single_shooter_turret_max_upgrade.png';
+import multiShooterMaxUpgradeImg from '../../assets/img/multi_shooter_turret_max_upgrade.png';
+import bombShooterMaxUpgradeImg from '../../assets/img/bomb_shooter_turret_max_upgrade.png';
+import sniperShooterMaxUpgradeImg from '../../assets/img/sniper_shooter_turret_max_upgrade.png';
+import gemTurretMaxUpgradeImg from '../../assets/img/gem_turret_max_upgrade.png';
 
 import bombImg from '../../assets/img/bomb.png';
 import explosionImg from '../../assets/img/explosion.png';
@@ -46,6 +51,12 @@ export const Resources = {
     BombShooterUpgraded: new ex.ImageSource(bombShooterUpgradedImg),
     SniperShooterUpgraded: new ex.ImageSource(sniperShooterUpgradedImg),
     GemTurretUpgraded: new ex.ImageSource(gemTurretUpgradedImg),
+    //turrets max upgrade
+    SingleShooterUpgradedMax: new ex.ImageSource(singleShooterMaxUpgradeImg),
+    MultiShooterUpgradedMax: new ex.ImageSource(multiShooterMaxUpgradeImg),
+    BombShooterUpgradedMax: new ex.ImageSource(bombShooterMaxUpgradeImg),
+    SniperShooterUpgradedMax: new ex.ImageSource(sniperShooterMaxUpgradeImg),
+    GemTurretUpgradedMax: new ex.ImageSource(gemTurretMaxUpgradeImg),
     //projectiles
     Bullet: new ex.ImageSource(bulletImg),
     Bomb: new ex.ImageSource(bombImg),
