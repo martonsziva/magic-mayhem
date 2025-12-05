@@ -9,14 +9,35 @@ export class BombShooter extends Turret {
     public static RADIUS: number = 225;
     private explosionRadius: number = 175;
     private bombSpeed: number = 450;
+    private readonly explosionRadiusPerLevel: number = 25;
+    private readonly bombSpeedPerLevel: number = 300;
 
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
-        super(spawnPos, gameScene, {
-          radius: BombShooter.RADIUS,
-          firerate: 1400, 
-          damage: 28,
-          upgradeCost: 470
-        });
+        super(spawnPos, gameScene);
+
+        this.levels = [
+            {
+                firerate: 1400,
+                damage: 28,
+                radius: 225,
+                cost: 160,
+                sprite: Resources.BombShooter.toSprite()
+            },
+            {
+                firerate: 700,
+                damage: 49,
+                radius: 225,
+                cost: 470,
+                sprite: Resources.BombShooterUpgraded.toSprite()
+            },
+            {
+                firerate: 550,
+                damage: 235,
+                radius: 225,
+                cost: 1800,
+                sprite: Resources.BombShooter.toSprite()
+            }
+        ]; 
 
         const sprite = Resources.BombShooter.toSprite(); 
         sprite.width = this.width;
@@ -36,26 +57,10 @@ export class BombShooter extends Turret {
             this.radius + 100,
             this.damage,
             this.gameScene,
-            this.explosionRadius,
-            this.bombSpeed
+            this.explosionRadius + (this.currentLevel - 1) * this.explosionRadiusPerLevel,
+            this.bombSpeed + (this.currentLevel - 1) * this.bombSpeedPerLevel
         );
 
         this.engine?.add(bomb);
-    }
-
-    public upgrade(): void {
-        if(this.isUpgraded) return;
-
-        this.isUpgraded = true;
-        this.baseFirerate = 700;
-        this.damage = 49;
-        this.explosionRadius = 200;
-        this.bombSpeed = 800;
-        this.isBoosted = false;
-
-        const sprite = Resources.BombShooterUpgraded.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
     }
 }

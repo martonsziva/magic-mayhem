@@ -1,6 +1,7 @@
 import * as ex from 'excalibur';
 import { GameScene } from '../../scenes/gameScene';
 import { Enemy } from '../enemies/enemy';
+import { TurretLevel } from './turretLevel';
 
 export abstract class Turret extends ex.Actor {
     protected radius: number;
@@ -14,6 +15,13 @@ export abstract class Turret extends ex.Actor {
     protected gameScene: GameScene;
     protected isUpgraded: boolean = false;
 
+    protected lastUpgradeTime = 0;
+    protected readonly upgradeInterval = 500;
+
+    protected currentLevel = 1;
+    protected maxLevel = 3;
+
+    protected levels: TurretLevel[] = []
 
     private highlightCircle: ex.Actor | null = null;
     private costLabel: ex.Label | null = null;
@@ -26,13 +34,7 @@ export abstract class Turret extends ex.Actor {
     // set default value in constructor
     constructor(
         spawnPos: ex.Vector,
-        gameScene: GameScene,
-        options: {
-            radius?: number;
-            firerate?: number;
-            damage?: number;
-            upgradeCost?: number;
-        } = {} ) {
+        gameScene: GameScene, ) {
         super({
             pos: spawnPos,
             width: 50,
@@ -40,22 +42,44 @@ export abstract class Turret extends ex.Actor {
             color: ex.Color.Transparent,
         });
 
-        this.damage = options.damage ?? 5;
         this.gameScene = gameScene;
-        this.upgradeCost = options.upgradeCost ?? 500;
-
-        this.radius = options.radius ?? 250;
-        this.baseFirerate = options.firerate ?? 400;
-
-        this.firerate = this.baseFirerate;
+   
     }
 
+    public getUpgradeCost(): number {
+        if (this.currentLevel >= this.maxLevel) return Infinity;
+        return this.levels[this.currentLevel].cost;
+    }
 
-    // store engine reference
+    public canUpgrade(): boolean {
+        const now = Date.now();
+        if(now - this.lastUpgradeTime < this.upgradeInterval) return false;
+        return this.currentLevel < this.maxLevel;
+    }
+
     onInitialize(engine: ex.Engine): void {
+        super.onInitialize(engine);
+
         this.engine = engine;
+
+        // Apply level 1 stats & sprite
+        const lvl = this.levels[0];
+        const nextLvl = this.levels[1];
+
+        this.damage = lvl.damage;
+        this.baseFirerate = lvl.firerate;
+        this.firerate = lvl.firerate;
+        this.upgradeCost = nextLvl.cost;
+
+        if (lvl.radius !== undefined) {
+            this.radius = lvl.radius;
+        }
+
+        lvl.sprite.width = this.width;
+        lvl.sprite.height = this.height;
+        this.graphics.use(lvl.sprite);
     }
-  
+
     // find the enemy with the highest hp on the screen
     protected findStrongestEnemyOnScreen(): Enemy | null {
         let strongestEnemy: Enemy | null = null;
@@ -145,21 +169,32 @@ export abstract class Turret extends ex.Actor {
     protected abstract shoot(target: Enemy, dir: ex.Vector): void;
 
     // abstract upgrade method
-    public abstract upgrade(): void;
+    // public abstract upgrade(): void;
+    public upgrade(): void {
+        if (!this.canUpgrade()) return;
 
-    // get upgrade status
-    public getIsUpgraded(): boolean {
-        return this.isUpgraded;
-    }
+        const now = Date.now();
+        this.lastUpgradeTime = now;
+        
+        this.currentLevel++;
+        const lvl = this.levels[this.currentLevel - 1];
+        const nextLvl = this.levels[this.currentLevel] || null;
 
-    // get upgrade cost
-    public getUpgradeCost(): number {
-        return this.upgradeCost;
+        this.damage = lvl.damage;
+        this.baseFirerate = lvl.firerate;
+        this.firerate = lvl.firerate;
+        if (lvl.radius) this.radius = lvl.radius;
+        if(nextLvl) this.upgradeCost = nextLvl.cost;
+        this.isBoosted = false;
+
+        lvl.sprite.width = this.width;
+        lvl.sprite.height = this.height;
+        this.graphics.use(lvl.sprite);
     }
 
     // highlight turret when selected
     public highlight(): void {
-        if(this.isHighlighted || this.isUpgraded) return;
+        if(this.isHighlighted || !this.canUpgrade()) return;
         this.isHighlighted = true;
 
         this.highlightCircle = new ex.Actor({

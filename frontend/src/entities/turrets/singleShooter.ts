@@ -8,17 +8,31 @@ export class SingleShooter extends Turret {
     public static RADIUS: number = 275;
     
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
-        super(spawnPos, gameScene, {
-            radius: SingleShooter.RADIUS,
-            firerate: 470,
-            damage: 8,
-            upgradeCost: 210
-        }); 
-
-        const sprite = Resources.SingleShooter.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
+        super(spawnPos, gameScene);
+        
+        this.levels = [
+            {
+                firerate: 470,
+                damage: 8,
+                radius: 275,
+                cost: 60,
+                sprite: Resources.SingleShooter.toSprite()
+            },
+            {
+                firerate: 130,
+                damage: 8,
+                radius: 275,
+                cost: 210,
+                sprite: Resources.SingleShooterUpgraded.toSprite()
+            },
+            {
+                firerate: 130,
+                damage: 21,
+                radius: 275,
+                cost: 730,
+                sprite: Resources.SingleShooter.toSprite()
+            }
+        ]; 
     } 
 
     protected shoot(target: ex.Actor, dir: ex.Vector): void {
@@ -34,18 +48,5 @@ export class SingleShooter extends Turret {
             this.damage
         );
         this.engine?.add(bullet);
-    }
-
-    public upgrade(): void {
-        if(this.isUpgraded) return;
-
-        this.isUpgraded = true;
-        this.baseFirerate = 130;
-        this.isBoosted = false;
-
-        const sprite = Resources.SingleShooterUpgraded.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
     }
 }

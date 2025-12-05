@@ -29,7 +29,7 @@ export class Player extends ex.Actor {
     private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60];
     private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114]
     private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2000];
-    private wandLevelRadius: number[] = [200, 225, 250, 275, 300, 325, 350];
+    private wandLevelRadius: number[] = [175, 200, 225, 250, 275, 300, 325];
     private wandLevelBoost: number[] = [0.95, 0.93, 0.9, 0.86, 0.8, 0.72, 0.6];
 
     private wandLevel = 1;
@@ -285,13 +285,15 @@ export class Player extends ex.Actor {
 
         if (keysPressed.includes(keyBindings.Upgrade)) {
             if (this.nearbyTurret) {
-                if(this.nearbyTurret.getIsUpgraded()) return;
-                if (this.gems < this.nearbyTurret.getUpgradeCost()) return;
+                if(!this.nearbyTurret.canUpgrade()) return;
+                const cost = this.nearbyTurret.getUpgradeCost();
+                if(this.gems < cost) return;
 
+                this.gems -= cost;
                 this.nearbyTurret.upgrade();
-                this.nearbyTurret.removeHighlight();
-                this.gems -= this.nearbyTurret.getUpgradeCost();
                 this.hud.updateGemLbl(this.gems);
+                this.nearbyTurret.removeHighlight();
+                this.nearbyTurret.highlight();
             }
         }
 

@@ -15,17 +15,31 @@ export class GoldTurret extends Turret {
     private lastGemSpawnTime: number = 0;
 
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
-        super(spawnPos, gameScene, {
-            radius: GoldTurret.RADIUS,
-            firerate: 700,
-            damage: 6,
-            upgradeCost: 300
-        });
+        super(spawnPos, gameScene);
 
-        const sprite = Resources.GemTurret.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
+        this.levels = [
+            {
+                firerate: 700,
+                damage: 6,
+                radius: 250,
+                cost: 100,
+                sprite: Resources.GemTurret.toSprite()
+            },
+            {
+                firerate: 700,
+                damage: 10,
+                radius: 250,
+                cost: 300,
+                sprite: Resources.GemTurretUpgraded.toSprite()
+            },
+            {
+                firerate: 700,
+                damage: 18,
+                radius: 250,
+                cost: 1600,
+                sprite: Resources.GemTurret.toSprite()
+            }
+        ]; 
 
         const now = Date.now();
         this.lastGemSpawnTime = now;
@@ -47,18 +61,15 @@ export class GoldTurret extends Turret {
     }
 
     public upgrade(): void {
-        if (this.isUpgraded) return;
+        super.upgrade();
 
-        this.isUpgraded = true;
-        this.damage = 10;
-        this.gemValue = 70; // value back in 86 seconds
-        this.gemSpawnInterval = 20000;
-        this.isBoosted = false;
-
-        const sprite = Resources.GemTurretUpgraded.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
+        if(this.currentLevel == 2) {
+            this.gemValue = 70; // value back in 86 seconds
+            this.gemSpawnInterval = 20000;
+        } else if(this.currentLevel == 3) {
+            this.gemValue = 400; // value back in 80 seconds
+            this.gemSpawnInterval = 20000;
+        }
     }
 
     private spawnGem(): void {
