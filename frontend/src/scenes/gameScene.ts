@@ -63,7 +63,7 @@ export class GameScene extends ex.Scene {
         },
         {
             enemyClass: SuperBat,
-            interval: 130000,
+            interval: 140000,
             minInterval: 25000,
             intervalStep: 40000,
             timer: 0,
