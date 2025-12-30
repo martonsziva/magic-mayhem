@@ -1,5 +1,6 @@
 import * as ex from 'excalibur';
 import { path, totalPathLength } from '../../utility/pathManager';
+import { GameState } from '../../config/gameState';
 
 export interface EnemyEvents {
     killed: { reward: number };
@@ -48,7 +49,7 @@ export abstract class Enemy extends ex.Actor {
 
         this.collider.set(ex.Shape.Circle(this.width / 2));
 
-        this.speed = config.speed * scaling;
+        this.speed = config.speed * GameState.speedMultiplier * scaling;
         this.maxHealth = config.maxHealth * scaling;
         this.baseMaxHealth = config.maxHealth;
         this.hitPoints = config.maxHealth * scaling;

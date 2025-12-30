@@ -1,9 +1,9 @@
 export enum Difficulty {
     SANDBOX = 0.05,
-    EASY = 0.8,
+    EASY = 0.9,
     NORMAL = 1.0,
-    HARD = 1.2,
-    IMPOSSIBLE = 1.6
+    HARD = 1.1,
+    IMPOSSIBLE = 1.3
 }
 
 export class GameState {
@@ -11,5 +11,24 @@ export class GameState {
 
     static get costMultiplier(): number {
         return this.difficulty;
+    }
+
+    static get speedMultiplier(): number {
+        if(this.difficulty === Difficulty.SANDBOX) {
+            return 1.0;
+        }
+        if(this.difficulty === Difficulty.EASY) {
+            return 0.95;
+        }
+        if(this.difficulty === Difficulty.NORMAL) {
+            return 1.0;
+        }
+        if(this.difficulty === Difficulty.HARD) {
+            return 1.05;
+        }
+        if(this.difficulty === Difficulty.IMPOSSIBLE) {
+            return 1.1;
+        }
+        return 1.0;
     }
 }
