@@ -3,6 +3,7 @@ import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { MenuScene } from './menuScene';
 import { AddHighScoreScene } from './addHighScoreScene';
+import { LevelSelectScene } from './levelSelectScene';
 
 export class GameOverScene extends ex.Scene {
     private score: number;
@@ -37,12 +38,12 @@ export class GameOverScene extends ex.Scene {
         this.add(restartLabel);
 
         restartLabel.on('pointerdown', () => {
-            const newGameScene = new GameScene(); 
-            if('gameScene' in engine.scenes) {
-                engine.removeScene('gameScene');
+            const levelSelectScene = new LevelSelectScene();
+            if('levelSelectScene' in engine.scenes) {
+                engine.removeScene('levelSelectScene');
             }
-            engine.addScene('gameScene', newGameScene);
-            engine.goToScene('gameScene');
+            engine.addScene('levelSelectScene', levelSelectScene);
+            engine.goToScene('levelSelectScene');
         });
 
         const postHighScoreLabel = new ex.Label({

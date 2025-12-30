@@ -1,6 +1,7 @@
 import * as ex from 'excalibur';
 import { MainConfig } from '../config/mainConfig';
 import { Resources } from '../utility/resources';
+import { GameState } from '../config/gameState';
 
 export class HUD extends ex.Actor {
     protected gemLbl: ex.Label;
@@ -80,7 +81,7 @@ export class HUD extends ex.Actor {
         this.wandCostLbl = new ex.Label({
             pos: ex.vec(startX, startY + 35),
             font: new ex.Font({ family: 'Arial', size: 16, color: ex.Color.Yellow }),
-            text: `${this.wandUpgradeCosts[0]}💎`
+            text: `${this.wandUpgradeCosts[0] * GameState.costMultiplier}💎`
         });
         this.addChild(this.wandCostLbl);
 
@@ -202,6 +203,6 @@ export class HUD extends ex.Actor {
 
     private updateWandCostLbl(level: number): void  {
         if(!this.wandCostLbl) return;
-        this.wandCostLbl.text = level < this.wandMaxLevel ? `${this.wandUpgradeCosts[level - 1]}💎` : 'MAX';
+        this.wandCostLbl.text = level < this.wandMaxLevel ? `${this.wandUpgradeCosts[level - 1] * GameState.costMultiplier}💎` : 'MAX';
     }
 }

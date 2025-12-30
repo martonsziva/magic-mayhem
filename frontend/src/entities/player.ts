@@ -13,6 +13,7 @@ import { SniperShooter } from './turrets/sniperShooter';
 import { keyBindings } from '../config/keyBindingsConfig';
 import { isPositionOnPath } from '../utility/pathManager';
 import { GoldTurret } from './turrets/goldTurret';
+import { GameState } from '../config/gameState';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -178,8 +179,9 @@ export class Player extends ex.Actor {
     // handle wand upgrading
     private upgradeWand(): void {
         if(this.wandLevel >= this.maxWandLevel) return;
-        const cost = this.wandUpgradeCosts[this.wandLevel - 1];
+        const baseCost = this.wandUpgradeCosts[this.wandLevel - 1];
 
+        const cost = Math.ceil(baseCost * GameState.costMultiplier);
         const currentTime = Date.now();
 
         if(this.gems < cost) {
@@ -189,7 +191,7 @@ export class Player extends ex.Actor {
             return;
         }
 
-        this.gems -= this.wandUpgradeCosts[this.wandLevel - 1];
+        this.gems -= cost;
         this.hud.updateGemLbl(this.gems);
         this.lastWandUpgradeTime = currentTime;
 

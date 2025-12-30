@@ -5,6 +5,7 @@ import { HighScoresScene } from './highScoresScene';
 import { SettingsScene } from './settingsScene';
 import { HelpScene } from './helpScene';
 import { Resources } from '../utility/resources';
+import { LevelSelectScene } from './levelSelectScene';
 
 export class MenuScene extends ex.Scene {
     // initialize the scene elements
@@ -26,12 +27,12 @@ export class MenuScene extends ex.Scene {
         this.add(startLabel);
 
         startLabel.on('pointerdown', () => {
-            const newGameScene = new GameScene(); 
-            if('gameScene' in engine.scenes) {
-                engine.removeScene('gameScene');
+            const levelSelectScene = new LevelSelectScene();
+            if('levelSelectScene' in engine.scenes) {
+                engine.removeScene('levelSelectScene');
             }
-            engine.addScene('gameScene', newGameScene);
-            engine.goToScene('gameScene');
+            engine.addScene('levelSelectScene', levelSelectScene);
+            engine.goToScene('levelSelectScene');
         });
 
         const logHighScoreLabel = new ex.Label({

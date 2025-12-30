@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { GameScene } from '../../scenes/gameScene';
 import { Enemy } from '../enemies/enemy';
 import { TurretLevel } from './turretLevel';
+import { GameState } from '../../config/gameState';
 
 export abstract class Turret extends ex.Actor {
     protected radius: number;
@@ -48,7 +49,9 @@ export abstract class Turret extends ex.Actor {
 
     public getUpgradeCost(): number {
         if (this.currentLevel >= this.maxLevel) return Infinity;
-        return this.levels[this.currentLevel].cost;
+
+        const baseCost = this.levels[this.currentLevel].cost;
+        return Math.ceil(baseCost * GameState.costMultiplier);
     }
 
     public canUpgrade(): boolean {
@@ -213,7 +216,7 @@ export abstract class Turret extends ex.Actor {
 
         this.costLabel = new ex.Label({
             font: new ex.Font({ family: 'Arial', size: 16, color: ex.Color.Yellow , textAlign: ex.TextAlign.Center }),
-            text: `${this.upgradeCost}💎`,
+            text: `${this.getUpgradeCost()}💎`,
             pos: ex.vec(this.pos.x,this.pos.y - this.height - 10 ),
             color: ex.Color.Yellow,
         });

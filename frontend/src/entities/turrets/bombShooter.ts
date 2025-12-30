@@ -3,14 +3,19 @@ import { Turret } from './turret';
 import { GameScene } from '../../scenes/gameScene';
 import { Bomb } from '../bomb';
 import { Resources } from '../../utility/resources';
+import { GameState } from '../../config/gameState';
 
 export class BombShooter extends Turret {
-    public static BUILDING_COST: number = 160;
+    public static BASE_BUILDING_COST: number = 160;
     public static RADIUS: number = 225;
     private explosionRadius: number = 175;
     private bombSpeed: number = 450;
     private readonly explosionRadiusPerLevel: number = 25;
     private readonly bombSpeedPerLevel: number = 300;
+
+    public static get BUILDING_COST(): number {
+            return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
+        }
 
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
         super(spawnPos, gameScene);

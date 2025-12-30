@@ -4,15 +4,20 @@ import { Resources } from '../../utility/resources';
 import { GameScene } from '../../scenes/gameScene';
 import { Bullet } from '../bullet';
 import { Gem } from '../gem';
+import { GameState } from '../../config/gameState';
 
 export class GoldTurret extends Turret {
-    public static BUILDING_COST: number = 100;
+    public static BASE_BUILDING_COST: number = 100;
     public static RADIUS: number = 250;
     private gemValue: number = 8; // value back in 125 seconds
 
     //spawning config
     private gemSpawnInterval: number = 10000; // spawn gem every 10 seconds
     private lastGemSpawnTime: number = 0;
+
+    public static get BUILDING_COST(): number {
+            return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
+        }
 
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
         super(spawnPos, gameScene);
