@@ -8,7 +8,7 @@ export class Bat extends Enemy {
         wayPointIndex: number = 0,
         distanceTraveled: number = 0) {
         super(scaling, pos, wayPointIndex, distanceTraveled, {
-            speed: 230,
+            speed: 240,
             maxHealth: 80,
             reward: 9,
             damage: 2,

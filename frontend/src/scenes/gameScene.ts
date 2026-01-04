@@ -74,14 +74,14 @@ export class GameScene extends ex.Scene {
         {
             enemyClass: SuperMegaGolem,
             interval: 300000, //300000
-            minInterval: 20000,
-            intervalStep: 240000,
+            minInterval: 60000,
+            intervalStep: 160000,
             timer: 0
         }
     ];
 
     // scaling values for increasing difficulty over time
-    private scalingIncreaseInterval: number = 75000;
+    private scalingIncreaseInterval: number = 80000;
     private scalingTimer: number = 0;
     private scaling: number = 1.0;
     private scalingIntervalStep: number = 30000;
@@ -196,16 +196,16 @@ export class GameScene extends ex.Scene {
         // Handle scaling
         this.scalingTimer += elapsed;
         if (this.scalingTimer >= this.scalingIncreaseInterval) {
-            if (this.scaling >= 2.9) {
+            if (this.scaling >= 6.0) {
                 const superMegaConfig = this.spawnConfigs.find(
                     cfg => cfg.enemyClass === SuperMegaGolem
                 );
                 if (superMegaConfig) {
-                    superMegaConfig.minInterval = 7000;
+                    superMegaConfig.minInterval = 5000;
                 }
             }
             if (this.scaling >= 2.0) {
-                this.scaling += 0.3;
+                this.scaling += 0.4;
             } else {
                 this.scaling += 0.1;
             }

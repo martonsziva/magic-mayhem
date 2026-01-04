@@ -9,8 +9,8 @@ export class SuperBat extends Enemy {
             wayPointIndex: number = 0,
             distanceTraveled: number = 0) {
             super(scaling, pos, wayPointIndex, distanceTraveled, {
-              speed: 190,
-              maxHealth: 290, 
+              speed: 210,
+              maxHealth: 260, 
               reward: 15,
               damage: 8,
               width: 63,

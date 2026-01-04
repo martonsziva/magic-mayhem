@@ -49,12 +49,12 @@ export abstract class Enemy extends ex.Actor {
 
         this.collider.set(ex.Shape.Circle(this.width / 2));
 
-        this.speed = config.speed * GameState.speedMultiplier * scaling;
-        this.maxHealth = config.maxHealth * scaling;
+        this.speed = config.speed * GameState.speedMultiplier * GameState.speedScale(scaling);
+        this.maxHealth = config.maxHealth * GameState.healthScale(scaling);
         this.baseMaxHealth = config.maxHealth;
-        this.hitPoints = config.maxHealth * scaling;
+        this.hitPoints = config.maxHealth * GameState.healthScale(scaling);
         this.reward = config.reward;
-        this.damage = config.damage;
+        this.damage = config.damage;        
 
         this.wayPointIndex = wayPointIndex;
         this.distanceTraveled = distanceTraveled;

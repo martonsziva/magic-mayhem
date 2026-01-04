@@ -24,11 +24,19 @@ export class GameState {
             return 1.0;
         }
         if(this.difficulty === Difficulty.HARD) {
-            return 1.05;
-        }
-        if(this.difficulty === Difficulty.IMPOSSIBLE) {
             return 1.1;
         }
+        if(this.difficulty === Difficulty.IMPOSSIBLE) {
+            return 1.2;
+        }
         return 1.0;
+    }
+
+    static healthScale(baseScaling: number): number {
+        return Math.pow(baseScaling, 1.4);
+    }
+
+    static speedScale(baseScaling: number): number {
+        return Math.pow(baseScaling, 0.5);
     }
 }
