@@ -1,35 +1,33 @@
 export enum Difficulty {
-    SANDBOX = 0.05,
-    EASY = 0.9,
-    NORMAL = 1.0,
-    HARD = 1.1,
-    IMPOSSIBLE = 1.3
+    SANDBOX = "SANDBOX",
+    EASY = "EASY",
+    NORMAL = "NORMAL",
+    HARD = "HARD",
+    IMPOSSIBLE = "IMPOSSIBLE"
 }
-
 export class GameState {
     static difficulty: Difficulty = Difficulty.NORMAL;
 
-    static get costMultiplier(): number {
-        return this.difficulty;
+     static get costMultiplier(): number {
+        switch(this.difficulty) {
+            case Difficulty.SANDBOX: return 0.05;
+            case Difficulty.EASY: return 0.9;
+            case Difficulty.NORMAL: return 1.0;
+            case Difficulty.HARD: return 1.1;
+            case Difficulty.IMPOSSIBLE: return 1.3;
+        }
     }
 
     static get speedMultiplier(): number {
-        if(this.difficulty === Difficulty.SANDBOX) {
+        switch (this.difficulty) {
+            case Difficulty.SANDBOX: return 1.0;
+            case Difficulty.EASY: return 0.95;
+            case Difficulty.NORMAL: return 1.0;
+            case Difficulty.HARD: return 1.1;
+            case Difficulty.IMPOSSIBLE: return 1.2;
+            default:
             return 1.0;
         }
-        if(this.difficulty === Difficulty.EASY) {
-            return 0.95;
-        }
-        if(this.difficulty === Difficulty.NORMAL) {
-            return 1.0;
-        }
-        if(this.difficulty === Difficulty.HARD) {
-            return 1.1;
-        }
-        if(this.difficulty === Difficulty.IMPOSSIBLE) {
-            return 1.2;
-        }
-        return 1.0;
     }
 
     static healthScale(baseScaling: number): number {
