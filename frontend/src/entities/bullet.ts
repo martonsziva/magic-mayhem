@@ -7,6 +7,8 @@ export class Bullet extends ex.Actor {
     private range: number;
     private startPos: ex.Vector;
     private damage: number;
+
+    private hasHit = false;
     
     // set default values in constructor
     constructor(x: number, y: number, targetX: number, targetY: number, range: number, damage: number) {
@@ -32,9 +34,12 @@ export class Bullet extends ex.Actor {
     // add collision detection
     onInitialize(engine: ex.Engine): void {
         this.on('collisionstart', (event) => {
+            if (this.hasHit) return;
+
             const other = event.other.owner;
             
             if (other instanceof Enemy) {
+                this.hasHit = true;
                 other.takeDamage(this.damage); 
                 this.kill();
             }

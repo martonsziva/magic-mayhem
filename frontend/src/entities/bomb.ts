@@ -12,6 +12,8 @@ export class Bomb extends ex.Actor {
     private readonly startPos: ex.Vector;
     private readonly gameScene: GameScene;
 
+    private exploded = false;
+
     // set default values in constructor
     constructor(
         x: number,
@@ -49,8 +51,11 @@ export class Bomb extends ex.Actor {
     // add collision detection
     onInitialize(engine: ex.Engine): void {
         this.on('collisionstart', (evt) => {
+            if(this.exploded) return;
+
             const other = evt.other.owner;
             if (other instanceof Enemy) {
+                this.exploded = true;
                 this.explode();
             }
         });
