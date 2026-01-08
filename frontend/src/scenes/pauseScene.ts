@@ -14,7 +14,7 @@ export class PauseScene extends ex.Scene {
     this.add(overlay);
 
     const pausedLabel = new ex.Label({
-      text: 'GAME PAUSED',
+      text: 'PAUSED',
       pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2 - 50),
       font: new ex.Font({
         size: 48,
