@@ -345,7 +345,11 @@ export class Player extends ex.Actor {
             radius = this.radius;
         } else {
             const turretClass = this.turretOptions[this.selectedTurretOptionIndex];
-            radius = turretClass.RADIUS;
+            if(turretClass === SniperShooter) {
+                radius = 0; // dont show radius for the sniper turret, it has practically infinite range
+            } else {
+                radius = turretClass.RADIUS;
+            }
         }
 
         const graphic = this.radiusIndicator.graphics.current as ex.Circle;

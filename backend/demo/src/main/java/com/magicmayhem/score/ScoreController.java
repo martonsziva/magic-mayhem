@@ -26,6 +26,12 @@ public class ScoreController {
         return scoreService.getTop10Scores();
     }
 
+    @GetMapping("/top10/{difficulty}")
+    public List<Score> getTop10ScoresByDifficulty(
+            @PathVariable Difficulty difficulty) {
+        return scoreService.getTop10ScoresByDifficulty(difficulty);
+    }
+
     // add new score to the database
     @PostMapping
     public ScoreResponse addNewScore(@RequestBody Score newScore) {

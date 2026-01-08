@@ -1,3 +1,4 @@
+import { Difficulty } from "../config/gameState";
 import { Score } from "./score";
 import { ScoreResponse } from "./scoreResponse";
 
@@ -61,6 +62,19 @@ export class ScoreService {
                 // ignore parsing error
             }
             throw new Error(errorMessage);  
+        }
+        return await response.json();
+    }
+
+    public async getTop10HighScoreByDifficulty(difficulty: Difficulty): Promise<Score[]> {
+        const response = await fetch(`${this.apiUrl}/top10/${difficulty}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        if (!response.ok) {
+            throw new Error('Failed to fetch top 10 high scores by difficulty');
         }
         return await response.json();
     }

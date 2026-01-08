@@ -9,4 +9,6 @@ public interface ScoreRepository extends JpaRepository<Score, Long> {
     List<Score> findTop10ByOrderByScoreDesc();
     // return: number of scores greater than the argument (Integer score)
     long countByScoreGreaterThan(Integer score);
+    long countByDifficultyAndScoreGreaterThan(Difficulty difficulty, Integer score);
+    List<Score> findTop10ByDifficultyOrderByScoreDesc(Difficulty difficulty);
 }
