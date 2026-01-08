@@ -11,7 +11,7 @@ export class BombShooter extends Turret {
     private explosionRadius: number = 175;
     private bombSpeed: number = 450;
     private readonly explosionRadiusPerLevel: number = 25;
-    private readonly bombSpeedPerLevel: number = 300;
+    private readonly bombSpeedPerLevel: number = 315;
 
     public static get BUILDING_COST(): number {
             return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
@@ -23,21 +23,21 @@ export class BombShooter extends Turret {
         this.levels = [
             {
                 firerate: 1400,
-                damage: 28,
+                damage: 29,
                 radius: 225,
                 cost: 160,
                 sprite: Resources.BombShooter.toSprite()
             },
             {
                 firerate: 700,
-                damage: 49,
+                damage: 52,
                 radius: 225,
                 cost: 470,
                 sprite: Resources.BombShooterUpgraded.toSprite()
             },
             {
                 firerate: 550,
-                damage: 235,
+                damage: 255,
                 radius: 225,
                 cost: 1800,
                 sprite: Resources.BombShooterUpgradedMax.toSprite()
