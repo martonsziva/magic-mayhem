@@ -10,6 +10,7 @@ import { Bat } from '../entities/enemies/bat';
 import { MegaGolem } from '../entities/enemies/megaGolem';
 import { SuperBat } from '../entities/enemies/superBat';
 import { SuperMegaGolem } from '../entities/enemies/superMegaGolem';
+import { PauseScene } from './pauseScene';
 
 // configuration interface for easier enemy spawning management
 interface SpawnConfig {
@@ -164,6 +165,16 @@ export class GameScene extends ex.Scene {
 
     // update spawn timers and scaling values
     public onPostUpdate(engine: ex.Engine, elapsed: number): void {
+        // handle pause input
+        if (engine.input.keyboard.wasPressed(ex.Keys.Escape)) {
+            engine.timescale = 0;
+            const pauseScene = new PauseScene();
+            if('pauseScene' in engine.scenes) {
+                engine.removeScene('pauseScene');
+            }
+            engine.addScene('pauseScene', pauseScene);
+            engine.goToScene('pauseScene');
+        }
         // Handle all enemy spawns
         this.spawnConfigs.forEach(config => {
             config.timer += elapsed;
