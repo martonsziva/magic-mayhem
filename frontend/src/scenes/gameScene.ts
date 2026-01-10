@@ -126,7 +126,7 @@ export class GameScene extends ex.Scene {
 
         enemy.eventEmitter.on("killed", (e) => {
             this.player.setGems(this.player.getGems() + e.reward);
-            this.score += e.reward;
+            this.score += e.pointReward;
             this.removeEnemy(enemy);
             this.remove(enemy);
         });

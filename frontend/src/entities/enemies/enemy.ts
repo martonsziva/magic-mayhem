@@ -3,7 +3,7 @@ import { path, totalPathLength } from '../../utility/pathManager';
 import { GameState } from '../../config/gameState';
 
 export interface EnemyEvents {
-    killed: { reward: number };
+    killed: { reward: number, pointReward: number };
     escaped: { damage: number };
     spawnOnDeath?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number };
 }
@@ -26,6 +26,7 @@ export abstract class Enemy extends ex.Actor {
     protected isAlive: boolean = true;
     protected readonly reward: number;
     protected readonly damage: number;
+    protected readonly pointReward: number;
 
     protected wayPointIndex: number = 0;
     protected distanceTraveled: number = 0;
@@ -54,6 +55,7 @@ export abstract class Enemy extends ex.Actor {
         this.baseMaxHealth = config.maxHealth;
         this.hitPoints = config.maxHealth * GameState.healthScale(scaling);
         this.reward = config.reward;
+        this.pointReward = config.reward;
         this.damage = config.damage;        
 
         this.wayPointIndex = wayPointIndex;
