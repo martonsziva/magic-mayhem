@@ -60,6 +60,8 @@ export class SniperShooter extends Turret {
     }
 
     protected shoot(target: Enemy, dir: ex.Vector): void {
+        if (!target || target.isKilled()) return;
+
         const mouthOffset = dir.scale(this.width / 2);
         const spawnPos = this.pos.add(mouthOffset);
       

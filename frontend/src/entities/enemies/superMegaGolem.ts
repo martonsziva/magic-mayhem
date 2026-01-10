@@ -28,10 +28,10 @@ export class SuperMegaGolem extends Enemy {
     protected override killByPlayer(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
-        this.kill();
-        this.eventEmitter.emit('killed', { reward: this.reward });
         this.removeHealthBar();
+        this.eventEmitter.emit('killed', { reward: this.reward, pointReward: this.pointReward });
         this.eventEmitter.emit('spawnOnDeath', { pos: this.pos.clone(), wayPointIndex: this.wayPointIndex, distanceTraveled: this.distanceTraveled });
+        this.kill();
     }
 
     public override getSpawnOnDeath() {

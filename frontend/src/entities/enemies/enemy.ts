@@ -72,12 +72,14 @@ export abstract class Enemy extends ex.Actor {
             color: ex.Color.Red,
             anchor: ex.Vector.Zero, // Anchor it to the left
         });
+
+        this.addChild(this.healthBarBg);
+        this.addChild(this.healthBarFg);
     }
 
     // add health bar to the game
     onInitialize(engine: ex.Engine): void {
-        engine.add(this.healthBarBg);
-        engine.add(this.healthBarFg);
+
     }
   
     // get progress as a percentage of total path length
@@ -90,26 +92,32 @@ export abstract class Enemy extends ex.Actor {
         if (!this.isAlive) return;
         this.isAlive = false;
         this.removeHealthBar();
+        this.eventEmitter.emit('killed', { reward: this.reward, pointReward: this.pointReward });
         this.kill();
-        this.eventEmitter.emit('killed', { reward: this.reward });
     }
     // handle getting to the end of the path
     public escape(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
         this.removeHealthBar();
-        this.kill();
         this.eventEmitter.emit('escaped', { damage: this.damage });
+        this.kill();
     }
 
     // remove health bar from the game
     protected removeHealthBar(): void {
-        this.healthBarBg.kill();
-        this.healthBarFg.kill();
+        if (this.healthBarBg && !this.healthBarBg.isKilled()) {  
+            this.healthBarBg.kill();
+        }
+        if (this.healthBarFg && !this.healthBarFg.isKilled()) { 
+            this.healthBarFg.kill();
+        }
     }
 
     // update enemy position along path
     onPostUpdate(engine: ex.Engine, delta: number): void {
+        if (!this.isAlive) return;
+        
         if (this.wayPointIndex >= path.length) {
           this.escape();
           return;
@@ -145,8 +153,8 @@ export abstract class Enemy extends ex.Actor {
         const dir = nextTarget.sub(this.pos).normalize();
         this.rotation = Math.atan2(dir.y, dir.x);
 
-        this.healthBarBg.pos = this.pos.add(new ex.Vector(0, -this.height/2 - 6));
-        this.healthBarFg.pos = this.pos.add(new ex.Vector(-25, -this.height/2 - 9));
+        this.healthBarBg.pos = new ex.Vector(0, -this.height/2 - 6);
+        this.healthBarFg.pos = new ex.Vector(-25, -this.height/2 - 9);
     }
 
     // handle taking damage

@@ -37,4 +37,11 @@ export class GameState {
     static speedScale(baseScaling: number): number {
         return Math.pow(baseScaling, 0.5);
     }
+
+    static rewardScale(baseScaling: number): number {
+        if(baseScaling > 1.8) {
+            return 0.5;
+        }
+        return 1.0;
+    }
 }

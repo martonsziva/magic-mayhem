@@ -12,7 +12,7 @@ export class MegaGolem extends Enemy {
         super(scaling, pos, wayPointIndex, distanceTraveled, {
           speed: 42,
           maxHealth: 1200, 
-          reward: 42,
+          reward: 40,
           damage: 10,
           width: 100,
           height: 100,
@@ -28,10 +28,10 @@ export class MegaGolem extends Enemy {
     protected override killByPlayer(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
-        this.kill();
-        this.eventEmitter.emit('killed', { reward: this.reward });
         this.removeHealthBar();
+        this.eventEmitter.emit('killed', { reward: this.reward, pointReward: this.pointReward });
         this.eventEmitter.emit('spawnOnDeath', { pos: this.pos.clone(), wayPointIndex: this.wayPointIndex, distanceTraveled: this.distanceTraveled });
+        this.kill();
     }
 
     public override getSpawnOnDeath() {
