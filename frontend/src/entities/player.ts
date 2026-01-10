@@ -28,10 +28,10 @@ export class Player extends ex.Actor {
     private readonly wandUpgradeInterval = 500;
     
     private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60, 60];
-    private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114, 114];
+    private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114, 416];
     private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2000, 25000];
-    private wandLevelRadius: number[] = [175, 200, 225, 250, 275, 300, 325, 1000];
-    private wandLevelBoost: number[] = [0.95, 0.93, 0.9, 0.86, 0.8, 0.72, 0.6, 0.1];
+    private wandLevelRadius: number[] = [175, 200, 225, 250, 275, 300, 325, 350];
+    private wandLevelBoost: number[] = [0.95, 0.93, 0.9, 0.86, 0.8, 0.72, 0.6, 0.2];
 
     private wandLevel = 1;
     private readonly maxWandLevel = 8;

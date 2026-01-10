@@ -215,7 +215,9 @@ export class GameScene extends ex.Scene {
                     superMegaConfig.minInterval = 5000;
                 }
             }
-            if (this.scaling >= 2.0) {
+            if (this.scaling >= 6.0) {
+                this.scaling += 1.0;
+            } else if (this.scaling >= 2.0) {
                 this.scaling += 0.4;
             } else {
                 this.scaling += 0.1;
