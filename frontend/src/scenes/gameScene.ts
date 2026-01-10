@@ -207,12 +207,12 @@ export class GameScene extends ex.Scene {
         // Handle scaling
         this.scalingTimer += elapsed;
         if (this.scalingTimer >= this.scalingIncreaseInterval) {
-            if (this.scaling >= 6.0) {
+            if (this.scaling >= 5.0) {
                 const superMegaConfig = this.spawnConfigs.find(
                     cfg => cfg.enemyClass === SuperMegaGolem
                 );
                 if (superMegaConfig) {
-                    superMegaConfig.minInterval = 5000;
+                    superMegaConfig.minInterval = 10000;
                 }
             }
             if (this.scaling >= 6.0) {

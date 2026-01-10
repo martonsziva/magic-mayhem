@@ -39,7 +39,7 @@ export class GameState {
     }
 
     static rewardScale(baseScaling: number): number {
-        if(baseScaling > 1.8) {
+        if(baseScaling > 5.0) {
             return 0.5;
         }
         return 1.0;

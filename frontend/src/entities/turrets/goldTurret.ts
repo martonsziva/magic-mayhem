@@ -7,9 +7,9 @@ import { Gem } from '../gem';
 import { GameState } from '../../config/gameState';
 
 export class GoldTurret extends Turret {
-    public static BASE_BUILDING_COST: number = 100;
+    public static BASE_BUILDING_COST: number = 120;
     public static RADIUS: number = 250;
-    private gemValue: number = 8; // value back in 125 seconds
+    private gemValue: number = 8; // value back in 150 seconds
 
     //spawning config
     private gemSpawnInterval: number = 10000; // spawn gem every 10 seconds
@@ -34,14 +34,14 @@ export class GoldTurret extends Turret {
                 firerate: 700,
                 damage: 10,
                 radius: 250,
-                cost: 300,
+                cost: 380,
                 sprite: Resources.GemTurretUpgraded.toSprite()
             },
             {
                 firerate: 700,
                 damage: 18,
                 radius: 250,
-                cost: 1600,
+                cost: 1700,
                 sprite: Resources.GemTurretUpgradedMax.toSprite()
             }
         ]; 
@@ -69,10 +69,10 @@ export class GoldTurret extends Turret {
         super.upgrade();
 
         if(this.currentLevel == 2) {
-            this.gemValue = 70; // value back in 86 seconds
+            this.gemValue = 70; // value back in 108 seconds
             this.gemSpawnInterval = 20000;
         } else if(this.currentLevel == 3) {
-            this.gemValue = 400; // value back in 80 seconds
+            this.gemValue = 400; // value back in 85 seconds
             this.gemSpawnInterval = 20000;
         }
     }

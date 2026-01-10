@@ -54,7 +54,7 @@ export abstract class Enemy extends ex.Actor {
         this.maxHealth = config.maxHealth * GameState.healthScale(scaling);
         this.baseMaxHealth = config.maxHealth;
         this.hitPoints = config.maxHealth * GameState.healthScale(scaling);
-        this.reward = config.reward;
+        this.reward = config.reward * GameState.rewardScale(scaling);
         this.pointReward = config.reward;
         this.damage = config.damage;        
 

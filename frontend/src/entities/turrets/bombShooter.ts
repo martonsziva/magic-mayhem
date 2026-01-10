@@ -23,7 +23,7 @@ export class BombShooter extends Turret {
         this.levels = [
             {
                 firerate: 1400,
-                damage: 29,
+                damage: 31,
                 radius: 225,
                 cost: 160,
                 sprite: Resources.BombShooter.toSprite()
