@@ -12,10 +12,10 @@ export class ToxicShooter extends Turret {
     // Level 2: deal splash damage
     // Level 3: increase slow effect, and dps
     //! COLOR : YELLOW TOXIC
-    public static BASE_BUILDING_COST: number = 55;
+    public static BASE_BUILDING_COST: number = 40;
     private slowAmount: number = 0.75;
-    private slowDuration: number = 3000;
-    public static RADIUS: number = 325;
+    private slowDuration: number = 7000;
+    public static RADIUS: number = 300;
 
     public static get BUILDING_COST(): number {
         return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
@@ -24,26 +24,27 @@ export class ToxicShooter extends Turret {
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
         super(spawnPos, gameScene);
 
+        //! Damage is dealt over time 10 damage = 10 damage per second for 3 seconds
         this.levels = [
             {
-                firerate: 810,
+                firerate: 1000,
                 damage: 0,
-                radius: 325,
-                cost: 55,
+                radius: 300,
+                cost: 40,
                 sprite: Resources.ToxicShooter.toSprite()
             },
             {
-                firerate: 560,
-                damage: 0,
-                radius: 325,
-                cost: 90,
+                firerate: 800,
+                damage: 10,
+                radius: 300,
+                cost: 120,
                 sprite: Resources.ToxicShooterUpgraded.toSprite()
             },
             {
-                firerate: 560,
-                damage: 0,
-                radius: 325,
-                cost: 310,
+                firerate: 400,
+                damage: 58,
+                radius: 300,
+                cost: 525,
                 sprite: Resources.ToxicShooterUpgradedMax.toSprite()
             }
         ];
@@ -69,10 +70,10 @@ export class ToxicShooter extends Turret {
         super.upgrade();
 
         if(this.currentLevel == 2) {
-            this.slowAmount = 0.65;
+            this.slowAmount = 0.7;
         } else if(this.currentLevel == 3) {
-            this.slowAmount = 0.5;
-            this.slowDuration = 5000;
+            this.slowAmount = 0.6;
+            this.slowDuration = 10000;
         }
     }
 

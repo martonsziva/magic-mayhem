@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { Enemy } from './enemies/enemy';
 import { Resources } from '../utility/resources';
 import { GlueEffect } from './enemies/status/glueEffect';
+import { PoisonEffect } from './enemies/status/poisonEffect';
 
 export class Blob extends ex.Actor {
     private readonly SPEED: number = 1500;
@@ -41,11 +42,14 @@ export class Blob extends ex.Actor {
         this.on('collisionstart', (event) => {
             if (this.hasHit) return;
 
-            const other = event.other.owner;
-            
+            const other = event.other.owner;            
             if (other instanceof Enemy) {
+                if(other.hasEffect(GlueEffect)) {
+                    return;
+                }
                 this.hasHit = true;
                 other.addStatusEffect(new GlueEffect(this.slowDuration, this.slowMultiplier));
+                other.addStatusEffect(new PoisonEffect(this.slowDuration, this.damage));
                 other.takeDamage(this.damage); 
                 this.kill();
             }
