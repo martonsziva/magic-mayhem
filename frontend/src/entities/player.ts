@@ -13,7 +13,7 @@ import { SniperShooter } from './turrets/sniperShooter';
 import { keyBindings } from '../config/keyBindingsConfig';
 import { isPositionOnPath } from '../utility/pathManager';
 import { GoldTurret } from './turrets/goldTurret';
-import { GameState } from '../config/gameState';
+import { Difficulty, GameState } from '../config/gameState';
 import { ToxicShooter } from './turrets/toxicShooter';
 
 export class Player extends ex.Actor {
@@ -105,6 +105,12 @@ export class Player extends ex.Actor {
         this.turrets = [];
         this.gems = MainConfig.STARTING_GEMS;
         this.hitPoints = MainConfig.STARTING_HEALTH;
+
+        // In sandbox mode have a lot more gems and hitpoints
+        if( GameState.difficulty === Difficulty.SANDBOX) {
+            this.gems = 9999999;
+            this.hitPoints = 999;
+        }
         this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST, GoldTurret.BUILDING_COST, ToxicShooter.BUILDING_COST], this.wandUpgradeCosts
             , this.wandLevel, this.maxWandLevel
         );

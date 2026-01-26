@@ -10,7 +10,7 @@ export class GameState {
 
      static get costMultiplier(): number {
         switch(this.difficulty) {
-            case Difficulty.SANDBOX: return 0.05;
+            case Difficulty.SANDBOX: return 1.0;
             case Difficulty.EASY: return 0.9;
             case Difficulty.NORMAL: return 1.0;
             case Difficulty.HARD: return 1.1;
