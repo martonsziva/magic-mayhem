@@ -14,6 +14,7 @@ import { keyBindings } from '../config/keyBindingsConfig';
 import { isPositionOnPath } from '../utility/pathManager';
 import { GoldTurret } from './turrets/goldTurret';
 import { GameState } from '../config/gameState';
+import { ToxicShooter } from './turrets/toxicShooter';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -43,7 +44,7 @@ export class Player extends ex.Actor {
 
     private selectedOption: 'PlayerUpgrade' | 'Turret' = 'PlayerUpgrade';
 
-    private turretOptions = [SingleShooter, MultiShooter, BombShooter, SniperShooter, GoldTurret];
+    private turretOptions = [SingleShooter, MultiShooter, BombShooter, SniperShooter, GoldTurret, ToxicShooter];
     private selectedTurretOptionIndex: number = 0;
 
     private radiusIndicator: ex.Actor;
@@ -104,7 +105,7 @@ export class Player extends ex.Actor {
         this.turrets = [];
         this.gems = MainConfig.STARTING_GEMS;
         this.hitPoints = MainConfig.STARTING_HEALTH;
-        this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST, GoldTurret.BUILDING_COST], this.wandUpgradeCosts
+        this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST, GoldTurret.BUILDING_COST, ToxicShooter.BUILDING_COST], this.wandUpgradeCosts
             , this.wandLevel, this.maxWandLevel
         );
 
@@ -282,6 +283,13 @@ export class Player extends ex.Actor {
             this.hud.updateSelectedTurret(5);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 4;
+            this.updateRadiusCircle();
+        }
+
+        if(keysPressed.includes(keyBindings.InventorySlot7)) {
+            this.hud.updateSelectedTurret(6);
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = 5;
             this.updateRadiusCircle();
         }
 

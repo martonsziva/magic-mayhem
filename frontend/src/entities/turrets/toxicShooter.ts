@@ -13,7 +13,7 @@ export class ToxicShooter extends Turret {
     // Level 3: increase slow effect, and dps
     //! COLOR : YELLOW TOXIC
     public static BASE_BUILDING_COST: number = 55;
-    private slowAmount: number = 0.8;
+    private slowAmount: number = 0.75;
     private slowDuration: number = 3000;
     public static RADIUS: number = 325;
 
@@ -30,21 +30,21 @@ export class ToxicShooter extends Turret {
                 damage: 0,
                 radius: 325,
                 cost: 55,
-                sprite: Resources.SingleShooter.toSprite()
+                sprite: Resources.ToxicShooter.toSprite()
             },
             {
                 firerate: 560,
                 damage: 0,
                 radius: 325,
                 cost: 90,
-                sprite: Resources.SingleShooterUpgraded.toSprite()
+                sprite: Resources.ToxicShooterUpgraded.toSprite()
             },
             {
                 firerate: 560,
                 damage: 0,
                 radius: 325,
                 cost: 310,
-                sprite: Resources.SingleShooterUpgradedMax.toSprite()
+                sprite: Resources.ToxicShooterUpgradedMax.toSprite()
             }
         ];
     }
@@ -69,7 +69,7 @@ export class ToxicShooter extends Turret {
         super.upgrade();
 
         if(this.currentLevel == 2) {
-            this.slowAmount = 0.7;
+            this.slowAmount = 0.65;
         } else if(this.currentLevel == 3) {
             this.slowAmount = 0.5;
             this.slowDuration = 5000;

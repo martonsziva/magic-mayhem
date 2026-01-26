@@ -22,7 +22,7 @@ export class Blob extends ex.Actor {
             color: ex.Color.Transparent,
         });
 
-        const sprite = ex.Sprite.from(Resources.Bullet);
+        const sprite = ex.Sprite.from(Resources.Blob);
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);
