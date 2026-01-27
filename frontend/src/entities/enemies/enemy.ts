@@ -224,4 +224,8 @@ export abstract class Enemy extends ex.Actor {
     public setSpeedMultiplier(speedMultiplier: number): void {
         this.speedMultiplier = speedMultiplier;
     }
+
+    public getSprite(): ex.Sprite {
+        return this.sprite;
+    }
 }
