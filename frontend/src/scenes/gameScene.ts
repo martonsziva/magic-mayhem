@@ -11,6 +11,9 @@ import { MegaGolem } from '../entities/enemies/megaGolem';
 import { SuperBat } from '../entities/enemies/superBat';
 import { SuperMegaGolem } from '../entities/enemies/superMegaGolem';
 import { PauseScene } from './pauseScene';
+import { Difficulty, GameState } from '../config/gameState';
+import { SandboxHud } from '../ui/sandboxHud';
+import { Resources } from '../utility/resources';
 
 // configuration interface for easier enemy spawning management
 interface SpawnConfig {
@@ -28,7 +31,7 @@ export class GameScene extends ex.Scene {
     private player: Player;
     private pathDrawer: PathDrawer;
     private enemies: Enemy[] = [];
-    
+
     // enemy spawn configurations
     private spawnConfigs: SpawnConfig[] = [
         {
@@ -87,7 +90,8 @@ export class GameScene extends ex.Scene {
     private scaling: number = 1.0;
     private scalingIntervalStep: number = 30000;
     private scalingMinInterval: number = 30000;
-    
+    private changedToSandboxManualScaling: boolean = false;
+
     private score: number = 0;
 
     // add remove and get enemies
@@ -108,7 +112,7 @@ export class GameScene extends ex.Scene {
         EnemyClass: new (scaling: number, pos?: ex.Vector, wayPointIndex?: number, distanceTraveled?: number) => T,
         data?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number }
     ): void {
-        const enemy = data 
+        const enemy = data
             ? new EnemyClass(this.scaling, data.pos, data.wayPointIndex, data.distanceTraveled)
             : new EnemyClass(this.scaling, path[0].clone(), 0, 0);
 
@@ -160,6 +164,19 @@ export class GameScene extends ex.Scene {
         this.player = new Player(this);
         this.add(this.player);
 
+        // add sandbox hud for sandbox mode
+        if (GameState.difficulty === Difficulty.SANDBOX) {
+            const sandboxHud = new SandboxHud(this, [
+                { icon: Resources.Imp, enemyClass: Imp },
+                { icon: Resources.Golem, enemyClass: Golem },
+                { icon: Resources.Bat, enemyClass: Bat },
+                { icon: Resources.MegaGolem, enemyClass: MegaGolem },
+                { icon: Resources.SuperBat, enemyClass: SuperBat },
+                { icon: Resources.SuperMegaGolem, enemyClass: SuperMegaGolem },
+            ]);
+            this.add(sandboxHud);
+        }
+
         this.spawnEnemy(Imp);
     }
 
@@ -169,16 +186,21 @@ export class GameScene extends ex.Scene {
         if (engine.input.keyboard.wasPressed(ex.Keys.Escape)) {
             engine.timescale = 0;
             const pauseScene = new PauseScene();
-            if('pauseScene' in engine.scenes) {
+            if ('pauseScene' in engine.scenes) {
                 engine.removeScene('pauseScene');
             }
             engine.addScene('pauseScene', pauseScene);
             engine.goToScene('pauseScene');
         }
+
+        // skip updates if manual scaling is set in sandbox mode
+        if(this.changedToSandboxManualScaling) {
+            return;
+        }
         // Handle all enemy spawns
         this.spawnConfigs.forEach(config => {
             config.timer += elapsed;
-            
+
             if (config.timer >= config.interval) {
                 // Spawn wave or single enemy
                 const count = config.waveCount || 1;
@@ -189,14 +211,14 @@ export class GameScene extends ex.Scene {
                         this.spawnEnemy(config.enemyClass);
                     }
                 }
-                
+
                 config.timer = 0;
-                
+
                 // Reduce interval
                 if (config.interval > config.minInterval) {
                     config.interval = Math.max(config.minInterval, config.interval - config.intervalStep);
                 }
-                
+
                 // Increase wave count if applicable
                 if (config.waveCount && config.waveIncrease) {
                     config.waveCount += config.waveIncrease;
@@ -233,5 +255,10 @@ export class GameScene extends ex.Scene {
 
     public getPlayer(): Player {
         return this.player;
+    }
+
+    public setScaling(scaling: number): void {
+        this.scaling = scaling;
+        this.changedToSandboxManualScaling = true;
     }
 }

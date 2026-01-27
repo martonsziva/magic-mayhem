@@ -13,7 +13,7 @@ export class MegaGolem extends Enemy {
           speed: 42,
           maxHealth: 1200, 
           reward: 40,
-          damage: 10,
+          damage: 15,
           width: 100,
           height: 100,
           color: ex.Color.Transparent,
