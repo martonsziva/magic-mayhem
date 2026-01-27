@@ -50,7 +50,6 @@ export class Blob extends ex.Actor {
                 this.hasHit = true;
                 other.addStatusEffect(new GlueEffect(this.slowDuration, this.slowMultiplier));
                 other.addStatusEffect(new PoisonEffect(this.slowDuration, this.damage));
-                other.takeDamage(this.damage); 
                 this.kill();
             }
         });

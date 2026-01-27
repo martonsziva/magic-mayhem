@@ -8,8 +8,8 @@ import { Blob } from '../blob';
 
 export class ToxicShooter extends Turret {
     public static BASE_BUILDING_COST: number = 90;
-    private slowAmount: number = 0.7;
-    private slowDuration: number = 7000;
+    private slowAmount: number = 0.8;
+    private slowDuration: number = 5000;
     public static RADIUS: number = 300;
 
     public static get BUILDING_COST(): number {
@@ -23,21 +23,21 @@ export class ToxicShooter extends Turret {
         this.levels = [
             {
                 firerate: 2000,
-                damage: 2,
+                damage: 6,
                 radius: 300,
                 cost: 90,
                 sprite: Resources.ToxicShooter.toSprite()
             },
             {
                 firerate: 900,
-                damage: 12,
+                damage: 17,
                 radius: 300,
                 cost: 240,
                 sprite: Resources.ToxicShooterUpgraded.toSprite()
             },
             {
-                firerate: 300,
-                damage: 58,
+                firerate: 200,
+                damage: 93,
                 radius: 300,
                 cost: 725,
                 sprite: Resources.ToxicShooterUpgradedMax.toSprite()
@@ -65,9 +65,10 @@ export class ToxicShooter extends Turret {
         super.upgrade();
 
         if(this.currentLevel == 2) {
-            this.slowAmount = 0.6;
+            this.slowAmount = 0.8;
+            this.slowDuration = 7000;
         } else if(this.currentLevel == 3) {
-            this.slowAmount = 0.5;
+            this.slowAmount = 0.8;
             this.slowDuration = 10000;
         }
     }
