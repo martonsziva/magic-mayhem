@@ -7,7 +7,7 @@ export class Golem extends Enemy {
     constructor(scaling: number, pos: ex.Vector = path[0].clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0) {
-        super(scaling, pos, wayPointIndex, distanceTraveled, {
+        super(scaling, pos, wayPointIndex, distanceTraveled, Resources.Golem,  {
           speed: 80,
           maxHealth: 600,
           reward: 30,
@@ -16,10 +16,5 @@ export class Golem extends Enemy {
           height: 75,
           color: ex.Color.Transparent,
         });
-
-        const sprite = Resources.Golem.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
     }
 }

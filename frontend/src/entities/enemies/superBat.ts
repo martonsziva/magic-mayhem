@@ -8,7 +8,7 @@ export class SuperBat extends Enemy {
      constructor(scaling: number, pos: ex.Vector = path[0].clone(),
             wayPointIndex: number = 0,
             distanceTraveled: number = 0) {
-            super(scaling, pos, wayPointIndex, distanceTraveled, {
+            super(scaling, pos, wayPointIndex, distanceTraveled, Resources.SuperBat, {
               speed: 210,
               maxHealth: 260, 
               reward: 16,
@@ -17,11 +17,6 @@ export class SuperBat extends Enemy {
               height: 35,
               color: ex.Color.Transparent,
             });
-    
-            const sprite = Resources.SuperBat.toSprite();
-            sprite.width = this.width;
-            sprite.height = this.height;
-            this.graphics.use(sprite);
         }
     
         protected override killByPlayer(): void {

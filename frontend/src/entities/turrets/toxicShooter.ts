@@ -7,13 +7,8 @@ import { GameState } from '../../config/gameState';
 import { Blob } from '../blob';
 
 export class ToxicShooter extends Turret {
-    //TODO: Add damage over time effect
-    // Level 1-3: deal some over time damage
-    // Level 2: deal splash damage
-    // Level 3: increase slow effect, and dps
-    //! COLOR : YELLOW TOXIC
-    public static BASE_BUILDING_COST: number = 40;
-    private slowAmount: number = 0.75;
+    public static BASE_BUILDING_COST: number = 90;
+    private slowAmount: number = 0.7;
     private slowDuration: number = 7000;
     public static RADIUS: number = 300;
 
@@ -27,24 +22,24 @@ export class ToxicShooter extends Turret {
         //! Damage is dealt over time 10 damage = 10 damage per second for 3 seconds
         this.levels = [
             {
-                firerate: 1000,
-                damage: 0,
+                firerate: 2000,
+                damage: 2,
                 radius: 300,
-                cost: 40,
+                cost: 90,
                 sprite: Resources.ToxicShooter.toSprite()
             },
             {
-                firerate: 800,
-                damage: 10,
+                firerate: 900,
+                damage: 12,
                 radius: 300,
-                cost: 120,
+                cost: 240,
                 sprite: Resources.ToxicShooterUpgraded.toSprite()
             },
             {
-                firerate: 400,
+                firerate: 300,
                 damage: 58,
                 radius: 300,
-                cost: 525,
+                cost: 725,
                 sprite: Resources.ToxicShooterUpgradedMax.toSprite()
             }
         ];
@@ -70,9 +65,9 @@ export class ToxicShooter extends Turret {
         super.upgrade();
 
         if(this.currentLevel == 2) {
-            this.slowAmount = 0.7;
-        } else if(this.currentLevel == 3) {
             this.slowAmount = 0.6;
+        } else if(this.currentLevel == 3) {
+            this.slowAmount = 0.5;
             this.slowDuration = 10000;
         }
     }

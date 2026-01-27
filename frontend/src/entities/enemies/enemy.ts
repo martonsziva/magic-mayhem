@@ -2,6 +2,7 @@ import * as ex from 'excalibur';
 import { path, totalPathLength } from '../../utility/pathManager';
 import { GameState } from '../../config/gameState';
 import { StatusEffect } from './status/statusEffect';
+import { Resources } from '../../utility/resources';
 
 export interface EnemyEvents {
     killed: { reward: number, pointReward: number };
@@ -38,11 +39,13 @@ export abstract class Enemy extends ex.Actor {
     protected healthBarFg: ex.Actor;
 
     public eventEmitter = new ex.EventEmitter<EnemyEvents>();
+    protected sprite: ex.Sprite;
 
     // set default values in constructor
     constructor(scaling: number,  pos: ex.Vector = path[0].clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0,
+        resource: ex.ImageSource = Resources.Bat,
         config: EnemyConfig) {
         super({
             pos: pos,
@@ -52,6 +55,10 @@ export abstract class Enemy extends ex.Actor {
         });
 
         this.collider.set(ex.Shape.Circle(this.width / 2));
+        this.sprite = resource.toSprite();
+        this.sprite.width = this.width;
+        this.sprite.height = this.height;
+        this.graphics.use(this.sprite);
 
         this.speed = config.speed * GameState.speedMultiplier * GameState.speedScale(scaling);
         this.maxHealth = config.maxHealth * GameState.healthScale(scaling);

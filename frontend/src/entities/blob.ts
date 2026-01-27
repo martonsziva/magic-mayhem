@@ -5,7 +5,7 @@ import { GlueEffect } from './enemies/status/glueEffect';
 import { PoisonEffect } from './enemies/status/poisonEffect';
 
 export class Blob extends ex.Actor {
-    private readonly SPEED: number = 1500;
+    private readonly SPEED: number = 2000;
     private range: number;
     private startPos: ex.Vector;
     private damage: number;

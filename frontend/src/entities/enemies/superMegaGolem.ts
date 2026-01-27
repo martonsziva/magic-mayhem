@@ -9,7 +9,7 @@ export class SuperMegaGolem extends Enemy {
     constructor(scaling: number, pos: ex.Vector = path[0].clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0) {
-        super(scaling, pos, wayPointIndex, distanceTraveled, {
+        super(scaling, pos, wayPointIndex, distanceTraveled, Resources.SuperMegaGolem, {
           speed: 20,
           maxHealth: 27500, 
           reward: 60,
@@ -18,11 +18,6 @@ export class SuperMegaGolem extends Enemy {
           height: 120,
           color: ex.Color.Transparent,
         });
-
-        const sprite = Resources.SuperMegaGolem.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
     }
 
     protected override killByPlayer(): void {
