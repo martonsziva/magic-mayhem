@@ -42,7 +42,7 @@ export class Blob extends ex.Actor {
 
             const other = event.other.owner;            
             if (other instanceof Enemy) {
-                if(other.hasEffect(GlueEffect)) {
+                if(other.hasEffect(PoisonEffect)) {
                     return;
                 }
                 this.hasHit = true;
