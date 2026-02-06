@@ -5,17 +5,16 @@ import { GlueEffect } from './enemies/status/glueEffect';
 import { PoisonEffect } from './enemies/status/poisonEffect';
 
 export class Blob extends ex.Actor {
-    private readonly SPEED: number = 2000;
+    private readonly SPEED: number = 1500;
     private range: number;
     private startPos: ex.Vector;
     private damage: number;
-    private slowDuration: number;
-    private slowMultiplier: number;
+    private poisonDuration: number;
 
     private hasHit = false;
     
     // set default values in constructor
-    constructor(x: number, y: number, targetX: number, targetY: number, range: number, damage: number, slowDuration: number, slowMultiplier: number) {
+    constructor(x: number, y: number, targetX: number, targetY: number, range: number, damage: number, poisonDuration: number) {
         super({
             pos: new ex.Vector(x, y),
             width: 16,
@@ -31,8 +30,7 @@ export class Blob extends ex.Actor {
         this.range = range;
         this.startPos = new ex.Vector(x, y);
         this.damage = damage;
-        this.slowDuration = slowDuration;
-        this.slowMultiplier = slowMultiplier;
+        this.poisonDuration = poisonDuration;
         const direction = new ex.Vector(targetX - x, targetY - y).normalize();
         this.vel = direction.scale(this.SPEED);
     }
@@ -48,8 +46,7 @@ export class Blob extends ex.Actor {
                     return;
                 }
                 this.hasHit = true;
-                other.addStatusEffect(new GlueEffect(this.slowDuration, this.slowMultiplier));
-                other.addStatusEffect(new PoisonEffect(this.slowDuration, this.damage));
+                other.addStatusEffect(new PoisonEffect(this.poisonDuration, this.damage));
                 this.kill();
             }
         });

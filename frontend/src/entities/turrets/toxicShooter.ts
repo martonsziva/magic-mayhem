@@ -7,10 +7,9 @@ import { GameState } from '../../config/gameState';
 import { Blob } from '../blob';
 
 export class ToxicShooter extends Turret {
-    public static BASE_BUILDING_COST: number = 90;
-    private slowAmount: number = 0.8;
-    private slowDuration: number = 7000;
-    public static RADIUS: number = 300;
+    public static BASE_BUILDING_COST: number = 130;
+    public static RADIUS: number = 200;
+    private poisonDuration: number = 7000;
 
     public static get BUILDING_COST(): number {
         return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
@@ -22,24 +21,24 @@ export class ToxicShooter extends Turret {
         //! Damage is dealt over time 10 damage = 10 damage per second for 3 seconds
         this.levels = [
             {
-                firerate: 1900,
-                damage: 6,
-                radius: 300,
-                cost: 90,
+                firerate: 1200,
+                damage: 10,
+                radius: 200,
+                cost: 130,
                 sprite: Resources.ToxicShooter.toSprite()
             },
             {
-                firerate: 800,
-                damage: 23,
-                radius: 300,
-                cost: 240,
+                firerate: 700,
+                damage: 34,
+                radius: 200,
+                cost: 380,
                 sprite: Resources.ToxicShooterUpgraded.toSprite()
             },
             {
-                firerate: 200,
-                damage: 93,
-                radius: 300,
-                cost: 725,
+                firerate: 300,
+                damage: 118,
+                radius: 200,
+                cost: 925,
                 sprite: Resources.ToxicShooterUpgradedMax.toSprite()
             }
         ];
@@ -48,7 +47,7 @@ export class ToxicShooter extends Turret {
     override onPreUpdate() {
         this.toggleBoost();
 
-        const target = this.findFirstEnemyWithoutEffect();
+        const target = this.findFirstEnemyWithoutPoisonEffect();
         if (target) {
             const dir = target.pos.sub(this.pos).normalize();
             this.rotation = Math.atan2(dir.y, dir.x);
@@ -65,11 +64,9 @@ export class ToxicShooter extends Turret {
         super.upgrade();
 
         if(this.currentLevel == 2) {
-            this.slowAmount = 0.8;
-            this.slowDuration = 9000;
+            this.poisonDuration = 9000;
         } else if(this.currentLevel == 3) {
-            this.slowAmount = 0.8;
-            this.slowDuration = 12000;
+            this.poisonDuration = 12000;
         }
     }
 
@@ -84,8 +81,7 @@ export class ToxicShooter extends Turret {
             target.pos.y,
             this.radius + 50,
             this.damage,
-            this.slowDuration,
-            this.slowAmount
+            this.poisonDuration
         );
         this.engine?.add(blob);
     }
