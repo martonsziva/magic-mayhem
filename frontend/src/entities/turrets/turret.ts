@@ -4,6 +4,7 @@ import { Enemy } from '../enemies/enemy';
 import { TurretLevel } from './turretLevel';
 import { GameState } from '../../config/gameState';
 import { PoisonEffect } from '../enemies/status/poisonEffect';
+import { GlueEffect } from '../enemies/status/glueEffect';
 
 export abstract class Turret extends ex.Actor {
     protected radius: number;
@@ -140,6 +141,19 @@ export abstract class Turret extends ex.Actor {
 
         for (const enemy of this.gameScene.getEnemies()) {
             if (!enemy.hasEffect(PoisonEffect) && enemy.progressPercent > maxProgress && this.pos.distance(enemy.pos) <= this.radius) {
+                firstEnemy = enemy;
+                maxProgress = enemy.progressPercent;
+            }
+        }
+        return firstEnemy;
+    }
+
+    protected findFirstEnemyWithoutGlueEffect(): Enemy | null {
+        let firstEnemy: Enemy | null = null;
+        let maxProgress = -1;
+
+        for (const enemy of this.gameScene.getEnemies()) {
+            if (!enemy.hasEffect(GlueEffect) && enemy.progressPercent > maxProgress && this.pos.distance(enemy.pos) <= this.radius) {
                 firstEnemy = enemy;
                 maxProgress = enemy.progressPercent;
             }
