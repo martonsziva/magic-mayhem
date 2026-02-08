@@ -10,7 +10,7 @@ export class GlueShooter extends Turret {
     private slowDuration: number = 12000;
     private slowAmount: number = 0.8;
     private explosionRadius: number = 100;
-    private speed: number = 500;
+    private speed: number = 600;
 
     public static get BUILDING_COST(): number {
         return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
@@ -21,21 +21,21 @@ export class GlueShooter extends Turret {
         
         this.levels = [
             {
-                firerate: 1400,
+                firerate: 1600,
                 damage: 0,
                 radius: 325,
                 cost: 80,
                 sprite: Resources.GlueShooter.toSprite()
             },
             {
-                firerate: 1200,
+                firerate: 1300,
                 damage: 0,
                 radius: 325,
                 cost: 210,
                 sprite: Resources.GlueShooterUpgraded.toSprite()
             },
             {
-                firerate: 500,
+                firerate: 600,
                 damage: 0,
                 radius: 325,
                 cost: 730,
@@ -66,7 +66,7 @@ export class GlueShooter extends Turret {
         if(this.currentLevel == 2) {
             this.slowAmount = 0.65;
             this.explosionRadius = 150;
-            this.speed = 750;
+            this.speed = 800;
         } else if(this.currentLevel == 3) {
             this.slowAmount = 0.5;
             this.explosionRadius = 200;
