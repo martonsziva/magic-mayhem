@@ -37,7 +37,7 @@ export class Glue extends ex.Actor {
           color: ex.Color.Transparent,
         });
 
-        const sprite = ex.Sprite.from(Resources.Bomb);
+        const sprite = ex.Sprite.from(Resources.Glue);
         sprite.width = this.width;
         sprite.height = this.height;
         this.graphics.use(sprite);

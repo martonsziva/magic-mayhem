@@ -15,6 +15,7 @@ import { isPositionOnPath } from '../utility/pathManager';
 import { GoldTurret } from './turrets/goldTurret';
 import { Difficulty, GameState } from '../config/gameState';
 import { ToxicShooter } from './turrets/toxicShooter';
+import { GlueShooter } from './turrets/glueShooter';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -44,7 +45,7 @@ export class Player extends ex.Actor {
 
     private selectedOption: 'PlayerUpgrade' | 'Turret' = 'PlayerUpgrade';
 
-    private turretOptions = [SingleShooter, MultiShooter, BombShooter, SniperShooter, GoldTurret, ToxicShooter];
+    private turretOptions = [SingleShooter, MultiShooter, BombShooter, SniperShooter, GoldTurret, ToxicShooter, GlueShooter];
     private selectedTurretOptionIndex: number = 0;
 
     private radiusIndicator: ex.Actor;
@@ -111,7 +112,7 @@ export class Player extends ex.Actor {
             this.gems = 9999999;
             this.hitPoints = 999;
         }
-        this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST, GoldTurret.BUILDING_COST, ToxicShooter.BUILDING_COST], this.wandUpgradeCosts
+        this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST, GoldTurret.BUILDING_COST, ToxicShooter.BUILDING_COST, GlueShooter.BUILDING_COST], this.wandUpgradeCosts
             , this.wandLevel, this.maxWandLevel
         );
 
@@ -296,6 +297,13 @@ export class Player extends ex.Actor {
             this.hud.updateSelectedTurret(6);
             this.selectedOption = 'Turret';
             this.selectedTurretOptionIndex = 5;
+            this.updateRadiusCircle();
+        }
+
+        if(keysPressed.includes(keyBindings.InventorySlot8)) {
+            this.hud.updateSelectedTurret(7);
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = 6;
             this.updateRadiusCircle();
         }
 

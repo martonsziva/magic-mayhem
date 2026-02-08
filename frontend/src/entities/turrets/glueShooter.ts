@@ -25,21 +25,21 @@ export class GlueShooter extends Turret {
                 damage: 0,
                 radius: 325,
                 cost: 80,
-                sprite: Resources.SingleShooter.toSprite()
+                sprite: Resources.GlueShooter.toSprite()
             },
             {
                 firerate: 1200,
                 damage: 0,
                 radius: 325,
                 cost: 210,
-                sprite: Resources.SingleShooterUpgraded.toSprite()
+                sprite: Resources.GlueShooterUpgraded.toSprite()
             },
             {
                 firerate: 500,
                 damage: 0,
                 radius: 325,
                 cost: 730,
-                sprite: Resources.SingleShooterUpgradedMax.toSprite()
+                sprite: Resources.GlueShooterUpgradedMax.toSprite()
             }
         ]; 
     } 

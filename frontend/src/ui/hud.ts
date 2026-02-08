@@ -62,7 +62,7 @@ export class HUD extends ex.Actor {
     }
 
     showInventoryIcons(): void {
-        const startX = MainConfig.SCREEN_WIDTH/3 - 50;
+        const startX = MainConfig.SCREEN_WIDTH/3 - 100;
         const startY = MainConfig.SCREEN_HEIGHT - 80;
         const spacing = 80;
 
@@ -120,7 +120,7 @@ export class HUD extends ex.Actor {
         );
         this.addChild(this.wandUpgradeBarFill);
 
-        const turretSprites = [Resources.SingleShooter, Resources.MultiShooter, Resources.BombShooter, Resources.SniperShooter, Resources.GemTurret, Resources.ToxicShooter];
+        const turretSprites = [Resources.SingleShooter, Resources.MultiShooter, Resources.BombShooter, Resources.SniperShooter, Resources.GemTurret, Resources.ToxicShooter, Resources.GlueShooter];
 
         for (let i = 0; i < turretSprites.length; i++) {
             const icon = new ex.Actor({

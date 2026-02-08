@@ -7,12 +7,14 @@ export type KeyAction =
   | 'Right'
   | 'Use'
   | 'Upgrade'
-  | 'IntventorySlot1'
+  | 'InventorySlot1'
   | 'InventorySlot2'
   | 'InventorySlot3'
   | 'InventorySlot4'
   | 'InventorySlot5'
-  | 'InventorySlot6';
+  | 'InventorySlot6'
+  | 'InventorySlot7'
+  | 'InventorySlot8';
 
 export interface KeyBindings {
   [action: string]: ex.Keys;
@@ -31,7 +33,8 @@ export const defaultKeyBindings: KeyBindings = {
   InventorySlot4: ex.Keys.Digit4,
   InventorySlot5: ex.Keys.Digit5,
   InventorySlot6: ex.Keys.Digit6,
-  InventorySlot7: ex.Keys.Digit7
+  InventorySlot7: ex.Keys.Digit7,
+  InventorySlot8: ex.Keys.Digit8
 };
 
 export let keyBindings: KeyBindings = { ...defaultKeyBindings };
