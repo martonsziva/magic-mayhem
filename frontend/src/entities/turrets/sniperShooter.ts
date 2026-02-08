@@ -3,7 +3,7 @@ import { Turret } from './turret';
 import { GameScene } from '../../scenes/gameScene';
 import { Resources } from '../../utility/resources';
 import { Enemy } from '../enemies/enemy';
-import { Explosion } from '../explosion';
+import { Explosion } from '../animations/explosion';
 import { GameState } from '../../config/gameState';
 
 export class SniperShooter extends Turret {

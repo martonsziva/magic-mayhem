@@ -2,8 +2,8 @@ import * as ex from 'excalibur';
 import { Enemy } from './enemies/enemy';
 import { Resources } from '../utility/resources';
 import { GameScene } from '../scenes/gameScene';
-import { Explosion } from './explosion';
 import { GlueEffect } from './enemies/status/glueEffect';
+import { GlueExplosion } from './animations/glueExplosion';
 
 export class Glue extends ex.Actor {
     private readonly speed: number;
@@ -80,11 +80,9 @@ export class Glue extends ex.Actor {
         }
 
         let explosion;
-        if(this.explosionRadius > 200) {
-            explosion = new Explosion(this.pos, 1.2, 128, 128, 60);
-        } else {
-            explosion = new Explosion(this.pos, 1, 128, 128, 60);
-        }
+
+        explosion = new GlueExplosion(this.pos, 1, 128, 128, 60);
+
         this.scene?.add(explosion);
 
         this.kill();

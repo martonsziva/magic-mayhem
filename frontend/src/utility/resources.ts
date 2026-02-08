@@ -34,6 +34,7 @@ import bombImg from '../../assets/img/bomb.png';
 import explosionImg from '../../assets/img/explosion.png';
 import blobImg from '../../assets/img/blob.png';
 import glueImg from '../../assets/img/glue.png';
+import glueExplosionImg from '../../assets/img/glue_explosion.png';
 
 import gemImg from '../../assets/img/gem.png';
 
@@ -79,6 +80,7 @@ export const Resources = {
     Glue: new ex.ImageSource(glueImg),
     //animations
     Explosion: new ex.ImageSource(explosionImg),
+    GlueExplosion: new ex.ImageSource(glueExplosionImg),
     //other
     Gem: new ex.ImageSource(gemImg)
 };

@@ -1,7 +1,7 @@
 import * as ex from 'excalibur';
-import { Resources } from '../utility/resources';
+import { Resources } from '../../utility/resources';
 
-export class Explosion extends ex.Actor {
+export class GlueExplosion extends ex.Actor {
     private readonly frameCount: number = 4;
     private readonly frameDuration: number; //ms
 
@@ -24,7 +24,7 @@ export class Explosion extends ex.Actor {
     // add explosion animation
     onInitialize(engine: ex.Engine): void {
         const sheet = ex.SpriteSheet.fromImageSource({
-            image: Resources.Explosion,
+            image: Resources.GlueExplosion,
             grid: {
                 rows: 1,
                 columns: this.frameCount,

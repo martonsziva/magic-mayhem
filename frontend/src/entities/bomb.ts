@@ -2,7 +2,7 @@ import * as ex from 'excalibur';
 import { Enemy } from './enemies/enemy';
 import { Resources } from '../utility/resources';
 import { GameScene } from '../scenes/gameScene';
-import { Explosion } from './explosion';
+import { Explosion } from './animations/explosion';
 
 export class Bomb extends ex.Actor {
     private readonly speed: number;
