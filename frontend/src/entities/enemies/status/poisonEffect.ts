@@ -9,6 +9,10 @@ export class PoisonEffect extends StatusEffect {
         enemy.getSprite().tint = ex.Color.fromRGB(220, 250, 160, 1.0);
     }
 
+    override clone(): StatusEffect {
+        return new PoisonEffect(this.remainingTime, this.strength);
+    }
+
     onRemove(enemy: Enemy): void {
         enemy.getSprite().tint = ex.Color.White;
     }

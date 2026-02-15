@@ -10,6 +10,10 @@ export class GlueEffect extends StatusEffect {
         this.slowMultiplier = slowMultiplier;
     }
 
+    override clone(): StatusEffect {
+        return new GlueEffect(this.remainingTime, this.slowMultiplier);
+    }
+
     protected apply(delta: number, enemy: Enemy): void {
         enemy.setSpeedMultiplier(Math.min(enemy.getSpeedMultiplier(), this.slowMultiplier));
         enemy.getSprite().tint = ex.Color.fromRGB(220, 250, 160, 1.0);

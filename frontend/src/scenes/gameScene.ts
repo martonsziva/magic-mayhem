@@ -14,6 +14,7 @@ import { PauseScene } from './pauseScene';
 import { Difficulty, GameState } from '../config/gameState';
 import { SandboxHud } from '../ui/sandboxHud';
 import { Resources } from '../utility/resources';
+import { StatusEffect } from '../entities/enemies/status/statusEffect';
 
 // configuration interface for easier enemy spawning management
 interface SpawnConfig {
@@ -110,11 +111,18 @@ export class GameScene extends ex.Scene {
     // spawn enemy method with event handling
     public spawnEnemy<T extends Enemy>(
         EnemyClass: new (scaling: number, pos?: ex.Vector, wayPointIndex?: number, distanceTraveled?: number) => T,
-        data?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number }
+        data?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number, statusEffects: StatusEffect[] }
     ): void {
         const enemy = data
             ? new EnemyClass(this.scaling, data.pos, data.wayPointIndex, data.distanceTraveled)
             : new EnemyClass(this.scaling, path[0].clone(), 0, 0);
+
+        if (data?.statusEffects) {
+            data.statusEffects.forEach(effect => {
+                enemy.addStatusEffect(effect.clone());
+            });
+        }
+
 
         enemy.eventEmitter.on('spawnOnDeath', (data) => {
             const spawnRules = enemy.getSpawnOnDeath();

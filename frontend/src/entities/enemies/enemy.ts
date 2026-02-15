@@ -7,7 +7,7 @@ import { Resources } from '../../utility/resources';
 export interface EnemyEvents {
     killed: { reward: number, pointReward: number };
     escaped: { damage: number };
-    spawnOnDeath?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number };
+    spawnOnDeath?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number, statusEffects?: StatusEffect[] };
 }
 
 export interface EnemyConfig {
@@ -169,6 +169,10 @@ export abstract class Enemy extends ex.Actor {
 
         this.healthBarBg.pos = new ex.Vector(0, -this.height/2 - 6);
         this.healthBarFg.pos = new ex.Vector(-25, -this.height/2 - 9);
+    }
+
+    public cloneActiveEffects(): StatusEffect[] {
+        return this.activeEffects.map(effect => effect.clone());
     }
 
     // handle taking damage

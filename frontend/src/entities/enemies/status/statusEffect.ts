@@ -9,6 +9,8 @@ export abstract class StatusEffect {
         this.strength = strength;
     }
 
+    abstract clone(): StatusEffect;
+
     update(delta: number, enemy: Enemy) {
         this.remainingTime -= delta;
         this.apply(delta, enemy);
