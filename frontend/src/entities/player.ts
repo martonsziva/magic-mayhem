@@ -12,24 +12,31 @@ import { BombShooter } from './turrets/bombShooter';
 import { SniperShooter } from './turrets/sniperShooter';
 import { keyBindings } from '../config/keyBindingsConfig';
 import { isPositionOnPath } from '../utility/pathManager';
+import { GoldTurret } from './turrets/goldTurret';
+import { Difficulty, GameState } from '../config/gameState';
+import { ToxicShooter } from './turrets/toxicShooter';
+import { GlueShooter } from './turrets/glueShooter';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
-    private readonly radius = 300;
-
+    private radius: number;
+    private boostMultiplier: number;
+    
     private firerate; //ms
     private lastShotTime = 0;
     private damage;
-
+    
     private lastWandUpgradeTime = 0;
     private readonly wandUpgradeInterval = 500;
-
-    private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60];
-    private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114]
-    private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2000];
+    
+    private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60, 60, 60];
+    private wandLevelDamage: number[] =  [12, 14, 18, 24, 33, 52, 114, 321, 842];
+    private wandUpgradeCosts: number[] =  [20, 80, 150, 280, 600, 2000, 7500, 25000];
+    private wandLevelRadius: number[] = [175, 200, 225, 250, 275, 300, 325, 350, 350];
+    private wandLevelBoost: number[] = [0.95, 0.93, 0.9, 0.86, 0.8, 0.72, 0.6, 0.5, 0.25];
 
     private wandLevel = 1;
-    private readonly maxWandLevel = 7;
+    private readonly maxWandLevel = 9;
 
     //turrets
     private turrets: Turret[];
@@ -38,7 +45,7 @@ export class Player extends ex.Actor {
 
     private selectedOption: 'PlayerUpgrade' | 'Turret' = 'PlayerUpgrade';
 
-    private turretOptions = [SingleShooter, MultiShooter, BombShooter, SniperShooter];
+    private turretOptions = [SingleShooter, MultiShooter, BombShooter, SniperShooter, GoldTurret, ToxicShooter, GlueShooter];
     private selectedTurretOptionIndex: number = 0;
 
     private radiusIndicator: ex.Actor;
@@ -66,7 +73,7 @@ export class Player extends ex.Actor {
 
     public getGems(): number {
         return this.gems;
-    }
+}
 
     private hud: HUD;
 
@@ -86,6 +93,8 @@ export class Player extends ex.Actor {
             z: this.z - 1
         });
 
+        this.radius = this.wandLevelRadius[0];
+
         const circleGraphic = new ex.Circle({
             radius: this.radius,
             color: ex.Color.LightGray,
@@ -97,12 +106,19 @@ export class Player extends ex.Actor {
         this.turrets = [];
         this.gems = MainConfig.STARTING_GEMS;
         this.hitPoints = MainConfig.STARTING_HEALTH;
-        this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST], this.wandUpgradeCosts
+
+        // In sandbox mode have a lot more gems and hitpoints
+        if( GameState.difficulty === Difficulty.SANDBOX) {
+            this.gems = 9999999;
+            this.hitPoints = 999;
+        }
+        this.hud = new HUD(this.gems, this.hitPoints, [SingleShooter.BUILDING_COST, MultiShooter.BUILDING_COST, BombShooter.BUILDING_COST, SniperShooter.BUILDING_COST, GoldTurret.BUILDING_COST, ToxicShooter.BUILDING_COST, GlueShooter.BUILDING_COST], this.wandUpgradeCosts
             , this.wandLevel, this.maxWandLevel
         );
 
         this.firerate = this.wandLevelFireRate[0];
         this.damage = this.wandLevelDamage[0];
+        this.boostMultiplier = this.wandLevelBoost[0];
 
         const sprite = Resources.Player.toSprite();
         sprite.width = this.width;
@@ -171,8 +187,9 @@ export class Player extends ex.Actor {
     // handle wand upgrading
     private upgradeWand(): void {
         if(this.wandLevel >= this.maxWandLevel) return;
-        const cost = this.wandUpgradeCosts[this.wandLevel - 1];
+        const baseCost = this.wandUpgradeCosts[this.wandLevel - 1];
 
+        const cost = Math.ceil(baseCost * GameState.costMultiplier);
         const currentTime = Date.now();
 
         if(this.gems < cost) {
@@ -182,14 +199,22 @@ export class Player extends ex.Actor {
             return;
         }
 
-        this.gems -= this.wandUpgradeCosts[this.wandLevel - 1];
+        this.gems -= cost;
         this.hud.updateGemLbl(this.gems);
         this.lastWandUpgradeTime = currentTime;
 
         this.wandLevel += 1;
         this.damage = this.wandLevelDamage[this.wandLevel - 1];
         this.firerate = this.wandLevelFireRate[this.wandLevel - 1];
+        this.boostMultiplier = this.wandLevelBoost[this.wandLevel - 1];
+        this.radius = this.wandLevelRadius[this.wandLevel - 1];
+        this.updateRadiusCircle();
         this.hud.updateWandLevel(this.wandLevel);
+
+        // reset boost status on all turrets, so it updates with new boost multiplier
+        for (const turret of this.turrets) {
+            turret.setIsBoosted(false);
+        }
     }
 
     // handle buying resources (turret or wand)
@@ -261,15 +286,38 @@ export class Player extends ex.Actor {
             this.updateRadiusCircle();
         }
 
+        if(keysPressed.includes(keyBindings.InventorySlot6)) {
+            this.hud.updateSelectedTurret(5);
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = 4;
+            this.updateRadiusCircle();
+        }
+
+        if(keysPressed.includes(keyBindings.InventorySlot7)) {
+            this.hud.updateSelectedTurret(6);
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = 5;
+            this.updateRadiusCircle();
+        }
+
+        if(keysPressed.includes(keyBindings.InventorySlot8)) {
+            this.hud.updateSelectedTurret(7);
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = 6;
+            this.updateRadiusCircle();
+        }
+
         if (keysPressed.includes(keyBindings.Upgrade)) {
             if (this.nearbyTurret) {
-                if(this.nearbyTurret.getIsUpgraded()) return;
-                if (this.gems < this.nearbyTurret.getUpgradeCost()) return;
+                if(!this.nearbyTurret.canUpgrade()) return;
+                const cost = this.nearbyTurret.getUpgradeCost();
+                if(this.gems < cost) return;
 
+                this.gems -= cost;
                 this.nearbyTurret.upgrade();
-                this.nearbyTurret.removeHighlight();
-                this.gems -= this.nearbyTurret.getUpgradeCost();
                 this.hud.updateGemLbl(this.gems);
+                this.nearbyTurret.removeHighlight();
+                this.nearbyTurret.highlight();
             }
         }
 
@@ -319,7 +367,11 @@ export class Player extends ex.Actor {
             radius = this.radius;
         } else {
             const turretClass = this.turretOptions[this.selectedTurretOptionIndex];
-            radius = turretClass.RADIUS;
+            if(turretClass === SniperShooter) {
+                radius = 0; // dont show radius for the sniper turret, it has practically infinite range
+            } else {
+                radius = turretClass.RADIUS;
+            }
         }
 
         const graphic = this.radiusIndicator.graphics.current as ex.Circle;
@@ -334,5 +386,13 @@ export class Player extends ex.Actor {
             }
         }
         return null;
+    }
+
+    public getRadius(): number {
+        return this.radius;
+    }
+
+    public getBoostMultiplier(): number {
+        return this.boostMultiplier;
     }
 }

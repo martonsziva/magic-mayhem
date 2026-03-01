@@ -4,24 +4,42 @@ import { GameScene } from '../../scenes/gameScene';
 import { Resources } from '../../utility/resources';
 import { Bullet } from '../bullet';
 import { Turret } from './turret';
+import { GameState } from '../../config/gameState';
 
 export class MultiShooter extends Turret {
-    public static BUILDING_COST: number = 110;
+    public static BASE_BUILDING_COST: number = 110;
     public static RADIUS: number = 100;
+
+    public static get BUILDING_COST(): number {
+            return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
+        }
     
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
-        super(spawnPos, gameScene, {
-            radius: MultiShooter.RADIUS,
-            firerate: 500,
-            damage: 9,
-            upgradeCost: 310
-        }); 
+        super(spawnPos, gameScene); 
 
-
-        const sprite = Resources.MultiShooter.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
+        this.levels = [
+            {
+                firerate: 480,
+                damage: 9,
+                radius: 100,
+                cost: 110,
+                sprite: Resources.MultiShooter.toSprite()
+            },
+            {
+                firerate: 480,
+                damage: 12,
+                radius: 100,
+                cost: 310,
+                sprite: Resources.MultiShooterUpgraded.toSprite()
+            },
+            {
+                firerate: 170,
+                damage: 19,
+                radius: 100,
+                cost: 1050,
+                sprite: Resources.MultiShooterUpgradedMax.toSprite()
+            }
+        ]; 
     } 
 
     protected shoot(target: ex.Actor, dir: ex.Vector): void {
@@ -36,7 +54,7 @@ export class MultiShooter extends Turret {
             new ex.Vector(-1, -1).normalize(),
         ];
 
-        if(this.isUpgraded) {
+        if(this.currentLevel >= 2) {
             directions.push(new ex.Vector(0.5, 1).normalize());
             directions.push(new ex.Vector(-0.5, 1).normalize());
             directions.push(new ex.Vector(0.5, -1).normalize());
@@ -58,19 +76,5 @@ export class MultiShooter extends Turret {
             );
             this.engine?.add(bullet);
         }
-    }
-
-    public upgrade(): void {
-        if(this.isUpgraded) return;
-
-        this.isUpgraded = true;
-        this.firerate = 400;
-        this.damage = 11;
-
-        const sprite = Resources.MultiShooterUpgraded.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
-        //MAX_DPS: 480 SINGLE DPS: 37.5
     }
 }

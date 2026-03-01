@@ -5,6 +5,7 @@ import { ScoreService } from '../score/scoreService';
 import { Score } from '../score/score';
 import { TextInput } from '../ui/textInput';
 import { HighScoresScene } from './highScoresScene';
+import { GameState } from '../config/gameState';
 
 export class AddHighScoreScene extends ex.Scene {
     private scoreService: ScoreService = new ScoreService();
@@ -71,7 +72,7 @@ export class AddHighScoreScene extends ex.Scene {
             }
 
             const username = input.getValue();
-            const newScore: Score = { username: username, score: this.score };
+            const newScore: Score = { username: username, score: this.score, difficulty: GameState.difficulty };
 
             this.scoreService?.postScore(newScore).then(response => {
                 console.log("High score posted successfully");

@@ -26,8 +26,8 @@ class ScoreControllerTest {
     @Test
     void getScores_shouldReturnAllScores() throws Exception {
         List<Score> scores = List.of(
-                new Score("Alice", 100),
-                new Score("Bob", 200)
+                new Score("Alice", 100, Difficulty.EASY),
+                new Score("Bob", 200, Difficulty.HARD)
         );
         when(scoreService.getAll()).thenReturn(scores);
 
@@ -41,7 +41,7 @@ class ScoreControllerTest {
 
     @Test
     void getTop10Scores_shouldReturnTop10() throws Exception {
-        List<Score> scores = List.of(new Score("TopPlayer", 999));
+        List<Score> scores = List.of(new Score("TopPlayer", 999, Difficulty.IMPOSSIBLE));
         when(scoreService.getTop10Scores()).thenReturn(scores);
 
         mockMvc.perform(get("/api/scores/top10"))
@@ -52,7 +52,7 @@ class ScoreControllerTest {
 
     @Test
     void addNewScore_shouldReturnScoreResponse() throws Exception {
-        Score newScore = new Score("Alice", 100);
+        Score newScore = new Score("Alice", 100, Difficulty.EASY);
         ScoreResponse response = new ScoreResponse(List.of(newScore), 5);
         when(scoreService.saveAndRank(any(Score.class))).thenReturn(response);
 

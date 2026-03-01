@@ -1,34 +1,47 @@
 import * as ex from 'excalibur';
 
-// defined the path waypoints for enemies to follow
 export const path: ex.Vector[] = [
-    // Start 
-    new ex.Vector(50, -20),
+  // Start
+  new ex.Vector(50, -20),
 
-    //Down
-    new ex.Vector(50, 600),
+  // Down
+  new ex.Vector(50, 600),
 
-    // Right 
-    new ex.Vector(200, 600),
+  // Right
+  new ex.Vector(200, 600),
 
-    // Up
-    new ex.Vector(200, 100),
+  // Up
+  new ex.Vector(200, 100),
 
-    // Right
-    new ex.Vector(800, 100),
+  // Right
+  new ex.Vector(1000, 100),
 
-    // Down
-    new ex.Vector(800, 300),
+  // Down
+  new ex.Vector(1000, 250),
 
-    // Left
-    new ex.Vector(400, 300),
+  // Left
+  new ex.Vector(400, 250),
 
-    // Down
-    new ex.Vector(400, 500),
+  // Down
+  new ex.Vector(400, 550),
 
-    // Right
-    new ex.Vector(1280, 500)
-]
+  // Small zig zag turns
+  new ex.Vector(550, 550),
+  new ex.Vector(550, 400),
+
+  new ex.Vector(700, 400),
+  new ex.Vector(700, 550),
+
+  new ex.Vector(850, 550),
+  new ex.Vector(850, 400),
+
+  new ex.Vector(1000, 400),
+  new ex.Vector(1000, 550),
+
+  // End
+  new ex.Vector(1280, 550)
+];
+
 
 // calculate lengths of each path segment and total path length
 export const pathSegmentLengths: number[] = [];

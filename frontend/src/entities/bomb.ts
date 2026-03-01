@@ -2,7 +2,7 @@ import * as ex from 'excalibur';
 import { Enemy } from './enemies/enemy';
 import { Resources } from '../utility/resources';
 import { GameScene } from '../scenes/gameScene';
-import { Explosion } from './explosion';
+import { Explosion } from './animations/explosion';
 
 export class Bomb extends ex.Actor {
     private readonly speed: number;
@@ -11,6 +11,8 @@ export class Bomb extends ex.Actor {
     private readonly range: number;
     private readonly startPos: ex.Vector;
     private readonly gameScene: GameScene;
+
+    private exploded = false;
 
     // set default values in constructor
     constructor(
@@ -49,8 +51,11 @@ export class Bomb extends ex.Actor {
     // add collision detection
     onInitialize(engine: ex.Engine): void {
         this.on('collisionstart', (evt) => {
+            if(this.exploded) return;
+
             const other = evt.other.owner;
             if (other instanceof Enemy) {
+                this.exploded = true;
                 this.explode();
             }
         });

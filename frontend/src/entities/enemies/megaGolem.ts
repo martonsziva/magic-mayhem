@@ -2,33 +2,36 @@ import * as ex from "excalibur";
 import { Enemy } from "./enemy";
 import { path } from "../../utility/pathManager";
 import { Resources } from "../../utility/resources";
+import { Bat } from "./bat";
+import { Golem } from "./golem";
 
 export class MegaGolem extends Enemy {
     constructor(scaling: number, pos: ex.Vector = path[0].clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0) {
-        super(scaling, pos, wayPointIndex, distanceTraveled, {
+        super(scaling, pos, wayPointIndex, distanceTraveled, Resources.MegaGolem, {
           speed: 42,
           maxHealth: 1200, 
-          reward: 42,
-          damage: 10,
+          reward: 40,
+          damage: 15,
           width: 100,
           height: 100,
           color: ex.Color.Transparent,
         });
-
-        const sprite = Resources.MegaGolem.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
     }
 
     protected override killByPlayer(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
-        this.kill();
-        this.eventEmitter.emit('killed', { reward: this.reward });
         this.removeHealthBar();
-        this.eventEmitter.emit('spawnOnDeath', { pos: this.pos.clone(), wayPointIndex: this.wayPointIndex, distanceTraveled: this.distanceTraveled });
+        this.eventEmitter.emit('killed', { reward: this.reward, pointReward: this.pointReward });
+        this.eventEmitter.emit('spawnOnDeath', { pos: this.pos.clone(), wayPointIndex: this.wayPointIndex, distanceTraveled: this.distanceTraveled, statusEffects: this.cloneActiveEffects() });
+        this.kill();
+    }
+
+    public override getSpawnOnDeath() {
+        return [
+            { enemy: Golem, count: 3, delay: 150 }
+        ];
     }
 }

@@ -23,7 +23,9 @@ export class HelpScene extends ex.Scene {
             - Earn gold by defeating enemies 
             - Use gold to upgrade the wizard and the towers
             - Survive as many waves as you can to achieve the best score!
-            - Good luck and have fun!`;
+            - Good luck and have fun!
+            
+            Press 'Escape' to pause the game!`;
         const helpLabel = new ex.Label({
             text: helpText,
             pos: new ex.Vector(50, MainConfig.SCREEN_HEIGHT/3 - 50),

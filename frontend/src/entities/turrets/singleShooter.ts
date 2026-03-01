@@ -1,24 +1,43 @@
+import { GameState } from '../../config/gameState';
 import { GameScene } from '../../scenes/gameScene';
 import { Resources } from '../../utility/resources';
 import { Bullet } from '../bullet';
 import { Turret } from './turret';
 
 export class SingleShooter extends Turret {
-    public static BUILDING_COST: number = 60;
+    public static BASE_BUILDING_COST: number = 60;
     public static RADIUS: number = 275;
+
+    public static get BUILDING_COST(): number {
+        return Math.ceil(this.BASE_BUILDING_COST * GameState.costMultiplier);
+    }
     
     constructor(spawnPos: ex.Vector, gameScene: GameScene) {
-        super(spawnPos, gameScene, {
-            radius: SingleShooter.RADIUS,
-            firerate: 470,
-            damage: 8,
-            upgradeCost: 210
-        }); 
-
-        const sprite = Resources.SingleShooter.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
+        super(spawnPos, gameScene);
+        
+        this.levels = [
+            {
+                firerate: 470,
+                damage: 8,
+                radius: 275,
+                cost: 60,
+                sprite: Resources.SingleShooter.toSprite()
+            },
+            {
+                firerate: 130,
+                damage: 8,
+                radius: 275,
+                cost: 210,
+                sprite: Resources.SingleShooterUpgraded.toSprite()
+            },
+            {
+                firerate: 130,
+                damage: 21,
+                radius: 275,
+                cost: 730,
+                sprite: Resources.SingleShooterUpgradedMax.toSprite()
+            }
+        ]; 
     } 
 
     protected shoot(target: ex.Actor, dir: ex.Vector): void {
@@ -34,17 +53,5 @@ export class SingleShooter extends Turret {
             this.damage
         );
         this.engine?.add(bullet);
-    }
-
-    public upgrade(): void {
-        if(this.isUpgraded) return;
-
-        this.isUpgraded = true;
-        this.firerate = 130;
-
-        const sprite = Resources.SingleShooterUpgraded.toSprite();
-        sprite.width = this.width;
-        sprite.height = this.height;
-        this.graphics.use(sprite);
     }
 }

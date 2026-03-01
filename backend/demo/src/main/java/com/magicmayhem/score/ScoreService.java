@@ -29,7 +29,7 @@ public class ScoreService {
 
         Score saved = scoreRepository.save(newScore);
         List<Score> topScores = scoreRepository.findTop10ByOrderByScoreDesc();
-        long higher = scoreRepository.countByScoreGreaterThan(saved.getScore());
+        long higher = scoreRepository.countByDifficultyAndScoreGreaterThan(saved.getDifficulty(), saved.getScore());
         int rank = (int) higher + 1;
         return new ScoreResponse(topScores, rank);
     }
@@ -37,5 +37,9 @@ public class ScoreService {
     //return the top 10 scores
     public List<Score> getTop10Scores() {
         return scoreRepository.findTop10ByOrderByScoreDesc();
+    }
+
+    public List<Score> getTop10ScoresByDifficulty(Difficulty difficulty) {
+        return scoreRepository.findTop10ByDifficultyOrderByScoreDesc(difficulty);
     }
 }

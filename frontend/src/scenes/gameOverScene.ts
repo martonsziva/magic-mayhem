@@ -3,6 +3,8 @@ import { GameScene } from './gameScene';
 import { MainConfig } from '../config/mainConfig';
 import { MenuScene } from './menuScene';
 import { AddHighScoreScene } from './addHighScoreScene';
+import { LevelSelectScene } from './levelSelectScene';
+import { Difficulty, GameState } from '../config/gameState';
 
 export class GameOverScene extends ex.Scene {
     private score: number;
@@ -37,29 +39,31 @@ export class GameOverScene extends ex.Scene {
         this.add(restartLabel);
 
         restartLabel.on('pointerdown', () => {
-            const newGameScene = new GameScene(); 
-            if('gameScene' in engine.scenes) {
-                engine.removeScene('gameScene');
+            const levelSelectScene = new LevelSelectScene();
+            if('levelSelectScene' in engine.scenes) {
+                engine.removeScene('levelSelectScene');
             }
-            engine.addScene('gameScene', newGameScene);
-            engine.goToScene('gameScene');
+            engine.addScene('levelSelectScene', levelSelectScene);
+            engine.goToScene('levelSelectScene');
         });
 
-        const postHighScoreLabel = new ex.Label({
-            text: 'Post High Score',
-            pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 200),
-            font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White, textAlign: ex.TextAlign.Center })
-        });
-        this.add(postHighScoreLabel);
-        
-        postHighScoreLabel.on('pointerdown', () => {
-            const addHighScoreScene = new AddHighScoreScene(this.score);
-            if('addHighScoreScene' in engine.scenes) {
-                engine.removeScene('addHighScoreScene');
-            }
-            engine.addScene('addHighScoreScene', addHighScoreScene);
-            engine.goToScene('addHighScoreScene');
-        });
+        if(GameState.difficulty !== Difficulty.SANDBOX) {
+            const postHighScoreLabel = new ex.Label({
+                text: 'Post High Score',
+                pos: new ex.Vector(MainConfig.SCREEN_WIDTH/2, MainConfig.SCREEN_HEIGHT/2 + 200),
+                font: new ex.Font({ size: 30, family: 'Arial', color: ex.Color.White, textAlign: ex.TextAlign.Center })
+            });
+            this.add(postHighScoreLabel);
+
+            postHighScoreLabel.on('pointerdown', () => {
+                const addHighScoreScene = new AddHighScoreScene(this.score);
+                if('addHighScoreScene' in engine.scenes) {
+                    engine.removeScene('addHighScoreScene');
+                }
+                engine.addScene('addHighScoreScene', addHighScoreScene);
+                engine.goToScene('addHighScoreScene');
+            });
+        }
 
         const menuLabel = new ex.Label({
             text: 'Return to Menu',

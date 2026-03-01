@@ -1,10 +1,13 @@
 import * as ex from 'excalibur';
 import { path, totalPathLength } from '../../utility/pathManager';
+import { GameState } from '../../config/gameState';
+import { StatusEffect } from './status/statusEffect';
+import { Resources } from '../../utility/resources';
 
 export interface EnemyEvents {
-    killed: { reward: number };
+    killed: { reward: number, pointReward: number };
     escaped: { damage: number };
-    spawnOnDeath?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number };
+    spawnOnDeath?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number, statusEffects?: StatusEffect[] };
 }
 
 export interface EnemyConfig {
@@ -25,6 +28,9 @@ export abstract class Enemy extends ex.Actor {
     protected isAlive: boolean = true;
     protected readonly reward: number;
     protected readonly damage: number;
+    protected readonly pointReward: number;
+    protected activeEffects: StatusEffect[] = [];
+    protected speedMultiplier: number = 1;
 
     protected wayPointIndex: number = 0;
     protected distanceTraveled: number = 0;
@@ -33,11 +39,13 @@ export abstract class Enemy extends ex.Actor {
     protected healthBarFg: ex.Actor;
 
     public eventEmitter = new ex.EventEmitter<EnemyEvents>();
+    protected sprite: ex.Sprite;
 
     // set default values in constructor
     constructor(scaling: number,  pos: ex.Vector = path[0].clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0,
+        resource: ex.ImageSource = Resources.Bat,
         config: EnemyConfig) {
         super({
             pos: pos,
@@ -47,12 +55,17 @@ export abstract class Enemy extends ex.Actor {
         });
 
         this.collider.set(ex.Shape.Circle(this.width / 2));
+        this.sprite = resource.toSprite();
+        this.sprite.width = this.width;
+        this.sprite.height = this.height;
+        this.graphics.use(this.sprite);
 
-        this.speed = config.speed * scaling;
-        this.maxHealth = config.maxHealth * scaling;
+        this.speed = config.speed * GameState.speedMultiplier * GameState.speedScale(scaling);
+        this.maxHealth = config.maxHealth * GameState.healthScale(scaling);
         this.baseMaxHealth = config.maxHealth;
-        this.hitPoints = config.maxHealth * scaling;
-        this.reward = config.reward;
+        this.hitPoints = config.maxHealth * GameState.healthScale(scaling);
+        this.reward = config.reward * GameState.rewardScale(scaling);
+        this.pointReward = config.reward;
         this.damage = config.damage;
 
         this.wayPointIndex = wayPointIndex;
@@ -63,7 +76,7 @@ export abstract class Enemy extends ex.Actor {
             height: 6,
             color: ex.Color.Gray
         });
-    
+
         this.healthBarFg = new ex.Actor({
             pos: new ex.Vector(-25, -this.height / 2 - 9),
             width: 50,
@@ -71,14 +84,16 @@ export abstract class Enemy extends ex.Actor {
             color: ex.Color.Red,
             anchor: ex.Vector.Zero, // Anchor it to the left
         });
+
+        this.addChild(this.healthBarBg);
+        this.addChild(this.healthBarFg);
     }
 
     // add health bar to the game
     onInitialize(engine: ex.Engine): void {
-        engine.add(this.healthBarBg);
-        engine.add(this.healthBarFg);
+
     }
-  
+
     // get progress as a percentage of total path length
     public get progressPercent(): number {
         return (this.distanceTraveled / totalPathLength) * 100;
@@ -89,70 +104,82 @@ export abstract class Enemy extends ex.Actor {
         if (!this.isAlive) return;
         this.isAlive = false;
         this.removeHealthBar();
+        this.eventEmitter.emit('killed', { reward: this.reward, pointReward: this.pointReward });
         this.kill();
-        this.eventEmitter.emit('killed', { reward: this.reward });
     }
     // handle getting to the end of the path
     public escape(): void {
         if (!this.isAlive) return;
         this.isAlive = false;
         this.removeHealthBar();
-        this.kill();
         this.eventEmitter.emit('escaped', { damage: this.damage });
+        this.kill();
     }
 
     // remove health bar from the game
     protected removeHealthBar(): void {
-        this.healthBarBg.kill();
-        this.healthBarFg.kill();
+        if (this.healthBarBg && !this.healthBarBg.isKilled()) {
+            this.healthBarBg.kill();
+        }
+        if (this.healthBarFg && !this.healthBarFg.isKilled()) {
+            this.healthBarFg.kill();
+        }
     }
 
     // update enemy position along path
     onPostUpdate(engine: ex.Engine, delta: number): void {
+        if (!this.isAlive) return;
+
         if (this.wayPointIndex >= path.length) {
-          this.escape();
-          return;
+            this.escape();
+            return;
         }
 
-        let moveDist = this.speed * (delta / 1000);
+        this.updateStatusEffects(delta);
+
+        let moveDist = this.speed * this.speedMultiplier * (delta / 1000);
 
         while (moveDist > 0 && this.wayPointIndex < path.length - 1) {
-          const next = path[this.wayPointIndex + 1];
-          const toNext = next.sub(this.pos);
-          const distanceToNext = toNext.size;
-        
-          if (moveDist >= distanceToNext) {
-            this.pos = next.clone();
-            this.distanceTraveled += distanceToNext;
-            moveDist -= distanceToNext;
-            this.wayPointIndex++;
-          } else {
-            const direction = toNext.normalize();
-            const step = direction.scale(moveDist);
-            this.pos = this.pos.add(step);
-            this.distanceTraveled += moveDist;
-            moveDist = 0;
-          }
+            const next = path[this.wayPointIndex + 1];
+            const toNext = next.sub(this.pos);
+            const distanceToNext = toNext.size;
+
+            if (moveDist >= distanceToNext) {
+                this.pos = next.clone();
+                this.distanceTraveled += distanceToNext;
+                moveDist -= distanceToNext;
+                this.wayPointIndex++;
+            } else {
+                const direction = toNext.normalize();
+                const step = direction.scale(moveDist);
+                this.pos = this.pos.add(step);
+                this.distanceTraveled += moveDist;
+                moveDist = 0;
+            }
         }
-    
+
         if (this.wayPointIndex >= path.length - 1) {
-          this.escape();
-          return;
+            this.escape();
+            return;
         }
-    
+
         const nextTarget = path[this.wayPointIndex + 1];
         const dir = nextTarget.sub(this.pos).normalize();
-        this.rotation = Math.atan2(dir.y, dir.x);
+        this.graphics.current.rotation = Math.atan2(dir.y, dir.x);
 
-        this.healthBarBg.pos = this.pos.add(new ex.Vector(0, -this.height/2 - 6));
-        this.healthBarFg.pos = this.pos.add(new ex.Vector(-25, -this.height/2 - 9));
+        this.healthBarBg.pos = new ex.Vector(0, -this.height/2 - 6);
+        this.healthBarFg.pos = new ex.Vector(-25, -this.height/2 - 9);
+    }
+
+    public cloneActiveEffects(): StatusEffect[] {
+        return this.activeEffects.map(effect => effect.clone());
     }
 
     // handle taking damage
     public takeDamage(damage: number): void {
         this.hitPoints -= damage;
         if (this.hitPoints <= 0) {
-          this.killByPlayer();
+            this.killByPlayer();
         }
         this.updateHealthLabel();
     }
@@ -166,5 +193,43 @@ export abstract class Enemy extends ex.Actor {
     // get base max health without scaling
     public getBaseMaxHealth(): number {
         return this.baseMaxHealth;
+    }
+
+    public getSpawnOnDeath(): Array<{ enemy: any; count: number; delay: number }> {
+        return [];
+    }
+
+    public addStatusEffect(effect: StatusEffect) {
+        this.activeEffects.push(effect);
+    }
+
+    protected updateStatusEffects(delta: number) {
+        this.speedMultiplier = 1;
+
+        for (let i = this.activeEffects.length - 1; i >= 0; i--) {
+            const effect = this.activeEffects[i];
+            effect.update(delta, this);
+
+            if (effect.isExpired()) {
+                effect.onRemove?.(this);
+                this.activeEffects.splice(i, 1);
+            }
+        }
+    }
+
+    public hasEffect(effectType: new (...args: any[]) => StatusEffect): boolean {
+        return this.activeEffects.some(effect => effect instanceof effectType);
+    }
+
+    public getSpeedMultiplier(): number {
+        return this.speedMultiplier;
+    }
+
+    public setSpeedMultiplier(speedMultiplier: number): void {
+        this.speedMultiplier = speedMultiplier;
+    }
+
+    public getSprite(): ex.Sprite {
+        return this.sprite;
     }
 }
