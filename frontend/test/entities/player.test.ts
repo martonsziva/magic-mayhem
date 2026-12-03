@@ -4,6 +4,7 @@ import { Player } from "../../src/entities/player";
 import { GameScene } from "../../src/scenes/gameScene";
 import { Enemy } from "../../src/entities/enemies/enemy";
 import { MainConfig } from "../../src/config/mainConfig";
+import { GameClock } from "../../src/utility/gameClock";
 
 // create unit tests for Player class
 describe("Player", () => {
@@ -15,6 +16,8 @@ describe("Player", () => {
     mockGameScene = {
       add: vi.fn(),
       getEnemies: vi.fn(() => []),
+      isOnPath: vi.fn(() => false),
+      clock: new GameClock(),
     } as any;
 
     mockEngine = {

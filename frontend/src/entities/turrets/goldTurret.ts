@@ -46,7 +46,7 @@ export class GoldTurret extends Turret {
             }
         ]; 
 
-        const now = Date.now();
+        const now = this.gameScene.clock.now;
         this.lastGemSpawnTime = now;
     }
 
@@ -90,7 +90,7 @@ export class GoldTurret extends Turret {
     public onPreUpdate(): void {
         super.onPreUpdate();
         
-        const now = Date.now();
+        const now = this.gameScene.clock.now;
         if (now - this.lastGemSpawnTime >= this.gemSpawnInterval) {
             this.spawnGem();
             this.lastGemSpawnTime = now;

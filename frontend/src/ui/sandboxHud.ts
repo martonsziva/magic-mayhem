@@ -2,11 +2,11 @@ import * as ex from "excalibur";
 import { MainConfig } from "../config/mainConfig";
 import { Resources } from "../utility/resources";
 import { GameScene } from "../scenes/gameScene";
-import { Enemy } from "../entities/enemies/enemy";
+import { EnemyConstructor } from "../entities/enemies/enemy";
 
 interface SpawnEntry {
     icon: ex.ImageSource;
-    enemyClass: new (scaling: number, pos?: ex.Vector, wayPointIndex?: number, distanceTraveled?: number) => Enemy;
+    enemyClass: EnemyConstructor;
 }
 
 export class SandboxHud extends ex.Actor {
@@ -51,9 +51,9 @@ export class SandboxHud extends ex.Actor {
             iconActor.on("pointerdown", (evt) => {
                 const count = evt.button === ex.PointerButton.Right ? 5 : 1;
                 for (let i = 0; i < count; i++) {
-                    setTimeout(() => {
+                    this.gameScene.clock.schedule(i * 100, () => {
                         this.gameScene.spawnEnemy(entry.enemyClass);
-                    }, i * 100);
+                    });
                 }
             });
 

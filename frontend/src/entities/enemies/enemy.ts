@@ -1,14 +1,31 @@
 import * as ex from 'excalibur';
-import { path, totalPathLength } from '../../utility/pathManager';
+import { GamePath } from '../../utility/pathManager';
 import { GameState } from '../../config/gameState';
 import { StatusEffect } from './status/statusEffect';
 import { Resources } from '../../utility/resources';
 
+// where a newly spawned enemy starts (used when an enemy splits into smaller ones on death)
+export interface EnemySpawnData {
+    pos: ex.Vector;
+    wayPointIndex: number;
+    distanceTraveled: number;
+    statusEffects?: StatusEffect[];
+}
+
 export interface EnemyEvents {
     killed: { reward: number, pointReward: number };
     escaped: { damage: number };
-    spawnOnDeath?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number, statusEffects?: StatusEffect[] };
+    spawnOnDeath: EnemySpawnData;
 }
+
+// constructor signature shared by every enemy type
+export type EnemyConstructor<T extends Enemy = Enemy> = new (
+    scaling: number,
+    path: GamePath,
+    pos?: ex.Vector,
+    wayPointIndex?: number,
+    distanceTraveled?: number
+) => T;
 
 export interface EnemyConfig {
     speed: number;
@@ -32,6 +49,7 @@ export abstract class Enemy extends ex.Actor {
     protected activeEffects: StatusEffect[] = [];
     protected speedMultiplier: number = 1;
 
+    protected readonly path: GamePath;
     protected wayPointIndex: number = 0;
     protected distanceTraveled: number = 0;
 
@@ -42,7 +60,9 @@ export abstract class Enemy extends ex.Actor {
     protected sprite: ex.Sprite;
 
     // set default values in constructor
-    constructor(scaling: number,  pos: ex.Vector = path[0].clone(),
+    constructor(scaling: number,
+        path: GamePath,
+        pos: ex.Vector = path.start.clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0,
         resource: ex.ImageSource = Resources.Bat,
@@ -68,6 +88,7 @@ export abstract class Enemy extends ex.Actor {
         this.pointReward = config.reward;
         this.damage = config.damage;
 
+        this.path = path;
         this.wayPointIndex = wayPointIndex;
         this.distanceTraveled = distanceTraveled;
 
@@ -96,7 +117,7 @@ export abstract class Enemy extends ex.Actor {
 
     // get progress as a percentage of total path length
     public get progressPercent(): number {
-        return (this.distanceTraveled / totalPathLength) * 100;
+        return (this.distanceTraveled / this.path.totalLength) * 100;
     }
 
     // handle being killed by player
@@ -130,7 +151,9 @@ export abstract class Enemy extends ex.Actor {
     onPostUpdate(engine: ex.Engine, delta: number): void {
         if (!this.isAlive) return;
 
-        if (this.wayPointIndex >= path.length) {
+        const waypoints = this.path.waypoints;
+
+        if (this.wayPointIndex >= waypoints.length) {
             this.escape();
             return;
         }
@@ -139,8 +162,8 @@ export abstract class Enemy extends ex.Actor {
 
         let moveDist = this.speed * this.speedMultiplier * (delta / 1000);
 
-        while (moveDist > 0 && this.wayPointIndex < path.length - 1) {
-            const next = path[this.wayPointIndex + 1];
+        while (moveDist > 0 && this.wayPointIndex < waypoints.length - 1) {
+            const next = waypoints[this.wayPointIndex + 1];
             const toNext = next.sub(this.pos);
             const distanceToNext = toNext.size;
 
@@ -158,12 +181,12 @@ export abstract class Enemy extends ex.Actor {
             }
         }
 
-        if (this.wayPointIndex >= path.length - 1) {
+        if (this.wayPointIndex >= waypoints.length - 1) {
             this.escape();
             return;
         }
 
-        const nextTarget = path[this.wayPointIndex + 1];
+        const nextTarget = waypoints[this.wayPointIndex + 1];
         const dir = nextTarget.sub(this.pos).normalize();
         this.graphics.current.rotation = Math.atan2(dir.y, dir.x);
 
@@ -195,8 +218,12 @@ export abstract class Enemy extends ex.Actor {
         return this.baseMaxHealth;
     }
 
-    public getSpawnOnDeath(): Array<{ enemy: any; count: number; delay: number }> {
+    public getSpawnOnDeath(): Array<{ enemy: EnemyConstructor; count: number; delay: number }> {
         return [];
+    }
+
+    public getPath(): GamePath {
+        return this.path;
     }
 
     public addStatusEffect(effect: StatusEffect) {

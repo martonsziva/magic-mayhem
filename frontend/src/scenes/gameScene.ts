@@ -2,9 +2,9 @@ import * as ex from 'excalibur';
 import { Player } from '../entities/player';
 import { Imp } from '../entities/enemies/imp';
 import { PathDrawer } from '../utility/pathDrawer';
-import { path } from '../utility/pathManager';
+import { GamePath } from '../utility/pathManager';
 import { Golem } from '../entities/enemies/golem';
-import { Enemy } from '../entities/enemies/enemy';
+import { Enemy, EnemyConstructor, EnemySpawnData } from '../entities/enemies/enemy';
 import { GameOverScene } from './gameOverScene';
 import { Bat } from '../entities/enemies/bat';
 import { MegaGolem } from '../entities/enemies/megaGolem';
@@ -14,11 +14,13 @@ import { PauseScene } from './pauseScene';
 import { Difficulty, GameState } from '../config/gameState';
 import { SandboxHud } from '../ui/sandboxHud';
 import { Resources } from '../utility/resources';
-import { StatusEffect } from '../entities/enemies/status/statusEffect';
+import { GameClock } from '../utility/gameClock';
+import { MapDefinition } from '../maps/mapDefinition';
+import { DEFAULT_MAP } from '../maps/maps';
 
 // configuration interface for easier enemy spawning management
 interface SpawnConfig {
-    enemyClass: new (scaling: number, pos?: ex.Vector, wayPointIndex?: number, distanceTraveled?: number) => Enemy;
+    enemyClass: EnemyConstructor;
     interval: number;
     minInterval: number;
     intervalStep: number;
@@ -29,8 +31,13 @@ interface SpawnConfig {
 }
 
 export class GameScene extends ex.Scene {
+    // game-time clock: only runs while this scene is active, so pausing freezes cooldowns and scheduled spawns
+    public readonly clock: GameClock = new GameClock();
+
+    private readonly map: MapDefinition;
+    private readonly paths: GamePath[];
+
     private player: Player;
-    private pathDrawer: PathDrawer;
     private enemies: Enemy[] = [];
 
     // enemy spawn configurations
@@ -95,6 +102,12 @@ export class GameScene extends ex.Scene {
 
     private score: number = 0;
 
+    constructor(map: MapDefinition = DEFAULT_MAP) {
+        super();
+        this.map = map;
+        this.paths = [new GamePath(map.path)];
+    }
+
     // add remove and get enemies
     public addEnemy(enemy: Enemy): void {
         this.enemies.push(enemy);
@@ -110,12 +123,13 @@ export class GameScene extends ex.Scene {
 
     // spawn enemy method with event handling
     public spawnEnemy<T extends Enemy>(
-        EnemyClass: new (scaling: number, pos?: ex.Vector, wayPointIndex?: number, distanceTraveled?: number) => T,
-        data?: { pos: ex.Vector; wayPointIndex: number; distanceTraveled: number, statusEffects: StatusEffect[] }
+        EnemyClass: EnemyConstructor<T>,
+        data?: EnemySpawnData,
+        path: GamePath = this.paths[0]
     ): void {
         const enemy = data
-            ? new EnemyClass(this.scaling, data.pos, data.wayPointIndex, data.distanceTraveled)
-            : new EnemyClass(this.scaling, path[0].clone(), 0, 0);
+            ? new EnemyClass(this.scaling, path, data.pos, data.wayPointIndex, data.distanceTraveled)
+            : new EnemyClass(this.scaling, path, path.start.clone(), 0, 0);
 
         if (data?.statusEffects) {
             data.statusEffects.forEach(effect => {
@@ -129,9 +143,10 @@ export class GameScene extends ex.Scene {
 
             spawnRules.forEach(rule => {
                 for (let i = 0; i < rule.count; i++) {
-                    setTimeout(() => {
-                        this.spawnEnemy(rule.enemy, data);
-                    }, i * rule.delay);
+                    // children continue on the same path their parent was walking
+                    this.clock.schedule(i * rule.delay, () => {
+                        this.spawnEnemy(rule.enemy, data, enemy.getPath());
+                    });
                 }
             });
         });
@@ -166,8 +181,13 @@ export class GameScene extends ex.Scene {
 
     // initialize the game scene
     public onInitialize(engine: ex.Engine): void {
-        this.pathDrawer = new PathDrawer(path);
-        this.add(this.pathDrawer);
+        if (this.map.backgroundColor) {
+            this.backgroundColor = this.map.backgroundColor;
+        }
+
+        for (const gamePath of this.paths) {
+            this.add(new PathDrawer(gamePath.waypoints, this.map.pathColor));
+        }
 
         this.player = new Player(this);
         this.add(this.player);
@@ -186,6 +206,11 @@ export class GameScene extends ex.Scene {
         }
 
         this.spawnEnemy(Imp);
+    }
+
+    // advance game time before any actor updates
+    public onPreUpdate(engine: ex.Engine, elapsed: number): void {
+        this.clock.tick(elapsed);
     }
 
     // update spawn timers and scaling values
@@ -214,7 +239,7 @@ export class GameScene extends ex.Scene {
                 const count = config.waveCount || 1;
                 for (let i = 0; i < count; i++) {
                     if (config.waveDelay) {
-                        setTimeout(() => this.spawnEnemy(config.enemyClass), i * config.waveDelay);
+                        this.clock.schedule(i * config.waveDelay, () => this.spawnEnemy(config.enemyClass));
                     } else {
                         this.spawnEnemy(config.enemyClass);
                     }
@@ -263,6 +288,15 @@ export class GameScene extends ex.Scene {
 
     public getPlayer(): Player {
         return this.player;
+    }
+
+    public getMap(): MapDefinition {
+        return this.map;
+    }
+
+    // true if the position is on (or too close to) any enemy path of this map
+    public isOnPath(pos: ex.Vector, pathWidth: number = 50): boolean {
+        return this.paths.some(gamePath => gamePath.isPositionOnPath(pos, pathWidth));
     }
 
     public setScaling(scaling: number): void {

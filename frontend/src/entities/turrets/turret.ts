@@ -13,12 +13,12 @@ export abstract class Turret extends ex.Actor {
     protected isBoosted: boolean = false;
     protected damage: number;
     protected upgradeCost: number;
-    protected lastShotTime = 0;
+    protected lastShotTime = Number.NEGATIVE_INFINITY;
     protected engine: ex.Engine | null = null;
     protected gameScene: GameScene;
     protected isUpgraded: boolean = false;
 
-    protected lastUpgradeTime = 0;
+    protected lastUpgradeTime = Number.NEGATIVE_INFINITY;
     protected readonly upgradeInterval = 500;
 
     protected currentLevel = 1;
@@ -57,7 +57,7 @@ export abstract class Turret extends ex.Actor {
     }
 
     public canUpgrade(): boolean {
-        const now = Date.now();
+        const now = this.gameScene.clock.now;
         if(now - this.lastUpgradeTime < this.upgradeInterval) return false;
         return this.currentLevel < this.maxLevel;
     }
@@ -188,7 +188,7 @@ export abstract class Turret extends ex.Actor {
             const dir = target.pos.sub(this.pos).normalize();
             this.rotation = Math.atan2(dir.y, dir.x);
 
-            const now = Date.now();
+            const now = this.gameScene.clock.now;
             if (now - this.lastShotTime >= this.firerate) {
                 this.shoot(target, dir);
                 this.lastShotTime = now;
@@ -204,7 +204,7 @@ export abstract class Turret extends ex.Actor {
     public upgrade(): void {
         if (!this.canUpgrade()) return;
 
-        const now = Date.now();
+        const now = this.gameScene.clock.now;
         this.lastUpgradeTime = now;
         
         this.currentLevel++;

@@ -10,12 +10,11 @@ import { SingleShooter } from './turrets/singleShooter';
 import { MultiShooter } from './turrets/multiShooter';
 import { BombShooter } from './turrets/bombShooter';
 import { SniperShooter } from './turrets/sniperShooter';
-import { keyBindings } from '../config/keyBindingsConfig';
-import { isPositionOnPath } from '../utility/pathManager';
 import { GoldTurret } from './turrets/goldTurret';
 import { Difficulty, GameState } from '../config/gameState';
 import { ToxicShooter } from './turrets/toxicShooter';
 import { GlueShooter } from './turrets/glueShooter';
+import { KeyboardInput, PlayerInput } from '../input/playerInput';
 
 export class Player extends ex.Actor {
     private readonly SPEED = 350;
@@ -23,10 +22,10 @@ export class Player extends ex.Actor {
     private boostMultiplier: number;
     
     private firerate; //ms
-    private lastShotTime = 0;
+    private lastShotTime = Number.NEGATIVE_INFINITY;
     private damage;
     
-    private lastWandUpgradeTime = 0;
+    private lastWandUpgradeTime = Number.NEGATIVE_INFINITY;
     private readonly wandUpgradeInterval = 500;
     
     private wandLevelFireRate: number[] = [800, 650, 500, 300, 180, 115, 60, 60, 60];
@@ -40,7 +39,7 @@ export class Player extends ex.Actor {
 
     //turrets
     private turrets: Turret[];
-    private lastTurretPlacementTime: number = 0;
+    private lastTurretPlacementTime: number = Number.NEGATIVE_INFINITY;
     private readonly turretPlacementInterval: number = 500;
 
     private selectedOption: 'PlayerUpgrade' | 'Turret' = 'PlayerUpgrade';
@@ -79,8 +78,11 @@ export class Player extends ex.Actor {
 
     private gameScene: GameScene;
 
+    // where this player's input comes from (keyboard now, could be a network peer later)
+    private input: PlayerInput;
+
     // set default values in constructor
-    constructor(gameScene: GameScene) {
+    constructor(gameScene: GameScene, input: PlayerInput = new KeyboardInput()) {
         super({
             pos: ex.vec(MainConfig.SCREEN_WIDTH / 2, MainConfig.SCREEN_HEIGHT / 2),
             width: 70,
@@ -103,6 +105,7 @@ export class Player extends ex.Actor {
         this.radiusIndicator.graphics.use(circleGraphic);
 
         this.gameScene = gameScene;
+        this.input = input;
         this.turrets = [];
         this.gems = MainConfig.STARTING_GEMS;
         this.hitPoints = MainConfig.STARTING_HEALTH;
@@ -132,29 +135,14 @@ export class Player extends ex.Actor {
         engine.add(this.radiusIndicator);
     }
 
-    // handle input
-    private getPressedKeys(engine: ex.Engine): ex.Keys[] {
-        return engine.input.keyboard.getKeys();
-    }
-
-    // handle movement
-    private move(keysPressed: ex.Keys[]): void {
-        let movement: ex.Vector = ex.Vector.Zero.clone();
-        
-        if (keysPressed.includes(keyBindings.Up)) movement = movement.add(ex.Vector.Up);
-        if (keysPressed.includes(keyBindings.Down)) movement = movement.add(ex.Vector.Down);
-        if (keysPressed.includes(keyBindings.Left)) movement = movement.add(ex.Vector.Left);
-        if (keysPressed.includes(keyBindings.Right)) movement = movement.add(ex.Vector.Right);
-
-        if(movement.magnitude > 0) {
-            movement = movement.normalize();
-        }
-        this.vel = movement.scale(this.SPEED);        
+    // handle movement (direction is already normalized by the input source)
+    private move(direction: ex.Vector): void {
+        this.vel = direction.scale(this.SPEED);
     }
 
     // handle turret spawning
     private spawnTurret(): void {
-        const currentTime = Date.now();
+        const currentTime = this.gameScene.clock.now;
 
         const newTurretClass = this.turretOptions[this.selectedTurretOptionIndex];
 
@@ -165,7 +153,7 @@ export class Player extends ex.Actor {
             return;
         }
 
-        if(isPositionOnPath(this.pos, 100)) {
+        if(this.gameScene.isOnPath(this.pos, 100)) {
             return; 
         }
 
@@ -190,7 +178,7 @@ export class Player extends ex.Actor {
         const baseCost = this.wandUpgradeCosts[this.wandLevel - 1];
 
         const cost = Math.ceil(baseCost * GameState.costMultiplier);
-        const currentTime = Date.now();
+        const currentTime = this.gameScene.clock.now;
 
         if(this.gems < cost) {
             return;
@@ -240,9 +228,9 @@ export class Player extends ex.Actor {
             }
         }
 
-        const keysPressed = this.getPressedKeys(engine);
+        const input = this.input.read(engine);
 
-        this.move(keysPressed);
+        this.move(input.move);
 
         // Prevent player from leaving the screen
         const halfW = this.width / 2;
@@ -252,83 +240,56 @@ export class Player extends ex.Actor {
         this.pos.y = Math.max(halfH, Math.min(this.pos.y, MainConfig.SCREEN_HEIGHT - halfH));
 
 
-        if(keysPressed.includes(keyBindings.InventorySlot1)) {
-            this.hud.updateSelectedTurret(0);
-            this.selectedOption = 'PlayerUpgrade';
-            this.updateRadiusCircle();
+        if (input.selectedSlot !== null) {
+            this.selectSlot(input.selectedSlot);
         }
 
-        if(keysPressed.includes(keyBindings.InventorySlot2)) {
-            this.hud.updateSelectedTurret(1);
-            this.selectedOption = 'Turret';
-            this.selectedTurretOptionIndex = 0;
-            this.updateRadiusCircle();
+        if (input.upgrade) {
+            this.upgradeNearbyTurret();
         }
 
-        if(keysPressed.includes(keyBindings.InventorySlot3)) {
-            this.hud.updateSelectedTurret(2);
-            this.selectedOption = 'Turret';
-            this.selectedTurretOptionIndex = 1;
-            this.updateRadiusCircle();
-        }
-
-        if(keysPressed.includes(keyBindings.InventorySlot4)) {
-            this.hud.updateSelectedTurret(3);
-            this.selectedOption = 'Turret';
-            this.selectedTurretOptionIndex = 2;
-            this.updateRadiusCircle();
-        }
-
-        if(keysPressed.includes(keyBindings.InventorySlot5)) {
-            this.hud.updateSelectedTurret(4);
-            this.selectedOption = 'Turret';
-            this.selectedTurretOptionIndex = 3;
-            this.updateRadiusCircle();
-        }
-
-        if(keysPressed.includes(keyBindings.InventorySlot6)) {
-            this.hud.updateSelectedTurret(5);
-            this.selectedOption = 'Turret';
-            this.selectedTurretOptionIndex = 4;
-            this.updateRadiusCircle();
-        }
-
-        if(keysPressed.includes(keyBindings.InventorySlot7)) {
-            this.hud.updateSelectedTurret(6);
-            this.selectedOption = 'Turret';
-            this.selectedTurretOptionIndex = 5;
-            this.updateRadiusCircle();
-        }
-
-        if(keysPressed.includes(keyBindings.InventorySlot8)) {
-            this.hud.updateSelectedTurret(7);
-            this.selectedOption = 'Turret';
-            this.selectedTurretOptionIndex = 6;
-            this.updateRadiusCircle();
-        }
-
-        if (keysPressed.includes(keyBindings.Upgrade)) {
-            if (this.nearbyTurret) {
-                if(!this.nearbyTurret.canUpgrade()) return;
-                const cost = this.nearbyTurret.getUpgradeCost();
-                if(this.gems < cost) return;
-
-                this.gems -= cost;
-                this.nearbyTurret.upgrade();
-                this.hud.updateGemLbl(this.gems);
-                this.nearbyTurret.removeHighlight();
-                this.nearbyTurret.highlight();
-            }
-        }
-
-        if(keysPressed.includes(keyBindings.Use)) {
+        if (input.use) {
             this.buyResource();
         }
-         
-        const now = Date.now();
+
+        this.tryShoot();
+    }
+
+    // select a hotbar slot: 0 = wand upgrade, 1+ = turret types
+    private selectSlot(slot: number): void {
+        if (slot < 0 || slot > this.turretOptions.length) return;
+
+        this.hud.updateSelectedTurret(slot);
+        if (slot === 0) {
+            this.selectedOption = 'PlayerUpgrade';
+        } else {
+            this.selectedOption = 'Turret';
+            this.selectedTurretOptionIndex = slot - 1;
+        }
+        this.updateRadiusCircle();
+    }
+
+    // upgrade the turret the player is standing next to, if possible
+    private upgradeNearbyTurret(): void {
+        if (!this.nearbyTurret) return;
+        if (!this.nearbyTurret.canUpgrade()) return;
+
+        const cost = this.nearbyTurret.getUpgradeCost();
+        if (this.gems < cost) return;
+
+        this.gems -= cost;
+        this.nearbyTurret.upgrade();
+        this.hud.updateGemLbl(this.gems);
+        this.nearbyTurret.removeHighlight();
+        this.nearbyTurret.highlight();
+    }
+
+    // shoot at the closest enemy in range when the wand is off cooldown
+    private tryShoot(): void {
+        const now = this.gameScene.clock.now;
         if (now - this.lastShotTime < this.firerate) return;
 
-        let closest: Enemy | null = this.findClosestEnemy();
+        const closest: Enemy | null = this.findClosestEnemy();
 
         if (closest) {
             const dir = closest.pos.sub(this.pos).normalize();

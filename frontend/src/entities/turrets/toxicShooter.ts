@@ -52,7 +52,7 @@ export class ToxicShooter extends Turret {
             const dir = target.pos.sub(this.pos).normalize();
             this.rotation = Math.atan2(dir.y, dir.x);
 
-            const now = Date.now();
+            const now = this.gameScene.clock.now;
             if (now - this.lastShotTime >= this.firerate) {
                 this.shoot(target, dir);
                 this.lastShotTime = now;

@@ -1,15 +1,15 @@
 import * as ex from "excalibur";
 import { Enemy } from "./enemy";
-import { path } from "../../utility/pathManager";
+import { GamePath } from "../../utility/pathManager";
 import { Resources } from "../../utility/resources";
 import { SuperBat } from "./superBat";
 import { MegaGolem } from "./megaGolem";
 
 export class SuperMegaGolem extends Enemy {
-    constructor(scaling: number, pos: ex.Vector = path[0].clone(),
+    constructor(scaling: number, path: GamePath, pos: ex.Vector = path.start.clone(),
         wayPointIndex: number = 0,
         distanceTraveled: number = 0) {
-        super(scaling, pos, wayPointIndex, distanceTraveled, Resources.SuperMegaGolem, {
+        super(scaling, path, pos, wayPointIndex, distanceTraveled, Resources.SuperMegaGolem, {
           speed: 20,
           maxHealth: 27500, 
           reward: 60,
